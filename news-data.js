@@ -1,23 +1,19 @@
 window.EHIVE_NEWS = [
-{
-  "date": "2026-11-30",
-  "dateLabel": "30. November 2026",
-  "title": "Intelligentes Energiemanagement in der Praxis: Wie Prognosen, Speicher und Wärmepumpe optimal zusammenspielen",
-  "excerpt": "Ein Praxisbeispiel zeigt, wie Prognosen, Batteriespeicher und Wärmepumpe zusammenspielen – mit günstigen Ladezeiten, zeitvariablen Netzentgelten und Wärme im Fußboden.",
-  "href": "https://www.ehiv3.de/news-optimizer-speicher-waermepumpe-winter.html",
-  "linkedinApproved": false,
-  "linkedinApprovedAt": null,
-  "linkedinApprovalHash": null,
-  "linkedinText": "Intelligentes Energiemanagement in der Praxis: Wie Prognosen, Speicher und Wärmepumpe optimal zusammenspielen\n\nIn vielen Bestandsanlagen steckt deutlich mehr Einsparpotenzial, als auf den ersten Blick sichtbar ist. Unser Praxisbeispiel verbindet Prognosen, günstige Ladezeiten, Batteriespeicher und die Wärmespeicherung im Fußboden.\n\nIm Beitrag zeigen wir das Zusammenspiel anhand unseres Optimizer-Plans und eines Rechenbeispiels zu § 14a Modul 1 und Modul 3.\n\nSchon mal gefragt, was es bedeuten könnte, wenn jetzt auch noch das Fahrzeug zwischen 0:00 und 5:00 Uhr lädt? Seid gespannt, der Beitrag dazu kommt. Folgt uns!\n\nMehr erfahren: https://www.ehiv3.de/news-optimizer-speicher-waermepumpe-winter.html\n\n#Energiemanagement #Wärmepumpe #Batteriespeicher #§14a #DynamischeTarife #Energiewende #Gebäudetechnik #SmartEnergy #evcc.io",
-  "linkedinImage": "https://www.ehiv3.de/img/news/optimizer-winter-plan.png",
-  "image": "img/news/optimizer-winter-plan.png",
-  "imageAlt": "Optimizer-Plan mit Netzleistung, Solarprognose, Verbrauch, CTC-Wärmepumpe und Solis-Batteriespeicher",
-  "tags": [
-    "Optimizer",
-    "Wärmepumpe",
-    "§ 14a"
-  ]
-},
+  {
+    date: "2026-11-30",
+    dateLabel: "30. November 2026",
+    title: "Intelligentes Energiemanagement in der Praxis: Wie Prognosen, Speicher und Wärmepumpe optimal zusammenspielen",
+    excerpt: "Ein Praxisbeispiel zeigt, wie Prognosen, Batteriespeicher und Wärmepumpe zusammenspielen – mit günstigen Ladezeiten, zeitvariablen Netzentgelten und Wärme im Fußboden.",
+    href: "https://www.ehiv3.de/news-optimizer-speicher-waermepumpe-winter.html",
+    linkedinApproved: true,
+    linkedinApprovedAt: "2026-11-30T11:14:38.042Z",
+    linkedinApprovalHash: "9204f2583f2a3698e44fce1e8e88609d961d8e223ddaaaa6cb40a8c8053ab6ad",
+    linkedinText: "Intelligentes Energiemanagement in der Praxis: Wie Prognosen, Speicher und Wärmepumpe optimal zusammenspielen\n\nIn vielen Bestandsanlagen steckt mehr Einsparpotenzial, als auf den ersten Blick sichtbar ist. Unser Optimizer verbindet Verbrauchs-, Erzeugungs- und Strompreisprognosen mit dem aktuellen Anlagenzustand, um Lade- und Heizzeiten vorausschauend zu steuern.\n\nBestehende Technik nutzen\nDurch gezieltes Netzladen des Batteriespeichers zwischen 0:00 und 5:00 Uhr über unseren Octopus-Tarif lassen sich in unserem Praxisbeispiel rund 2,00 € pro Tag einsparen. Die vorhandene Technik bleibt im Einsatz: Wir verbinden unterschiedliche Hersteller über lokale Schnittstellen.\n\nZusätzlicher Hebel im Winter: § 14a Modul 1 und Modul 3\nDie pauschale Netzentgeltreduzierung aus Modul 1 und die zeitvariablen Netzentgelte aus Modul 3 können den Vorteil zusätzlich erhöhen.\n\nUnser Rechenbeispiel: Werden täglich 12 kWh Netzstrom im günstigen Zeitfenster geladen und beträgt der zusätzliche Netzentgeltvorteil 8 bis 10 ct/kWh, ergibt das rund 1,00 bis 1,20 € pro Tag. Zusammen mit dem Tarifvorteil sind das etwa 3,00 bis 3,20 € täglich – rund 90 bis 96 € im Monat oder 450 bis 480 € über 150 Wintertage, zuzüglich Modul 1.\n\nDie tatsächliche Ersparnis hängt von Netzbetreiber, Zeitfenstern, Tarif und Speicherverlusten ab. Bereits enthaltene Netzentgeltvorteile dürfen nicht doppelt gerechnet werden.\n\nWärme im Fußboden speichern\nDie blauen Balken im Optimizer-Plan zeigen die CTC-Wärmepumpe. Wir verlagern Heizzeiten in günstige Preisphasen und fahren bis 12:00 Uhr mittags mit reduzierter Heizleistung. Der Fußboden dient dabei als Wärmespeicher.\n\nWie viel Wärme sich puffern lässt und ab welchem Preisunterschied sich die Verschiebung lohnt, hängt vom Gebäude und der Anlage ab. Höhere Vorlauftemperaturen kosten Effizienz und müssen sich durch den günstigeren Strompreis rechnen. Gut abgestimmte Heizphasen können längere Laufzeiten ermöglichen und häufiges Takten reduzieren.\n\nWelches Potenzial steckt in Ihrer Anlage? Schreiben Sie uns oder diskutieren Sie hier auf LinkedIn mit uns.\n\nUnd was passiert, wenn zwischen 0:00 und 5:00 Uhr auch noch das Elektroauto lädt? Darum geht es im nächsten Beitrag. Folgen Sie uns!\n\nUnser Fazit: Die gesparten 450 bis 480 € verheizen wir im Winter lieber nicht unnötig im Keller – sondern auf der Skipiste!\n\nMehr erfahren: https://www.ehiv3.de/news-optimizer-speicher-waermepumpe-winter.html\n\n#Energiemanagement #Wärmepumpe #Batteriespeicher #§14a #DynamischeTarife #Energiewende #Gebäudetechnik #SmartEnergy #evcc.io",
+    linkedinImage: "https://www.ehiv3.de/img/news/optimizer-winter-plan.png",
+    image: "img/news/optimizer-winter-plan.png",
+    imageAlt: "Optimizer-Plan mit Netzleistung, Solarprognose, Verbrauch, CTC-Wärmepumpe und Solis-Batteriespeicher",
+    tags: ["Optimizer", "Wärmepumpe", "§ 14a"]
+  },
 {
   "date": "2026-11-28",
   "dateLabel": "28. November 2026",
