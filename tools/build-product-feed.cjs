@@ -27,7 +27,18 @@ function buildFeed(catalog = readCatalog()) {
     };
     if (!variant.mpn) throw new Error(`Missing manufacturer article number: ${variant.id}`);
     // Manufacturer-assigned MPNs; no GTIN is assigned to these products.
-    return `    <item>\n${Object.entries(fields).map(([k,v]) => tag(k,v)).join('\n')}\n    </item>`;
+    const shipping = [
+      '      <g:shipping>',
+      '        <g:country>DE</g:country>',
+      '        <g:service>DPD Standard</g:service>',
+      '        <g:price>6.90 EUR</g:price>',
+      '        <g:min_handling_time>4</g:min_handling_time>',
+      '        <g:max_handling_time>12</g:max_handling_time>',
+      '        <g:min_transit_time>1</g:min_transit_time>',
+      '        <g:max_transit_time>2</g:max_transit_time>',
+      '      </g:shipping>'
+    ].join('\n');
+    return `    <item>\n${Object.entries(fields).map(([k,v]) => tag(k,v)).join('\n')}\n${shipping}\n    </item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>eHive Produkte</title>\n    <link>https://www.ehiv3.de/shop.html</link>\n    <description>eHive One – Produktdaten für Google Merchant Center</description>\n${items.join('\n')}\n  </channel>\n</rss>\n`;
 }

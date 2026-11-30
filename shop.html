@@ -17,61 +17,129 @@
   <title>eHive One Shop | Hardware für evcc und Energiemanagement</title>
   <link rel="canonical" href="https://www.ehiv3.de/shop.html" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261130-public-reviews" />
   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "eHive One",
+  "description": "Hardware für evcc im Schaltschrank mit DIN-Schienen-Montage, RS485, digitalem Eingang, PoE und lokalem Energiemanagement.",
+  "image": [
+    "https://www.ehiv3.de/products/ehive-one.png"
+  ],
+  "url": "https://www.ehiv3.de/shop.html",
+  "sku": "ehive-one",
+  "brand": {
+    "@type": "Brand",
+    "name": "eHive"
+  },
+  "offers": [
     {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "eHive One",
-      "description": "Hardware für evcc im Schaltschrank mit DIN-Schienen-Montage, RS485, digitalem Eingang, PoE und lokalem Energiemanagement.",
-      "image": [
-        "https://www.ehiv3.de/products/ehive-one.png"
-      ],
-      "url": "https://www.ehiv3.de/shop.html",
-      "sku": "ehive-one",
-      "brand": {
-        "@type": "Brand",
-        "name": "eHive"
-      },
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "eHive One ohne Lizenz",
-          "sku": "ehive-one-no-license",
-          "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-no-license",
-          "priceCurrency": "EUR",
-          "price": "369.00",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "shippingDetails": {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "DE"}, "shippingRate": {"@type": "MonetaryAmount", "value": "6.90", "currency": "EUR"}},
-          "hasMerchantReturnPolicy": {
-            "@id": "https://www.ehiv3.de/widerruf.html#rueckgaberichtlinie"
-          },
-          "seller": {
-            "@type": "Organization",
-            "name": "eHive"
-          }
+      "@type": "Offer",
+      "name": "eHive One ohne Lizenz",
+      "sku": "ehive-one-no-license",
+      "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-no-license",
+      "priceCurrency": "EUR",
+      "price": "369.00",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
         },
-        {
-          "@type": "Offer",
-          "name": "eHive One mit evcc",
-          "sku": "ehive-one-with-license",
-          "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-with-license",
-          "priceCurrency": "EUR",
-          "price": "449.00",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "shippingDetails": {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "DE"}, "shippingRate": {"@type": "MonetaryAmount", "value": "6.90", "currency": "EUR"}},
-          "hasMerchantReturnPolicy": {
-            "@id": "https://www.ehiv3.de/widerruf.html#rueckgaberichtlinie"
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "6.90",
+          "currency": "EUR"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 4,
+            "maxValue": 12,
+            "unitCode": "DAY"
           },
-          "seller": {
-            "@type": "Organization",
-            "name": "eHive"
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
           }
         }
-      ]
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "@id": "https://www.ehiv3.de/widerruf.html#rueckgaberichtlinie",
+        "merchantReturnLink": "https://www.ehiv3.de/widerruf.html",
+        "applicableCountry": "DE",
+        "returnPolicyCountry": "DE",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+      },
+      "seller": {
+        "@type": "Organization",
+        "name": "eHive"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "eHive One mit evcc",
+      "sku": "ehive-one-with-license",
+      "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-with-license",
+      "priceCurrency": "EUR",
+      "price": "449.00",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "DE"
+        },
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "6.90",
+          "currency": "EUR"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 4,
+            "maxValue": 12,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "@id": "https://www.ehiv3.de/widerruf.html#rueckgaberichtlinie",
+        "merchantReturnLink": "https://www.ehiv3.de/widerruf.html",
+        "applicableCountry": "DE",
+        "returnPolicyCountry": "DE",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+      },
+      "seller": {
+        "@type": "Organization",
+        "name": "eHive"
+      }
     }
+  ]
+}
   </script>
   <script defer src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="WL4UJPJ62Y972"></script>
 </head>
@@ -90,9 +158,10 @@
       </div>
     </div>
 
-    <div class="shop-delivery-notice" role="status" aria-label="Hinweis zur Lieferzeit">
-      <strong>Hinweis zur Lieferzeit</strong>
-      <p>Aktuell kann es aufgrund der hohen Nachfrage zu längeren Lieferzeiten kommen.</p>
+    <div class="shop-delivery-notice" id="versand-und-lieferzeit" aria-label="Versand und Lieferzeit">
+      <strong>Versand und Lieferzeit</strong>
+      <p>Ein einzelnes eHive One versenden wir innerhalb Deutschlands mit DPD für 6,90 €. Die Lieferzeit ab Bestellung bis zur Zustellung beträgt in der Regel 5, maximal 14 Werktage.</p>
+      <p>Wir liefern weltweit. Versandkosten und Lieferzeiten für andere Länder ermitteln wir auf Anfrage.</p>
     </div>
 
     <div class="products" data-layout="split">
@@ -123,6 +192,8 @@
         </div>
 
         <div class="paypal-slot" data-paypal-slot="ehive-one"></div>
+
+        <p><a href="#kundenbewertungen">Kundenbewertungen für eHive One lesen</a></p>
 
         <div class="row"></div>
       </div>
@@ -197,7 +268,7 @@
 
     <section class="section" style="padding-top:28px">
       <p class="note" style="margin-bottom:16px">
-        Hinweise zur Widerrufsfrist von 14 Tagen, Rücksendung und Erstattung findest du in unserer <a href="widerruf.html">Widerrufsbelehrung</a>. Informationen zum Umgang mit personenbezogenen Daten findest du in unserer <a href="https://www.ehiv3.de/datenschutz.html">Datenschutzerklärung</a>.
+        Hinweise zur Widerrufsfrist von 30 Tagen, Rücksendung und Erstattung findest du in unserer <a href="widerruf.html">Widerrufsbelehrung</a>. Informationen zum Umgang mit personenbezogenen Daten findest du in unserer <a href="https://www.ehiv3.de/datenschutz.html">Datenschutzerklärung</a>.
       </p>
       <div class="banner">
         <div>
@@ -212,6 +283,16 @@
 
 
 
+<section class="section" id="kundenbewertungen" data-product-ratings aria-labelledby="product-ratings-title">
+  <div class="container narrow">
+    <h2 id="product-ratings-title">Kundenbewertungen für eHive One</h2>
+    <p data-product-rating-summary aria-live="polite">Bewertungen werden geladen.</p>
+    <div data-product-rating-reviews></div>
+    <p><a href="/#community-title">Erfahrungen teilen und eHive One bewerten</a></p>
+    <noscript><p>Bitte aktiviere JavaScript, um die aktuellen Kundenbewertungen zu laden. Weitere Erfahrungen findest du auf unserer <a href="/#community-title">Startseite</a>.</p></noscript>
+  </div>
+</section>
+
 </main>
 
 <div data-include="footer"></div>
@@ -219,5 +300,6 @@
 <script src="config.js?v=20261122-merchant-feed"></script>
 <script src="script.js?v=20261122-merchant-feed"></script>
 
+<script src="product-ratings.js?v=20261130-public-reviews"></script>
 </body>
 </html>

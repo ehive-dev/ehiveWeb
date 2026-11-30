@@ -501,6 +501,20 @@ button, input, select{ font:inherit; }
   margin-top: 22px;
 }
 
+[data-product-ratings]{
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+
+[data-product-rating-reviews] .info-card{
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+[data-product-rating-reviews] .info-card p:last-child{
+  white-space: pre-line;
+}
+
 .shop-title{
   display: flex;
   align-items: center;

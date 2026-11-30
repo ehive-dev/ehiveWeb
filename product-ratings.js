@@ -7,13 +7,40 @@
       && value.ratingValue >= 1 && value.ratingValue <= 5
       && value.bestRating === 5 && value.worstRating === 1;
   }
-  function withAggregateRating(data, aggregate) {
+  function structuredReviews(reviews) {
+    if (!Array.isArray(reviews)) return [];
+    return reviews.filter(review => review && Number.isInteger(review.rating)
+      && review.rating >= 1 && review.rating <= 5
+      && typeof review.author === "string" && review.author.trim()
+      && typeof review.body === "string" && review.body.trim())
+      .map(review => {
+        const result = {
+          "@type": "Review",
+          author: { "@type": "Person", name: review.author.trim() },
+          reviewBody: review.body,
+          reviewRating: { "@type": "Rating", ratingValue: review.rating, bestRating: 5, worstRating: 1 }
+        };
+        if (typeof review.title === "string" && review.title.trim()) result.name = review.title;
+        if (typeof review.createdAt === "string" && /^\d{4}-\d{2}-\d{2}/.test(review.createdAt)) {
+          result.datePublished = review.createdAt.slice(0, 10);
+        }
+        return result;
+      });
+  }
+  function withAggregateRating(data, aggregate, reviews = []) {
     const copy = JSON.parse(JSON.stringify(data));
+    const reviewData = structuredReviews(reviews);
     const visit = (node) => {
       if (!node || typeof node !== "object") return;
       if (["Product", "ProductGroup"].includes(node["@type"]) && node.name === "eHive One") {
-        if (validAggregate(aggregate)) node.aggregateRating = aggregate;
-        else delete node.aggregateRating;
+        if (validAggregate(aggregate)) {
+          node.aggregateRating = aggregate;
+          if (reviewData.length) node.review = reviewData;
+          else delete node.review;
+        } else {
+          delete node.aggregateRating;
+          delete node.review;
+        }
       }
       if (Array.isArray(node)) node.forEach(visit);
       else Object.values(node).forEach(visit);
@@ -22,7 +49,7 @@
     return copy;
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { validAggregate, withAggregateRating };
+    module.exports = { validAggregate, structuredReviews, withAggregateRating };
     return;
   }
   const section = document.querySelector("[data-product-ratings]");
@@ -33,30 +60,34 @@
       return response.json();
     })
     .then(data => {
-      if (!validAggregate(data.aggregateRating)) return;
+      if (!validAggregate(data.aggregateRating)) throw new Error("Keine Bewertungen verfügbar");
       const aggregate = data.aggregateRating;
       const summary = section.querySelector("[data-product-rating-summary]");
       const list = section.querySelector("[data-product-rating-reviews]");
       summary.textContent = `${aggregate.ratingValue.toLocaleString("de-DE", { maximumFractionDigits: 2 })} von 5 Sternen aus ${aggregate.ratingCount} ${aggregate.ratingCount === 1 ? "Bewertung" : "Bewertungen"} für eHive One.`;
-      for (const review of data.reviews || []) {
-        if (!Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5) continue;
+      const reviews = structuredReviews(data.reviews);
+      list.replaceChildren();
+      for (const review of reviews) {
         const article = document.createElement("article");
         article.className = "info-card";
         const heading = document.createElement("h3");
-        heading.textContent = review.title;
+        heading.textContent = review.name || "Bewertung für eHive One";
         const author = document.createElement("p");
-        author.textContent = `${review.author} · ${review.rating} von 5 Sternen`;
+        author.textContent = `${review.author.name} · ${review.reviewRating.ratingValue} von 5 Sternen`;
         const body = document.createElement("p");
-        body.textContent = review.body;
+        body.textContent = review.reviewBody;
         article.append(heading, author, body);
         list.appendChild(article);
       }
       section.hidden = false;
       document.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
         try {
-          script.textContent = JSON.stringify(withAggregateRating(JSON.parse(script.textContent), aggregate));
+          script.textContent = JSON.stringify(withAggregateRating(JSON.parse(script.textContent), aggregate, data.reviews));
         } catch (_) { /* Leave unrelated structured data unchanged. */ }
       });
     })
-    .catch(() => { /* Do not publish a stale or invented score on errors. */ });
+    .catch(() => {
+      section.querySelector("[data-product-rating-summary]").textContent = "Die Bewertungen können gerade nicht geladen werden. Bitte versuche es später erneut.";
+      section.hidden = false;
+    });
 })();

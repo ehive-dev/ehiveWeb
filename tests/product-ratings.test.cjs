@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {validAggregate,withAggregateRating}=require('../product-ratings.js');
+const {validAggregate,structuredReviews,withAggregateRating}=require('../product-ratings.js');
 const aggregate={'@type':'AggregateRating',ratingValue:4.5,ratingCount:2,bestRating:5,worstRating:1};
 test('adds the same valid aggregate to both actual product structures and preserves offers',()=>{
  const fs=require('node:fs');
@@ -14,7 +14,8 @@ test('adds the same valid aggregate to both actual product structures and preser
   if(original.offers)assert.deepEqual(target.offers,original.offers);
   if(original.hasVariant)assert.deepEqual(target.hasVariant,original.hasVariant);
   assert.equal(original.aggregateRating,undefined);
-  assert.doesNotMatch(html,/data-product-ratings|<script[^>]+src="product-ratings\.js/);
+  assert.match(html,/data-product-ratings/);
+  assert.match(html,/<script[^>]+src="product-ratings\.js\?v=/);
  }
 });
 test('does not emit invalid or empty ratings',()=>{
@@ -25,4 +26,15 @@ test('does not emit invalid or empty ratings',()=>{
 });
 test('does not apply eHive One ratings to unrelated products',()=>{
  assert.equal(withAggregateRating({'@type':'Product',name:'Netzteil'},aggregate).aggregateRating,undefined);
+});
+test('publishes only real review fields and attaches reviews to the matching product',()=>{
+ const reviews=[{author:'Kunde',title:'Mein System',body:'Meine Erfahrung',rating:5,createdAt:'2026-11-23 18:00:00'},null,{author:'',body:'Text',rating:5},{author:'Name',body:'Text',rating:6}];
+ const normalized=structuredReviews(reviews);
+ assert.equal(normalized.length,1);
+ assert.equal(normalized[0].author.name,'Kunde');
+ assert.equal(normalized[0].datePublished,'2026-11-23');
+ const result=withAggregateRating({'@type':'Product',name:'eHive One'},aggregate,reviews);
+ assert.deepEqual(result.review,normalized);
+ assert.equal(withAggregateRating(result,null,reviews).review,undefined);
+ assert.deepEqual(structuredReviews({}),[]);
 });
