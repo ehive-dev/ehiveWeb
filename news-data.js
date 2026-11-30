@@ -1,5 +1,24 @@
 window.EHIVE_NEWS = [
 {
+  "date": "2026-11-30",
+  "dateLabel": "30. November 2026",
+  "title": "Intelligentes Energiemanagement in der Praxis: Wie Prognosen, Speicher und Wärmepumpe optimal zusammenspielen",
+  "excerpt": "Ein Praxisbeispiel zeigt, wie Prognosen, Batteriespeicher und Wärmepumpe zusammenspielen – mit günstigen Ladezeiten, zeitvariablen Netzentgelten und Wärme im Fußboden.",
+  "href": "https://www.ehiv3.de/news-optimizer-speicher-waermepumpe-winter.html",
+  "linkedinApproved": false,
+  "linkedinApprovedAt": null,
+  "linkedinApprovalHash": null,
+  "linkedinText": "Intelligentes Energiemanagement in der Praxis: Wie Prognosen, Speicher und Wärmepumpe optimal zusammenspielen\n\nIn vielen Bestandsanlagen steckt deutlich mehr Einsparpotenzial, als auf den ersten Blick sichtbar ist. Unser Praxisbeispiel verbindet Prognosen, günstige Ladezeiten, Batteriespeicher und die Wärmespeicherung im Fußboden.\n\nIm Beitrag zeigen wir das Zusammenspiel anhand unseres Optimizer-Plans und eines Rechenbeispiels zu § 14a Modul 1 und Modul 3.\n\nSchon mal gefragt, was es bedeuten könnte, wenn jetzt auch noch das Fahrzeug zwischen 0:00 und 5:00 Uhr lädt? Seid gespannt, der Beitrag dazu kommt. Folgt uns!\n\nMehr erfahren: https://www.ehiv3.de/news-optimizer-speicher-waermepumpe-winter.html\n\n#Energiemanagement #Wärmepumpe #Batteriespeicher #§14a #DynamischeTarife #Energiewende #Gebäudetechnik #SmartEnergy #evcc.io",
+  "linkedinImage": "https://www.ehiv3.de/img/news/optimizer-winter-plan.png",
+  "image": "img/news/optimizer-winter-plan.png",
+  "imageAlt": "Optimizer-Plan mit Netzleistung, Solarprognose, Verbrauch, CTC-Wärmepumpe und Solis-Batteriespeicher",
+  "tags": [
+    "Optimizer",
+    "Wärmepumpe",
+    "§ 14a"
+  ]
+},
+{
   "date": "2026-11-28",
   "dateLabel": "28. November 2026",
   "title": "Unsere Vorteile: Nutze dein Auto und deine Wärmepumpe herstellerunabhängig als Speicher",
