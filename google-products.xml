@@ -6,8 +6,14 @@
     <description>eHive One – Produktdaten für Google Merchant Center</description>
     <item>
       <g:id>ehive-one-no-license</g:id>
-      <g:title>eHive One – evcc Hardware für die Hutschiene ohne evcc-Lizenz</g:title>
-      <g:description>Kompakte Hardwareplattform für lokales Energiemanagement auf der Hutschiene. Ethernet, RS485, Digitaleingang und USB-C; Versorgung über 12–30 V DC oder PoE. Variante ohne mitgekauften evcc-Sponsortoken. Kompatible Wallbox, Zähler und weitere Geräte werden passend zur Anlage eingerichtet.</g:description>
+      <g:structured_title>
+        <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
+        <g:content>eHive One – evcc Hardware für die Hutschiene ohne evcc-Lizenz</g:content>
+      </g:structured_title>
+      <g:structured_description>
+        <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
+        <g:content>Kompakte Hardwareplattform für lokales Energiemanagement auf der Hutschiene. Ethernet, RS485, Digitaleingang und USB-C; Versorgung über 12–30 V DC oder PoE. Variante ohne mitgekauften evcc-Sponsortoken. Kompatible Wallbox, Zähler und weitere Geräte werden passend zur Anlage eingerichtet.</g:content>
+      </g:structured_description>
       <g:link>https://www.ehiv3.de/shop.html?variant=ehive-one-no-license</g:link>
       <g:image_link>https://www.ehiv3.de/products/ehive-one.png</g:image_link>
       <g:availability>in_stock</g:availability>
@@ -28,8 +34,14 @@
     </item>
     <item>
       <g:id>ehive-one-with-license</g:id>
-      <g:title>eHive One – evcc Hardware für die Hutschiene mit evcc-Lizenz</g:title>
-      <g:description>Kompakte Hardwareplattform für lokales Energiemanagement auf der Hutschiene. Ethernet, RS485, Digitaleingang und USB-C; Versorgung über 12–30 V DC oder PoE. Variante mit evcc-Lizenz. Kompatible Wallbox, Zähler und weitere Geräte werden passend zur Anlage eingerichtet.</g:description>
+      <g:structured_title>
+        <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
+        <g:content>eHive One – evcc Hardware für die Hutschiene mit evcc-Lizenz</g:content>
+      </g:structured_title>
+      <g:structured_description>
+        <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
+        <g:content>Kompakte Hardwareplattform für lokales Energiemanagement auf der Hutschiene. Ethernet, RS485, Digitaleingang und USB-C; Versorgung über 12–30 V DC oder PoE. Variante mit evcc-Lizenz. Kompatible Wallbox, Zähler und weitere Geräte werden passend zur Anlage eingerichtet.</g:content>
+      </g:structured_description>
       <g:link>https://www.ehiv3.de/shop.html?variant=ehive-one-with-license</g:link>
       <g:image_link>https://www.ehiv3.de/products/ehive-one.png</g:image_link>
       <g:availability>in_stock</g:availability>

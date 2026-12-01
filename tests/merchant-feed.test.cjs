@@ -18,6 +18,22 @@ test('Published feed matches catalog prices, availability and assigned identifie
   }
   assert(!feed.includes('<g:gtin>'));
 });
+test('AI-composed product titles and descriptions declare their source in structured XML attributes', () => {
+  const items = [...buildFeed().matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
+  assert.equal(items.length, 2);
+  for (const [index, item] of items.entries()) {
+    assert.doesNotMatch(item, /<g:(?:title|description)>/);
+    for (const key of ['title','description']) {
+      const block = item.match(new RegExp(`<g:structured_${key}>([\\s\\S]*?)<\\/g:structured_${key}>`));
+      assert(block, `missing structured_${key}`);
+      assert.match(block[1], /<g:digital_source_type>trained_algorithmic_media<\/g:digital_source_type>/);
+      const content = block[1].match(/<g:content>([\s\S]*?)<\/g:content>/)[1];
+      assert(content.length > 0);
+      assert(content.length <= (key === 'title' ? 150 : 5000));
+      assert(content.includes(index === 0 ? 'ohne' : 'mit evcc-Lizenz'));
+    }
+  }
+});
 test('Stock changes and XML escaping survive feed generation', () => {
   const catalog = readCatalog();
   catalog.products[0].variants[0].soldOut = true;

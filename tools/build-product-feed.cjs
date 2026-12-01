@@ -11,6 +11,14 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 function buildFeed(catalog = readCatalog()) {
   const product = catalog.products.find(p => p.id === 'ehive-one');
   const tag = (key, value) => `      <g:${key}>${escape(value)}</g:${key}>`;
+  // These product texts were composed with generative AI. Declare their source
+  // using Google's structured attributes, without changing the displayed text.
+  const structuredText = (key, value) => [
+    `      <g:structured_${key}>`,
+    '        <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>',
+    `        <g:content>${escape(value)}</g:content>`,
+    `      </g:structured_${key}>`
+  ].join('\n');
   const items = product.variants.map(variant => {
     if (!Number.isFinite(variant.price) || variant.price <= 0) throw new Error(`Missing price: ${variant.id}`);
     const licensed = variant.id === 'ehive-one-with-license';
@@ -38,7 +46,7 @@ function buildFeed(catalog = readCatalog()) {
       '        <g:max_transit_time>2</g:max_transit_time>',
       '      </g:shipping>'
     ].join('\n');
-    return `    <item>\n${Object.entries(fields).map(([k,v]) => tag(k,v)).join('\n')}\n${shipping}\n    </item>`;
+    return `    <item>\n${Object.entries(fields).map(([k,v]) => ['title','description'].includes(k) ? structuredText(k,v) : tag(k,v)).join('\n')}\n${shipping}\n    </item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>eHive Produkte</title>\n    <link>https://www.ehiv3.de/shop.html</link>\n    <description>eHive One – Produktdaten für Google Merchant Center</description>\n${items.join('\n')}\n  </channel>\n</rss>\n`;
 }
