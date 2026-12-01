@@ -1,0 +1,38 @@
+Google Customer Reviews integration - 2026-12-01
+
+Browser entry: https://www.ehiv3.de/success.html
+Verification: https://paypal-papierkram-worker.ehive.workers.dev/google-reviews/verify
+Health: https://paypal-papierkram-worker.ehive.workers.dev/google-reviews/health
+
+worker.mjs is the tested verification module. Its deployed copy is maintained in
+12_dev/ehive-paypal-reviews-extension_20261201/review-verification.mjs.
+That private local project wraps the original PayPal worker without editing its
+existing webhook/invoice code. It retains all previous bindings and credentials.
+The original deployed source and configuration were backed up before deployment.
+Do not copy the existing private worker source into this public website repository.
+
+The endpoint only reads PayPal Orders/Captures. It never creates or captures
+payments, refunds, invoices or emails. No order database is added. Only completed,
+linked payments from the configured merchant, matching the supplied buyer email,
+are eligible. This version supports German deliveries made within 30 days.
+The estimated delivery date uses the agreed maximum 14 business days after payment,
+excluding weekends and nationwide German public holidays.
+
+Google's script is loaded only after explicit consent and successful verification.
+It then asks separately whether the buyer wants the Google survey. Real customer
+Google opt-ins were not simulated or submitted during testing.
+
+PayPal return parameters tx/txn_id/transaction_id and token/order_id are supported.
+If the return has a reference, it is prefilled and hidden. Buyers confirm the email.
+If no reference is supplied, buyers can enter the transaction ID from their receipt.
+Return parameters are removed from the browser URL and the confirmation page uses
+Referrer-Policy no-referrer. Buyer data is not saved in localStorage or analytics.
+
+Required final account check: the PayPal Shopping Cart successful-payment return
+must lead buyers to https://www.ehiv3.de/success.html. This account setting and a
+completed new purchase have not yet been verified. Do not equate deployed code
+with an actual buyer opt-in or survey appearing in Merchant Center.
+
+Offline gate: node tools/build-news-feed.cjs && node --test tests/*.test.cjs
+Private wrapper gate: node --test extension.test.mjs
+Browser tests intercept both verification and Google responses and send no surveys.

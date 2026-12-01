@@ -15,6 +15,8 @@
   <meta name="twitter:description" content="Vielen Dank für deine Bestellung." />
   <meta name="twitter:image" content="https://www.ehiv3.de/products/ehive-one.png" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <script src="google-customer-reviews.js?v=20261201-optin" defer></script>
   <title>eHive One Shop • Danke</title>
   <link rel="canonical" href="https://www.ehiv3.de/success.html" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
@@ -36,6 +38,23 @@
     <div class="card" style="padding:18px">
       <a class="btn primary" href="https://www.ehiv3.de/shop.html">Zurück zum Shop</a>
     </div>
+
+    <section class="card" style="padding:18px;margin-top:24px" aria-labelledby="google-reviews-title">
+      <h2 id="google-reviews-title">Deine Erfahrung mit eHive</h2>
+      <p>Für Bestellungen mit Lieferung nach Deutschland kannst du freiwillig an Google Kundenrezensionen teilnehmen. Google fragt dich anschließend, ob du nach der Lieferung eine Bewertungsumfrage per E-Mail erhalten möchtest.</p>
+      <form data-google-review-form method="post">
+        <p data-google-review-help>Bitte gib die Transaktions-ID aus deinem PayPal-Beleg und die bei PayPal verwendete E-Mail-Adresse an.</p>
+        <div data-google-review-reference-fields>
+          <div class="field"><label for="review-reference">PayPal-Bestellreferenz oder Transaktions-ID</label><input id="review-reference" name="reference" required minlength="10" maxlength="32" pattern="[A-Za-z0-9]{10,32}" autocomplete="off"></div>
+          <div class="field"><label for="review-kind">Art der Referenz</label><select id="review-kind" name="kind"><option value="capture" selected>Transaktions-ID aus dem PayPal-Beleg</option><option value="order">PayPal-Bestellreferenz</option></select></div>
+        </div>
+        <div class="field"><label for="review-email">E-Mail-Adresse bei PayPal</label><input id="review-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+        <p><label><input name="consent" type="checkbox" required> Ich bin damit einverstanden, dass für die freiwillige Bewertungsabfrage Bestellreferenz, E-Mail-Adresse, Lieferland und voraussichtliches Lieferdatum an Google übermittelt werden. <a href="datenschutz.html#google-kundenrezensionen">Datenschutzhinweise</a></label></p>
+        <button class="btn primary" type="submit">Google-Bewertungsabfrage öffnen</button>
+      </form>
+      <p data-google-review-status role="status" aria-live="polite"></p>
+      <noscript><p>Für die freiwillige Google-Bewertungsabfrage benötigst du JavaScript. Deine Bestellung ist davon unabhängig.</p></noscript>
+    </section>
   </div>
 </section>
 

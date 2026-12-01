@@ -1,0 +1,3 @@
+services/**/.wrangler/
+services/**/.dev.vars*
+services/**/.env*
