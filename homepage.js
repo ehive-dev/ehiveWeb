@@ -136,14 +136,17 @@ function positionDeviceMarkers() {
   const fraction = value => ({left:0,top:0,center:.5,right:1,bottom:1}[value] ?? parseFloat(value)/100);
   const offsetX = (frame.width - width) * fraction(position[0]);
   const offsetY = (frame.height - height) * fraction(position[1] || '50%');
-  // Align the full-resolution OEM crop and its mounting shadow with the cable.
+  // Use the door as a scale reference and keep the charger centered on the cable.
   const snapPixel = value => Math.round(value * window.devicePixelRatio) / window.devicePixelRatio;
-  const chargerWidth = snapPixel(width * (31 / 1671));
-  heroCharger.style.left = `${snapPixel(frame.left - hero.left + offsetX + width * (1303.5 / 1671))}px`;
-  heroCharger.style.top = `${snapPixel(frame.top - hero.top + offsetY + height * (634.7 / 941))}px`;
+  const chargerWidth = snapPixel(width * (19 / 1671));
+  const chargerHeight = snapPixel(chargerWidth * 1750 / 1088);
+  const cableX = frame.left - hero.left + offsetX + width * (1320.5 / 1671);
+  const cableY = frame.top - hero.top + offsetY + height * (685 / 941);
+  heroCharger.style.left = `${snapPixel(cableX - chargerWidth / 2)}px`;
+  heroCharger.style.top = `${snapPixel(cableY - chargerHeight)}px`;
   heroCharger.style.width = `${chargerWidth}px`;
-  heroCharger.style.height = `${snapPixel(chargerWidth * 1750 / 1088)}px`;
-  heroCharger.style.setProperty('--charger-scale', width / 1671);
+  heroCharger.style.height = `${chargerHeight}px`;
+  heroCharger.style.setProperty('--charger-scale', chargerWidth / 31);
   // Measure the visible text, rather than hiding devices behind empty copy space.
   const obstacles = [...document.querySelectorAll('.hero-content .eyebrow, .hero-content h1, .hero-actions a')].flatMap(element => {
     const range = document.createRange();
