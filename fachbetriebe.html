@@ -14,144 +14,80 @@
   <title>eHive für Fachbetriebe | Händlerpreise &amp; Fernwartung</title>
   <link rel="canonical" href="https://www.ehiv3.de/fachbetriebe.html" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="homepage.css" />
+  <link rel="stylesheet" href="fachbetriebe.css" />
+  <link rel="stylesheet" href="/rahmen.css" />
 </head>
-<body class="b2b-page">
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt</a>
 <div data-include="header"></div>
 
-<main>
-  <section class="b2b-hero">
-    <div class="container b2b-hero-grid b2b-hero-grid--text-only">
-      <div class="b2b-hero-copy">
-        <p class="b2b-eyebrow">Warum eHive One?</p>
-        <h1>eHive One im B2B</h1>
-        <p class="b2b-lead">Mit eHive One verbindest du PV-Anlage, Speicher, Wallbox und Wärmepumpe auf einer offenen Plattform. Das System läuft lokal und bleibt auch nach der Inbetriebnahme gut zu warten.</p>
-        <div class="b2b-trust" aria-label="Vorteile im Überblick"><span>Lokaler Betrieb</span><span>Offene Schnittstellen</span><span>Fernwartung</span></div>
+<main id="inhalt">
+  <section class="partner-hero" aria-labelledby="partner-title">
+    <div class="wrap partner-split">
+      <div>
+        <p class="eyebrow">Für Elektro- und Solarfachbetriebe</p>
+        <h1 id="partner-title">eHive One im B2B</h1>
+        <p class="partner-lead">Verbinde PV-Anlage, Speicher, Wallbox und Wärmepumpe auf einer lokalen Plattform. Auch nach der Inbetriebnahme kannst du die Anlage deiner Kunden betreuen und erweitern.</p>
+        <a class="button button-dark" data-mail-template="b2b" href="mailto:b2b@ehiv3.de?subject=%5BB2B%5D%20Preisanfrage">Händlerangebot anfragen</a>
       </div>
-    </div>
-  </section>
-
-  <section class="b2b-customer-installation" aria-label="eHive One in einer Kundenanlage">
-    <div class="container">
       <figure>
-        <img src="img/kundeninstallation-ehive-one.png" width="1448" height="1086" alt="eHive One montiert in der Elektroverteilung eines Kunden" loading="lazy" />
+        <img src="img/kundeninstallation-ehive-one.webp" width="1448" height="1086" alt="eHive One auf der Hutschiene in der Elektroverteilung eines Kunden" fetchpriority="high" />
+        <figcaption>eHive One in einer Kundenanlage</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="b2b-intro" id="vorteile">
-    <div class="container">
-      <p class="b2b-eyebrow">Für Planung und Betrieb</p>
-      <div class="b2b-intro-grid">
-        <h2>Eine gemeinsame Basis für unterschiedliche Anlagen</h2>
-        <p>Bei deinen Kunden kommen unterschiedliche Hersteller und Gerätekombinationen zusammen. eHive One stellt dafür eine lokale Plattform mit Ethernet, PoE, RS485 und USB-C bereit. Du entscheidest passend zum Projekt, welche Komponenten du einsetzt.</p>
-      </div>
+  <section class="wrap section" id="vorteile" aria-labelledby="betrieb-title">
+    <div class="section-intro">
+      <h2 id="betrieb-title">Eine Plattform für unterschiedliche Kundenanlagen</h2>
+      <p>Mit Ethernet, PoE, RS485 und USB-C bindest du Geräte verschiedener Hersteller ein. Du entscheidest, welche Komponenten zum Projekt passen.</p>
+    </div>
+    <div class="partner-benefits">
+      <article><h3>Updates und Erweiterungen</h3><p>Halte Software und Apps auf dem aktuellen Stand. Kommen später Geräte oder neue Aufgaben hinzu, kannst du die bestehende Installation erweitern.</p></article>
+      <article><h3>Dein eigener Markenauftritt</h3><p>Du möchtest eHive One unter deiner Marke anbieten? Sprich uns auf White Label an. Gemeinsam klären wir, welche Anpassungen zu deinem Projekt passen.</p></article>
+      <article><h3>Hilfe bei der Einrichtung</h3><p>Im <a class="text-link" href="https://ehive-dev.github.io/doc/">Handbuch</a> findest du Anleitungen für die Inbetriebnahme. Die KI-Unterstützung beantwortet Fragen auf Basis der eHive-Dokumentation.</p></article>
     </div>
   </section>
 
-  <section class="b2b-benefits" aria-label="Vorteile für Fachbetriebe">
-    <div class="container b2b-benefit-grid">
-      <article class="b2b-benefit b2b-benefit--wide">
-        <span class="b2b-number">01</span><div><h3>Wartung und Diagnose</h3><p>Prüfe Status, Dienste und Protokolle an einer Stelle. So grenzt du Probleme mit Zähler, Wechselrichter, Speicher oder Wallbox schneller ein.</p></div>
-      </article>
-      <article class="b2b-benefit">
-        <span class="b2b-number">02</span><div><h3>Fernwartung</h3><p>Greife per Browser-SSH oder mit deinen eigenen SSH-Werkzeugen auf das System zu. Viele Software- und Konfigurationsaufgaben erledigst du ohne Vor-Ort-Termin.</p></div>
-      </article>
-      <article class="b2b-benefit">
-        <span class="b2b-number">03</span><div><h3>Offenes System</h3><p>Du bist nicht an einen einzelnen Gerätehersteller gebunden. Die vorhandenen Schnittstellen geben dir Spielraum für unterschiedliche Anlagenkonzepte.</p></div>
-      </article>
-      <article class="b2b-benefit">
-        <span class="b2b-number">04</span><div><h3>Updates</h3><p>Halte Software und installierte Apps auf dem aktuellen Stand. Für neue Softwarefunktionen musst du nicht gleich die Hardware austauschen.</p></div>
-      </article>
-      <article class="b2b-benefit">
-        <span class="b2b-number">05</span><div><h3>Erweiterungen</h3><p>Ergänze später weitere Geräte und Anwendungen. Die offene Systembasis und zusätzliche eHive Apps geben dir dafür die nötige Flexibilität.</p></div>
-      </article>
-      <article class="b2b-benefit">
-        <span class="b2b-number">06</span><div><h3>Mach es zu deinem.</h3><p>Du möchtest eHive One unter deinem eigenen Markenauftritt anbieten? Sprich uns auf White Label an. Gemeinsam klären wir, welche Anpassungen zu deinem Projekt passen.</p></div>
-      </article>
-      <article class="b2b-benefit b2b-benefit--full">
-        <span class="b2b-number">07</span><div><h3>Antworten, wenn du sie brauchst.</h3><p>Dokumentation und Hilfestellungen sind jederzeit online verfügbar. Die KI-Unterstützung führt dich schneller zur passenden Stelle und beantwortet Fragen auf Basis der eHive-Dokumentation.</p></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="b2b-service">
-    <div class="container b2b-service-grid">
+  <section class="local-section" aria-labelledby="service-title">
+    <div class="wrap partner-split">
       <div>
-        <p class="b2b-eyebrow">Fernzugriff im Servicefall</p>
-        <h2>Prüfe zuerst aus der Ferne</h2>
-        <figure class="b2b-remote-visual">
-          <img src="img/news/ehive-electrician-remote-service-v2.png" width="1672" height="941" alt="Elektrofachkraft betreut ein eHive-Energiesystem aus der Ferne" loading="lazy" />
-          <figcaption><strong>Weniger Servicefahrten.</strong> Prüfe den Systemstatus, grenze Fehler ein und erledige Softwareanpassungen aus der Ferne. So fährst du nur dann zum Kunden, wenn vor Ort wirklich etwas zu tun ist.</figcaption>
-        </figure>
+        <p class="eyebrow light">Wartung und Diagnose</p>
+        <h2 id="service-title">Fernwartung im Servicefall</h2>
+        <ol class="partner-steps">
+          <li><h3>Anlage erreichen</h3><p>Nutze den autorisierten Fernzugang über Browser-SSH oder mit deinen eigenen SSH-Werkzeugen.</p></li>
+          <li><h3>Ursache eingrenzen</h3><p>Prüfe Status, Dienste und Protokolle von Zähler, Wechselrichter, Speicher oder Wallbox.</p></li>
+          <li><h3>Problem lösen</h3><p>Passe die Konfiguration an, spiele ein Update ein oder plane gezielt einen Vor-Ort-Termin.</p></li>
+        </ol>
       </div>
-      <div class="b2b-service-steps">
-        <div><span>1</span><p><strong>Anlage erreichen</strong>Autorisierten Fernzugang nutzen, ohne das Gerät offen ins Internet zu stellen.</p></div>
-        <div><span>2</span><p><strong>Ursache eingrenzen</strong>Status und Protokolle prüfen, Konfiguration nachvollziehen.</p></div>
-        <div><span>3</span><p><strong>Problem lösen</strong>Parameter anpassen, Update einspielen oder einen gezielten Vor-Ort-Einsatz planen.</p></div>
-      </div>
+      <figure><img src="img/news/ehive-electrician-remote-service-v2.webp" width="1672" height="941" alt="Elektrofachkraft betreut ein eHive-Energiesystem aus der Ferne" loading="lazy" /></figure>
     </div>
   </section>
 
-  <section class="b2b-conditions" id="haendlerpreise">
-    <div class="container b2b-conditions-panel">
-      <div>
-        <p class="b2b-eyebrow">Händlerpreise</p>
-        <h2>Deine B2B Preise</h2>
-        <p>Du möchtest eHive One in deinen Kundenprojekten einsetzen? Schick uns deine Firmendaten, die geplante Menge und deine typischen Anlagenkomponenten. Im Angebot nennen wir die Gerätevariante, die vereinbarten Funktionen und gegebenenfalls zusätzliche Leistungen. Für unsere Angebote gelten die beigefügten <a href="agb.html">Allgemeinen Geschäftsbedingungen</a>.</p>
-        <ul>
-          <li>Preise passend zur Abnahmemenge</li>
-          <li>Technische Abstimmung vor der Bestellung</li>
-          <li>Direkter Kontakt zu eHive</li>
-        </ul>
-      </div>
-      <aside class="b2b-contact-card">
-        <p class="b2b-contact-label">B2B-Anfrage</p>
-        <h3>Erzähl uns von deinem Projekt.</h3>
-        <p>Ein paar Eckdaten reichen. Wir melden uns mit einem passenden Angebot bei dir.</p>
-        <a class="b2b-button b2b-button--primary" data-mail-template="b2b" href="mailto:b2b@ehiv3.de?subject=%5BB2B%5D%20Preisanfrage">Frag uns an</a>
-        <a class="b2b-mail" data-mail-template="b2b" href="mailto:b2b@ehiv3.de?subject=%5BB2B%5D%20Preisanfrage">b2b@ehiv3.de</a>
-      </aside>
+  <section class="section wrap partner-split" id="haendlerpreise" aria-labelledby="angebot-title">
+    <div>
+      <p class="eyebrow">Händlerpreise</p>
+      <h2 id="angebot-title">Ein Angebot für deinen Fachbetrieb</h2>
+      <p class="partner-lead">Die Preise richten sich nach deiner Abnahmemenge. Vor der Bestellung stimmen wir die technischen Anforderungen mit dir ab. Dein Angebot nennt Gerätevariante, vereinbarte Funktionen und zusätzliche Leistungen. Es gelten die beigefügten <a class="text-link" href="agb.html">AGB</a>.</p>
+    </div>
+    <div class="partner-contact">
+      <h3>B2B-Anfrage</h3>
+      <p>Schick uns deine Firmendaten, die geplante Stückzahl und die Komponenten, die du typischerweise einsetzt.</p>
+      <a class="button button-dark" data-mail-template="b2b" href="mailto:b2b@ehiv3.de?subject=%5BB2B%5D%20Preisanfrage">Angebot per E-Mail anfragen</a>
+      <a class="partner-mail" data-mail-template="b2b" href="mailto:b2b@ehiv3.de?subject=%5BB2B%5D%20Preisanfrage">b2b@ehiv3.de</a>
     </div>
   </section>
 
-  <section class="section product-closing b2b-closing" id="abschluss">
-    <div class="cta-sun" aria-hidden="true">
-      <svg viewBox="0 0 240 240" focusable="false">
-        <defs><radialGradient id="b2b-cta-sun-fill" cx="38%" cy="34%"><stop offset="0" stop-color="#fff7a8"/><stop offset=".62" stop-color="#ffd84d"/><stop offset="1" stop-color="#f6b51f"/></radialGradient></defs>
-        <g class="cta-sun-rays"><path d="M120 8c8 13 8 26 0 39M120 193c8 13 8 26 0 39M8 120c13-8 26-8 39 0M193 120c13-8 26-8 39 0M40 40c15 4 24 13 27 27M173 173c15 4 24 13 27 27M200 40c-15 4-24 13-27 27M67 173c-15 4-24 13-27 27"/></g>
-        <circle class="cta-sun-disc" cx="120" cy="120" r="61" fill="url(#b2b-cta-sun-fill)"/>
-        <g class="cta-sun-face"><path class="cta-sun-eye" d="M87 110q9-10 18 0"/><path class="cta-sun-eye" d="M135 110q9-10 18 0"/><path class="cta-sun-smile" d="M92 135q28 27 56 0"/><circle class="cta-sun-cheek" cx="85" cy="131" r="7"/><circle class="cta-sun-cheek" cx="155" cy="131" r="7"/></g>
-      </svg>
-    </div>
-    <div class="container cta-panel">
-      <div class="cta-panel-copy">
-        <span class="cta-label">Dein Projekt. Deine Lösung.</span>
-        <h2 class="cta-kicker" aria-label="Bist du bereit?"><span aria-hidden="true"><i style="--i:0">B</i><i style="--i:1">I</i><i style="--i:2">S</i><i style="--i:3">T</i><i class="cta-space" style="--i:4">&nbsp;</i><i style="--i:5">D</i><i style="--i:6">U</i><br><i style="--i:7">B</i><i style="--i:8">E</i><i style="--i:9">R</i><i style="--i:10">E</i><i style="--i:11">I</i><i style="--i:12">T</i><i style="--i:13">?</i></span></h2>
-        <p class="cta-question">Für dein nächstes Kundenprojekt.</p>
-        <p class="cta-text">Setze eHive One in deinen Projekten ein und bleibe auch nach der Inbetriebnahme flexibel.</p>
-        <a class="cta-shop-link" data-mail-template="b2b" href="mailto:b2b@ehiv3.de?subject=%5BB2B%5D%20Preisanfrage">Frag uns an</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="b2b-final">
-    <div class="container">
-      <p>Weitere Informationen</p>
-      <h2>Produkt und Dokumentation</h2>
-      <div class="b2b-actions">
-        <a class="b2b-button b2b-button--ghost" href="ehive-one.html">Lern mich kennen</a>
-        <div class="product-resource-links">
-          <a href="https://ehive-dev.github.io/doc/" target="_blank" rel="noopener noreferrer">Dokumentation</a>
-          <a href="products/eHive-One-Datenblatt.pdf" target="_blank" rel="noopener">Datenblatt</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <nav class="wrap partner-resources" id="abschluss" aria-label="Produkt und Dokumentation">
+    <a class="text-link" href="ehive-one.html">eHive One im Detail</a>
+    <a class="text-link" href="products/eHive-One-Datenblatt.pdf" target="_blank" rel="noopener">Datenblatt (PDF)</a>
+    <a class="text-link" href="https://ehive-dev.github.io/doc/" target="_blank" rel="noopener noreferrer">Dokumentation</a>
+  </nav>
 </main>
 
 <div data-include="footer"></div>
 <script src="config.js"></script>
-<script src="script.js?v=20261110-knx-release"></script>
+<script src="script.js?v=20261202-layout"></script>
 </body>
 </html>

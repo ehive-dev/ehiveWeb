@@ -759,7 +759,7 @@ Viele Grüße`
     const title = document.createElement("h3");
     const titleLink = document.createElement("a");
     titleLink.className = "news-card-title-link";
-    titleLink.href = item.href || "#";
+    titleLink.href = (item.href || "#").replace(/^https?:\/\/(?:www\.)?ehiv3\.de\//i, "/");
     titleLink.textContent = item.title || "";
     title.appendChild(titleLink);
 
@@ -771,13 +771,13 @@ Viele Grüße`
 
     const link = document.createElement("a");
     link.className = "news-card-link";
-    link.href = item.href || "#";
+    link.href = (item.href || "#").replace(/^https?:\/\/(?:www\.)?ehiv3\.de\//i, "/");
     link.textContent = "Weiterlesen";
     footer.appendChild(link);
 
     if (item.image) {
       const imageLink = document.createElement("a");
-      imageLink.href = item.href || "#";
+      imageLink.href = (item.href || "#").replace(/^https?:\/\/(?:www\.)?ehiv3\.de\//i, "/");
       imageLink.className = "news-card-image-link";
       const image = document.createElement("img");
       image.src = item.image;
@@ -832,14 +832,32 @@ Viele Grüße`
   }
 
   function initMobileNav() {
-    const btn = byId("mobileToggle");
-    const panel = byId("mobilePanel");
-    if (!btn || !panel) return;
-
-    btn.addEventListener("click", () => {
-      panel.classList.toggle("show");
-      btn.setAttribute("aria-expanded", panel.classList.contains("show") ? "true" : "false");
+    const button = document.querySelector(".eh-toggle");
+    const nav = document.querySelector(".eh-navigation");
+    if (!button || !nav) return;
+    function close() {
+      button.setAttribute("aria-expanded", "false");
+      nav.classList.remove("is-open");
+      nav.querySelector("details").open = false;
+    }
+    button.addEventListener("click", () => {
+      if (nav.classList.contains("is-open")) close();
+      else {
+        nav.classList.add("is-open");
+        button.setAttribute("aria-expanded", "true");
+      }
     });
+    document.addEventListener("click", event => {
+      if (!button.contains(event.target) && !nav.contains(event.target)) close();
+      if (event.target.closest(".eh-navigation a")) close();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !event.defaultPrevented && nav.classList.contains("is-open")) {
+        close();
+        button.focus();
+      }
+    });
+    window.matchMedia("(min-width: 951px)").addEventListener("change", close);
   }
 
   function initProductNavMenus() {
@@ -848,7 +866,8 @@ Viele Grüße`
 
     menus.forEach(menu => {
       menu.addEventListener("keydown", event => {
-        if (event.key !== "Escape") return;
+        if (event.key !== "Escape" || !menu.open) return;
+        event.preventDefault();
         menu.open = false;
         menu.querySelector("summary")?.focus();
       });
@@ -865,8 +884,8 @@ Viele Grüße`
   }
 
   function setActiveNav() {
-    const path = navKeyFromPageKey(pageKeyFromUrl(location.href));
-    document.querySelectorAll(".nav-links a, .mobile-panel a").forEach(a => {
+    const path = navKeyFromPageKey(pageKeyFromUrl(location.pathname));
+    document.querySelectorAll(".eh-navigation a:not([href*='#']), .eh-shop, .eh-contact").forEach(a => {
       const href = navKeyFromPageKey(pageKeyFromUrl(a.getAttribute("href") || ""));
       if (href && href === path) {
         a.setAttribute("aria-current", "page");
@@ -1663,6 +1682,12 @@ Viele Grüße`
       }
     };
 
+    document.querySelector("[data-replay]")?.addEventListener("click", () => {
+      playbackCompleted = false;
+      video.currentTime = 0;
+      startPlayback();
+    });
+
     const retryPlayback = () => {
       if (playbackCompleted || video.ended) return;
       if (!video.paused) return;
@@ -1709,7 +1734,7 @@ Viele Grüße`
   }
 
   function syncHeaderHeight() {
-    const header = document.querySelector(".header");
+    const header = document.querySelector(".eh-head");
     if (!header) return;
     const h = header.offsetHeight || 0;
     if (h) document.documentElement.style.setProperty("--header-h", `${h}px`);

@@ -1,15 +1,12 @@
-﻿<header class="header">
-  <div class="container">
-    <nav class="nav" aria-label="Hauptnavigation">
-      <a class="brand brand-stack" href="/" aria-label="eHive Home">
-        <span class="brand-badge" aria-hidden="true"></span>
-      </a>
-
-      <div class="nav-links" role="navigation" aria-label="Navigation">
-        <a href="/">Home</a>
-        <details class="nav-product-menu" data-nav-product-menu>
-          <summary>eHive<span class="nav-product-chevron" aria-hidden="true"></span></summary>
-          <div class="nav-product-panel">
+<header class="eh-head">
+  <div class="eh-bar">
+    <a class="eh-logo" href="/" aria-label="eHive Startseite"><img src="/img/ehive-logo-outline.svg" width="104" height="44" alt="eHive"></a>
+    <button class="eh-toggle" aria-controls="eh-navigation" aria-expanded="false" type="button">Menü</button>
+    <nav id="eh-navigation" class="eh-navigation" aria-label="Hauptnavigation">
+      <a href="/#energiesystem">Dein Energiesystem</a>
+      <details class="eh-products" data-nav-product-menu>
+        <summary>eHive</summary>
+        <div class="eh-products-list">
             <a href="ehive-one.html"><strong>eHive One</strong><span>Hardware und Plattform</span></a>
             <a href="app-store.html"><strong>Apps</strong><span>Energieanwendungen im Überblick</span></a>
             <a href="kompatibilitaet.html"><strong>Kompatibilität</strong><span>Hersteller und Geräte prüfen</span></a>
@@ -19,43 +16,13 @@
             <a href="https://ehive-dev.github.io/doc/" target="_blank" rel="noopener noreferrer"><strong>Handbuch</strong><span>Einrichtung und Bedienung</span></a>
             <a href="bafa-foerderung-energiemanagement.html"><strong>Förderung</strong><span>BAFA-Möglichkeiten einordnen</span></a>
           </div>
-        </details>
-        <a href="shop.html">Shop</a>
-        <a href="fachbetriebe.html">B2B</a>
-        <a class="nav-news-link" href="news.html" data-news-id="2026-11-30-optimizer-winter">News</a>
-        <a href="about.html">Vision</a>
-      </div>
-
-      <div class="nav-actions">
-        <div class="paypal-cart-wrap" aria-label="Warenkorb">
-          <paypal-cart-button data-id="pp-view-cart"></paypal-cart-button>
-        </div>
-        <button id="mobileToggle" class="icon-btn mobile-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
-        </button>
-      </div>
-    </nav>
-
-    <div id="mobilePanel" class="mobile-panel" aria-label="Mobile Navigation">
-      <a href="/">Home</a>
-      <details class="mobile-product-menu" data-nav-product-menu>
-        <summary>eHive<span class="nav-product-chevron" aria-hidden="true"></span></summary>
-        <div>
-          <a href="ehive-one.html">eHive One</a>
-          <a href="app-store.html">Apps</a>
-          <a href="kompatibilitaet.html">Kompatibilität</a>
-          <a href="stromkosten-rechner.html">Stromkosten-Rechner</a>
-          <a href="regulatorik-energiemanagement.html">Regulatorik</a>
-          <a href="products/eHive-One-Datenblatt.pdf" target="_blank" rel="noopener">Technische Daten</a>
-          <a href="https://ehive-dev.github.io/doc/" target="_blank" rel="noopener noreferrer">Handbuch</a>
-          <a href="bafa-foerderung-energiemanagement.html">Förderung</a>
-        </div>
       </details>
-      <a href="shop.html">Shop</a>
-      <a href="fachbetriebe.html">B2B</a>
-      <a class="nav-news-link" href="news.html" data-news-id="2026-11-30-optimizer-winter">News</a>
-      <a href="about.html">Vision</a>
-      <a href="cart.html">Warenkorb</a>
-    </div>
+      <a href="fachbetriebe.html">Für Fachbetriebe</a>
+      <a href="news.html">Wissen &amp; News</a>
+      <a class="eh-extra" href="contact.html">Kontakt</a>
+      <a class="eh-extra" href="cart.html">Warenkorb</a>
+    </nav>
+    <a class="eh-contact" href="contact.html">Kontakt</a>
+    <a class="eh-shop" href="shop.html">Zum Shop</a>
   </div>
 </header>

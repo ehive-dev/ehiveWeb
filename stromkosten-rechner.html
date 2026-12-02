@@ -34,18 +34,19 @@
     "dateModified":"2026-11-13"
   }
   </script>
+<link rel="stylesheet" href="/innen.css">
+<link rel="stylesheet" href="/rahmen.css">
 </head>
 <body class="content-page savings-page">
 <div data-include="header"></div>
 
-<main>
+<main><nav class="seitenpfad container" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-current="page">Stromkosten-Rechner</span></nav>
   <section class="savings-hero" aria-labelledby="savings-title">
     <div class="container savings-hero-grid">
       <div class="savings-hero-copy">
         <p class="eyebrow">eHive One · Stromkosten-Rechner</p>
         <h1 id="savings-title">Was bringt es, deinen Stromverbrauch zu verschieben?</h1>
         <p class="lead">Waschmaschine in die Sonnenstunden, E-Auto in günstige Viertelstunden oder Wärmepumpe in ein preiswertes Zeitfenster: Berechne mit deinen eigenen Werten, welches Einsparpotenzial darin steckt.</p>
-        <a class="btn primary" href="#rechner">Jetzt berechnen</a>
       </div>
 
       <figure class="savings-energy-flow" aria-label="eHive One verbindet Erzeugung, flexible Verbraucher und Stromtarif">
@@ -161,7 +162,6 @@
         <div><p class="eyebrow">Interaktiver Rechner</p><h2 id="calculator-title">Dein Verbrauch. Deine Annahmen.</h2></div>
         <p>Beantworte wenige kurze Fragen. Das Ergebnis und der Live-Trend passen sich sofort an.</p>
       </header>
-      <nav class="savings-mode-links" aria-label="Rechnermodus"><a class="is-active" href="#rechner">Jahresersparnis</a></nav>
       <div class="savings-calculator-grid">
         <form class="savings-form" data-savings-form>
           <fieldset class="savings-basics">
@@ -307,8 +307,6 @@
         <article><span>02</span><h3>Dynamischer Spotmarkt-Tarif</h3><p>Der Börsenanteil des Strompreises folgt dem Spotmarkt. Zum tatsächlichen Endpreis kommen weitere Bestandteile wie Netzentgelte, Steuern und Tarifkosten hinzu. Mit passendem Messsystem kann zeitlich genau abgerechnet werden.</p></article>
         <article><span>03</span><h3>Feste günstige Zeitfenster</h3><p>In vorgegebenen Stunden gilt ein anderer Preis oder Bonus. Entscheidend ist, wie viel Verbrauch tatsächlich in diese Zeitfenster passt, ohne Komfort oder technische Grenzen zu verletzen.</p></article>
       </div>
-      <p class="savings-source-note">Für das E-Auto rechnet das Modell mit 65 % zeitlich verschiebbarem Ladestrom. Die <a href="https://www.now-gmbh.de/wp-content/uploads/2025/01/Einfach-zu-Hause-laden_Studie_Leitstelle-Ladeinfrastruktur.pdf" target="_blank" rel="noopener noreferrer">Studie „Einfach zu Hause laden“ der Nationalen Leitstelle Ladeinfrastruktur</a> ermittelt bei Befragten mit privater Ladeeinrichtung durchschnittlich 75,6 % zu Hause geladenes Ladevolumen, weist aber auf große individuelle Unterschiede hin. Der niedrigere Modellwert berücksichtigt pauschal öffentliches Laden, spontane Fahrten und nicht verschiebbare Ladevorgänge. Die Wärmepumpen-Annahme ist kein zugesagter SG-Ready-Spareffekt. Ihre tatsächliche Verschiebbarkeit hängt von Gebäude, Wärmespeicher, Regelung, Komfortgrenzen und Jahreszeit ab. Grundlagen: <a href="https://www.waermepumpe.de/normen-technik/sg-ready/" target="_blank" rel="noopener noreferrer">SG-Ready-Betriebszustände des Bundesverbands Wärmepumpe</a> und <a href="https://www.ise.fraunhofer.de/content/dam/ise/de/downloads/pdf/Forschungsprojekte/BMWi-03ET1272A-WPsmart_im_Bestand-Schlussbericht.pdf" target="_blank" rel="noopener noreferrer">Fraunhofer-ISE-Felduntersuchung WPsmart im Bestand</a>.</p>
-      <p class="savings-source-note savings-source-note-followup">Tarifbedingungen und Preise ändern sich. Tibber Smart Dynamic wird mit Smart Meter viertelstündlich abgerechnet; der Endpreis hängt unter anderem von Zeitpunkt, Postleitzahl und Netzbetreiber ab. Prüfe deshalb die <a href="https://tibber.com/de/strompreise" target="_blank" rel="noopener noreferrer">aktuellen Tibber-Preise für deine Region</a> und die <a href="https://support.tibber.com/hc/de/articles/48143572102033-So-funktionieren-dynamische-Strompreise" target="_blank" rel="noopener noreferrer">offizielle Preiszusammensetzung</a>. Weitere Tarifbeispiele: <a href="https://octopusenergy.de/dynamic-octopus" target="_blank" rel="noopener noreferrer">Octopus Energy zu dynamicOctopus</a> und <a href="https://octopusenergy.de/octopus-go" target="_blank" rel="noopener noreferrer">Octopus Go</a>. eHive ist mit diesen Anbietern nicht verbunden.</p>
     </div>
   </section>
 
@@ -328,7 +326,7 @@
 
 <div data-include="footer"></div>
 <script src="config.js"></script>
-<script src="script.js?v=20261110-knx-release"></script>
+<script src="script.js?v=20261202-layout"></script>
 <script src="stromkosten-model.js?v=20261113-five-hour-window"></script>
 <script src="stromkosten-rechner.js?v=20261113-five-hour-window"></script>
 <script src="stromkosten-simulation-model.js?v=20261113-five-hour-window"></script>

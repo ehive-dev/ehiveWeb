@@ -1,0 +1,61 @@
+/* Shared navigation and footer for the house landing page and the inner pages. */
+.eh-head {
+  position: fixed; inset: 0 0 auto; z-index: 110; color: #172a35;
+  background: #fff; box-shadow: 0 1px 0 #152c371c;
+}
+.eh-home .eh-head:not(.is-scrolled):not(:has(details[open], .is-open)) {
+  background: linear-gradient(#14273170,transparent); color: white; box-shadow: none;
+}
+.eh-bar {
+  max-width: 1540px; margin: auto; min-height: 76px; padding: 8px clamp(20px,3vw,48px);
+  display: flex; align-items: center; gap: 12px;
+}
+.eh-logo img { width: 104px; height: 44px; object-fit: contain; }
+.eh-home .eh-head:not(.is-scrolled):not(:has(details[open], .is-open)) .eh-logo img { filter: brightness(0) invert(1); }
+.eh-navigation { display: flex; align-items: center; gap: clamp(18px,2.4vw,36px); margin-inline: auto; font-size: .94rem; }
+.eh-head a { color: inherit; text-decoration: none; }
+.eh-head a:hover, .eh-head summary:hover, .eh-navigation a[aria-current=page] { text-decoration: underline; text-underline-offset: 5px; }
+.eh-head .eh-products { position: relative; margin: 0; padding: 0; border: 0; color: inherit; }
+.eh-products > summary { cursor: pointer; list-style: none; font: inherit; padding: 12px 0; }
+.eh-products > summary::-webkit-details-marker { display:none; }
+.eh-products > summary::after { content: ''; display: inline-block; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-3px) rotate(45deg); margin-left: 9px; }
+.eh-products[open] > summary::after { transform: rotate(225deg); }
+.eh-products-list {
+  position: absolute; top: 100%; left: -88px; width: min(590px,90vw); padding: 16px;
+  max-height: calc(100dvh - 84px); overflow: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  border: 1px solid #d5dfe2; background: white; color: #18313f; border-radius: 12px; box-shadow: 0 12px 30px #172f3a24;
+}
+.eh-products-list a { display: grid; gap: 3px; padding: 10px 12px; border-radius: 6px; }
+.eh-products-list a:hover,.eh-products-list a:focus-visible { background: #f0f5f6; }
+.eh-products-list span { color: #52646d; font-size: .875rem; line-height: 1.4; }
+.eh-bar .eh-contact,.eh-bar .eh-shop,.eh-toggle { border: 1px solid currentColor; border-radius: 6px; padding: 9px 16px; font-size: .875rem; font-weight:550; }
+.eh-bar .eh-shop { background:#202529; color:white; border-color:#202529; }
+.eh-toggle { display:none; color:inherit; background:transparent; }
+.eh-foot { padding: clamp(36px,5vw,68px) 0 25px; background:#142d3b; color:#f5f8fa; }
+.eh-foot-grid,.eh-foot-base { width:min(1220px,calc(100% - 48px)); margin:auto; }
+.eh-foot-grid { display:grid; grid-template-columns:1.3fr repeat(3,1fr); gap:32px; }
+.eh-foot h2 { font-size:1rem; color:white; letter-spacing:0; margin:0 0 14px; }
+.eh-foot a,.eh-foot p,.eh-foot-base { font-size:.9rem; line-height:1.7; color:#dae5eb; }
+.eh-foot a { display:block; text-decoration:none; margin-bottom:5px; }
+.eh-foot a:hover { color:white; text-decoration:underline; }
+.eh-foot-brand img { width:108px; height:auto; filter:brightness(0) invert(1); }
+.eh-foot-base,.eh-foot-base>div { display:flex; flex-wrap:wrap; gap:8px 18px; }
+.eh-foot-base { justify-content:space-between; margin-top:32px; padding-top:16px; border-top:1px solid #ffffff36; }
+@media(max-width:950px){
+  .eh-bar { min-height:64px; }
+  .eh-toggle { display:block; margin-left:auto; }
+  .eh-navigation { display:none; position:absolute; inset:100% 0 auto; max-height:calc(100dvh - 64px); overflow:auto; background:white; color:#172a35; padding:12px 20px; box-shadow:0 12px 18px #172f3a26; }
+  .eh-navigation.is-open { display:grid; gap:0; }
+  .eh-navigation>a { padding:12px 0; }
+  .eh-products-list { position:static; width:100%; max-height:none; box-shadow:none; }
+}
+@media(max-width:700px){
+  .eh-contact { display:none; }
+  .eh-bar { gap:8px; padding-inline:16px; }
+  .eh-products-list { grid-template-columns:1fr; padding:4px; }
+  .eh-foot-grid { grid-template-columns:1fr 1fr; gap:26px 16px; }
+  .eh-foot-grid>div:first-child,.eh-foot-grid>div:last-child { grid-column:1/-1; }
+}
+
+.eh-navigation .eh-extra { display:none; }
+@media (max-width:950px) { .eh-navigation .eh-extra { display:block; } }

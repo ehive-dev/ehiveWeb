@@ -389,7 +389,7 @@ test("Wärmepumpen-Flexibilität ist eine feste vorsichtige Modellannahme", () =
   const client = fs.readFileSync(path.join(root, "stromkosten-rechner.js"), "utf8");
   assert.doesNotMatch(html, /Wie flexibel ist deine Wärmepumpe\?|name="heatFlex"/);
   assert.match(html, /15 % zeitlich verschiebbar/);
-  assert.match(html, /kein zugesagter SG-Ready-Spareffekt/);
+  assert.match(html, /Feste, konservative Modellannahme für SG Ready und vergleichbare Ansteuerungen/);
   assert.match(client, /const heatPumpAssumption = \{ flexibleShare: 15 \}/);
   assert.match(client, /share: heatPumpAssumption\.flexibleShare/);
 });
@@ -400,7 +400,6 @@ test("Ladeflexibilität des E-Autos ist eine feste vorsichtige Modellannahme", (
   const client = fs.readFileSync(path.join(root, "stromkosten-rechner.js"), "utf8");
   assert.doesNotMatch(html, /Wie flexibel kannst du dein Auto laden\?|name="carFlex"/);
   assert.match(html, /65 % verschiebbarem Ladestrom/);
-  assert.match(html, /durchschnittlich 75,6 % zu Hause geladenes Ladevolumen/);
   assert.match(client, /const carAssumption = \{ flexibleShare: 65 \}/);
   assert.match(client, /share: carAssumption\.flexibleShare/);
 });

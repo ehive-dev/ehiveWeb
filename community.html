@@ -1,0 +1,64 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Erfahrungen und Anlagen aus der eHive Community."><link rel="canonical" href="https://www.ehiv3.de/community.html"><title>Dein eHive System – Community</title><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="/innen.css">
+<link rel="stylesheet" href="/rahmen.css">
+</head><body class="content-page"><div data-include="header"></div><main><nav class="seitenpfad container" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-current="page">Community</span></nav><section class="section" aria-labelledby="community-title">
+  <div class="container narrow">
+    <p class="logo-strip-title">#DEIN SYSTEM</p>
+    <h1 id="community-title">Zeig dein eHive System</h1>
+    <p class="system-report-intro">Du nutzt eHive One bereits? Teile deine Erfahrung und Fotos deiner Anlage direkt mit der Community.</p>
+    <button class="btn primary system-report-toggle" type="button" data-system-report-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="systemReportDialog">Bist du schon dabei? Dann zeig uns deine Anlage</button>
+    <dialog id="systemReportDialog" class="system-report-dialog" data-system-report-dialog aria-labelledby="systemReportDialogTitle">
+      <div class="system-report-dialog-shell">
+        <header class="system-report-dialog-header">
+          <div><p class="logo-strip-title">#DEIN SYSTEM</p><h3 id="systemReportDialogTitle">Zeig uns deine Anlage</h3></div>
+          <button class="system-report-dialog-close" type="button" data-system-report-dialog-close aria-label="Dialog schließen">×</button>
+        </header>
+    <form id="systemReportForm" class="system-report-form" data-system-report-form enctype="multipart/form-data">
+      <div class="system-report-grid">
+        <label>Dein Name oder Anzeigename<input name="displayName" type="text" minlength="2" maxlength="80" autocomplete="name" required></label>
+        <label>Firmenname <span>Optional, wird veröffentlicht</span><input name="companyName" type="text" maxlength="120" autocomplete="organization" placeholder="z. B. Muster Elektro GmbH"></label>
+        <label>Stadt <span>Optional, wird veröffentlicht</span><input name="city" type="text" maxlength="80" autocomplete="address-level2" placeholder="z. B. Passau"></label>
+        <label>E-Mail-Adresse <span>Wird nicht veröffentlicht</span><input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+      </div>
+      <label>Deine Bewertung für eHive One <span>Optional – bitte selbst auswählen</span><select name="rating"><option value="">Keine Sternebewertung</option><option value="1">1 von 5 Sternen</option><option value="2">2 von 5 Sternen</option><option value="3">3 von 5 Sternen</option><option value="4">4 von 5 Sternen</option><option value="5">5 von 5 Sternen</option></select></label>
+      <label>Überschrift für deinen Bericht<input name="title" type="text" minlength="5" maxlength="120" placeholder="z. B. eHive One mit PV, Speicher und zwei Wallboxen" required></label>
+      <div class="system-report-grid system-report-content-grid">
+        <label>Welche Hardware nutzt du? <span>Bitte eine Komponente pro Zeile</span><textarea name="components" rows="5" minlength="10" maxlength="1000" placeholder="Wechselrichter&#10;Speicher&#10;Wallbox&#10;Wärmepumpe&#10;Energiezähler" required></textarea></label>
+        <label>Dein Erfahrungsbericht<textarea name="report" rows="5" minlength="30" maxlength="5000" placeholder="Wie nutzt du eHive One und was funktioniert für dich besonders gut?" required></textarea></label>
+      </div>
+      <fieldset class="system-report-software">
+        <legend>Welche Software nutzt du?</legend>
+        <p>Wähle die eingesetzten eHive-Apps aus und ergänze bei Bedarf weitere Software.</p>
+        <div class="system-report-software-options">
+          <label><input type="checkbox" name="softwareApps" value="Administration"><span>Administration</span></label>
+          <label><input type="checkbox" name="softwareApps" value="HiveScope"><span>HiveScope</span></label>
+          <label><input type="checkbox" name="softwareApps" value="chargeLedger"><span>chargeLedger</span></label>
+          <label><input type="checkbox" name="softwareApps" value="tenantLedger"><span>tenantLedger</span></label>
+          <label><input type="checkbox" name="softwareApps" value="wattRadar"><span>wattRadar</span></label>
+          <label><input type="checkbox" name="softwareApps" value="ioManager"><span>ioManager</span></label>
+          <label><input type="checkbox" name="softwareApps" value="TunnelManager"><span>TunnelManager</span></label>
+          <label><input type="checkbox" name="softwareApps" value="HiveBus"><span>HiveBus</span></label>
+          <label><input type="checkbox" name="softwareApps" value="KNX Bridge"><span>KNX Bridge</span></label>
+          <label><input type="checkbox" name="softwareApps" value="charge&amp;go"><span>charge&amp;go</span></label>
+        </div>
+        <label class="system-report-software-other">Weitere Software <span>Optional, bitte eine Anwendung pro Zeile</span><textarea name="softwareOther" rows="3" maxlength="1000" placeholder="evcc&#10;Home Assistant&#10;Node-RED"></textarea></label>
+      </fieldset>
+      <div class="system-report-media-grid">
+        <div class="system-report-photo-fields">
+          <label>Fotos deiner Anlage <span>1 bis 5 Bilder, JPEG, PNG oder WebP, jeweils maximal 8 MB. Entferne vorher bei Bedarf Standortdaten aus den Bildern.</span><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required data-system-report-photos></label>
+          <label data-system-report-cover-field hidden>Übersichtsbild <span>Welches Foto soll in der Vorschau erscheinen?</span><select name="coverPhotoPosition" required data-system-report-cover><option value="">Zuerst Fotos auswählen</option></select></label>
+        </div>
+      </div>
+      <div class="system-report-photo-list" data-system-report-photo-list aria-live="polite"></div>
+      <label class="system-report-consent"><input name="consent" type="checkbox" value="yes" required><span>Ich darf die hochgeladenen Fotos und den Bericht veröffentlichen und bin mit der unmittelbaren Veröffentlichung auf dieser Website einverstanden. Die <a href="datenschutz.html">Datenschutzhinweise</a> habe ich gelesen.</span></label>
+      <div class="system-report-turnstile" data-system-report-turnstile></div>
+      <div class="system-report-actions"><button class="btn primary" type="submit">Senden</button><p>Dein Beitrag erscheint direkt nach dem Senden.</p></div>
+      <p class="system-report-status" data-system-report-status role="status" aria-live="polite"></p>
+    </form>
+      </div>
+    </dialog>
+    <section class="system-report-feed" aria-label="Community-Beiträge">
+      <div class="system-report-feed-grid" data-system-report-feed><p class="system-report-feed-empty">Noch keine Anlagenberichte veröffentlicht.</p></div>
+    </section>
+  </div>
+</section>
+</main><div data-include="footer"></div><script src="config.js"></script><script src="script.js?v=20261202-layout"></script></body></html>

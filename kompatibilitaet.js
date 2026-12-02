@@ -15,6 +15,7 @@
 
   const filterManufacturers = () => {
     const query = normalize(input.value);
+    const terms = query.split(/\s+/).filter(Boolean);
     let visibleManufacturers = 0;
     let visibleCategories = 0;
 
@@ -23,7 +24,7 @@
       category.querySelectorAll("[data-manufacturer]").forEach((manufacturer) => {
         const brand = normalize(manufacturer.dataset.brand || "");
         const models = normalize(manufacturer.dataset.models || manufacturer.textContent);
-        const matches = !query || brand.includes(query) || models.includes(query);
+        const matches = terms.every((term) => brand.includes(term) || models.includes(term));
         const details = manufacturer.querySelector("details");
 
         if (details && query && matches && !brand.includes(query)) {
@@ -67,4 +68,11 @@
     filterManufacturers();
     input.focus();
   });
+
+  const requestedDevice = new URLSearchParams(window.location.search).get("device");
+  if (requestedDevice) {
+    input.value = requestedDevice.slice(0, 500);
+    filterManufacturers();
+    input.scrollIntoView({ block: "center", behavior: "instant" });
+  }
 })();

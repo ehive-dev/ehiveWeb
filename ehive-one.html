@@ -296,10 +296,123 @@
   ]
 }
   </script>
+<link rel="stylesheet" href="/innen.css">
+<link rel="stylesheet" href="/rahmen.css">
 </head>
 <body class="content-page ehive-one-page">
 <div data-include="header"></div>
 <main>
+<section class="hero-product-video" id="produktvideo" aria-label="Produktvideo eHive One">
+  <div class="container">
+    <div class="hero-product-video-stage" data-hero-video-stage>
+      <button class="hero-video-qr-trigger" type="button" data-demo-open style="--x: 27.5%; --y: 45%;" aria-label="QR Demo öffnen" title="QR Demo">
+        <span class="hero-video-qr-trigger-inner" aria-hidden="true"></span>
+      </button>
+
+      <video
+        class="hero-product-video-media"
+        data-hero-product-video
+        autoplay
+        muted
+        playsinline
+        webkit-playsinline
+        x5-playsinline
+        x5-video-player-type="h5"
+        x5-video-player-fullscreen="false"
+        x-webkit-airplay="deny"
+        noremoteplayback
+        controlslist="nodownload noplaybackrate noremoteplayback"
+        preload="auto"
+        disablepictureinpicture
+        aria-label="Produktvideo eHive One"
+      >
+        <source src="videos/eHive-v78.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-video-hotspots" data-hero-video-hotspots aria-hidden="true">
+        <button class="hero-video-hotspot" data-video-hotspot type="button" style="--x: 20%; --y: 3%;">
+          <span class="hero-video-hotspot-dot" aria-hidden="true"></span>
+          <span class="hero-video-hotspot-card">
+            <strong>S1</strong>
+            <span>für § 14a EnWG.</span>
+          </span>
+        </button>
+
+        <button class="hero-video-hotspot" data-video-hotspot type="button" style="--x: 34%; --y: 3%;">
+          <span class="hero-video-hotspot-dot" aria-hidden="true"></span>
+          <span class="hero-video-hotspot-card">
+            <strong>RS485</strong>
+            <span>Schnittstelle für die Feldbus-Kommunikation.</span>
+          </span>
+        </button>
+
+        <button class="hero-video-hotspot" data-video-hotspot type="button" style="--x: 20%; --y: 90%;">
+          <span class="hero-video-hotspot-dot" aria-hidden="true"></span>
+          <span class="hero-video-hotspot-card">
+            <strong>12-30VDC</strong>
+            <span>Versorgungsspannung 12 bis 30 VDC.</span>
+          </span>
+        </button>
+
+        <button class="hero-video-hotspot" data-video-hotspot type="button" style="--x: 34%; --y: 90%;">
+          <span class="hero-video-hotspot-dot" aria-hidden="true"></span>
+          <span class="hero-video-hotspot-card">
+            <strong>RJ45</strong>
+            <span>Ethernet-Anschluss für Netzwerk und PoE.</span>
+          </span>
+        </button>
+
+        <button class="hero-video-hotspot" data-video-hotspot type="button" style="--x: 37%; --y: 40%;">
+          <span class="hero-video-hotspot-dot" aria-hidden="true"></span>
+          <span class="hero-video-hotspot-card">
+            <strong>USB-C</strong>
+            <span>Für NVMe-Erweiterung oder WLAN-Adapter nutzbar.</span>
+          </span>
+        </button>
+
+        <button class="hero-video-hotspot" data-video-hotspot type="button" style="--x: 27%; --y: 54%;">
+          <span class="hero-video-hotspot-dot" aria-hidden="true"></span>
+          <span class="hero-video-hotspot-card">
+            <strong>QR-Code</strong>
+            <span>Schneller Zugriff auf Einrichtung, Doku oder Systeminformationen.</span>
+          </span>
+        </button>
+      </div>
+
+      <aside class="hero-video-notes" data-hero-video-notes aria-hidden="true">
+        <p class="hero-video-notes-title">Energie intelligent steuern.</p>
+        <p class="hero-video-notes-text">eHive One verbindet PV-Anlage, Speicher, Wallbox, Wärmepumpe und weitere Verbraucher in einem lokalen System.<br>So kannst du deinen Eigenverbrauch optimieren, PV-Überschuss nutzen und dynamische Stromtarife berücksichtigen.</p>
+        <ul class="hero-video-notes-list">
+          <li>
+            <a class="hero-video-note-trigger hero-video-note-jump" href="evcc-ohne-cloud.html" data-open-note-jump>Keine Cloud.</a>
+          </li>
+          <li>
+            <a class="hero-video-note-trigger hero-video-note-jump" href="community.html" data-open-note-jump>Starke Community.</a>
+          </li>
+          <li>
+            <a class="hero-video-note-trigger hero-video-note-jump" href="evcc.html#screenshots" data-open-note-jump>App für iOS & Android.</a>
+          </li>
+          <li>
+            <a class="hero-video-note-trigger hero-video-note-jump" href="app-store.html#APPSTORE" data-open-note-jump>AppStore für regelmäßig neue Apps.</a>
+          </li>
+          <li>
+            <a class="hero-video-note-trigger hero-video-note-jump" href="kompatibilitaet.html" data-open-note-jump>Hersteller unabhängig.</a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+    <div class="video-intro"><button class="btn" type="button" data-replay>Video erneut abspielen</button></div>
+  </div>
+</section>
+
+<div class="hero-demo-window" data-demo-window aria-hidden="true">
+  <div class="hero-demo-window-backdrop" data-demo-close></div>
+  <div class="hero-demo-window-panel" role="dialog" aria-modal="true" aria-label="evcc Demo">
+    <button class="hero-demo-window-close" type="button" data-demo-close aria-label="Demo schließen">X</button>
+    <iframe class="hero-demo-window-frame" data-demo-frame title="evcc Demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</div>
+
   <section class="product-hero">
     <div class="container product-hero-grid">
       <div class="product-hero-copy">
@@ -307,11 +420,9 @@
         <h1>eHive One: evcc Hardware für die Hutschiene.</h1>
         <p class="lead">eHive One ist die kompakte Plattform für evcc im Schaltschrank: mit Ethernet, RS485, Digitaleingang und Versorgung über 12–30 V DC oder PoE. Verbinde kompatible Wallboxen, PV-Anlagen, Speicher und weitere Verbraucher in deinem lokalen Energiemanagement.</p>
         <div class="product-actions">
-          <a class="btn primary" href="shop.html">Varianten &amp; Preise im Shop</a>
           <div class="product-resource-links">
             <a href="https://ehive-dev.github.io/doc/" target="_blank" rel="noopener noreferrer">Dokumentation</a>
             <a href="products/eHive-One-Datenblatt.pdf" target="_blank" rel="noopener">Datenblatt</a>
-            <a href="#kundenbewertungen">Kundenbewertungen</a>
           </div>
         </div>
         <p>Für die feste Installation auf der Hutschiene. Nach der Montage richtest du deine Geräte und die gewünschten Funktionen passend zur Anlage ein.</p>
@@ -320,7 +431,7 @@
         </ul>
       </div>
       <div class="product-visual">
-        <img src="products/ehive-one-transparent.webp" srcset="products/ehive-one-transparent-768.webp 768w, products/ehive-one-transparent.webp 1278w" sizes="(max-width: 760px) calc(100vw - 32px), 600px" fetchpriority="high" alt="eHive One Hutschienen-Computer für evcc" width="1278" height="1230">
+        <img src="img/ehive-one-v133-front.webp" width="1988" height="1536" alt="eHive One in der Frontansicht" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -329,28 +440,6 @@
     <div class="container narrow">
       <h2>Was ist eHive One?</h2>
       <p>eHive One ist eine kompakte Plattform für lokales Energiemanagement und evcc auf der Hutschiene. Sie führt Energieflüsse, Ladepunkte und Automatisierungen zentral zusammen und ist für den dauerhaften Einbau im Schaltschrank ausgelegt. Die angeschlossenen Geräte bleiben herstellerübergreifend kombinierbar, Steuerung und Betriebsdaten liegen im lokalen Netzwerk. Der Ratgeber <a href="evcc-hardware.html">evcc Hardware: selbst bauen oder fertig kaufen?</a> hilft bei der Auswahl.</p>
-    </div>
-  </section>
-
-  <section class="section" id="varianten-und-einrichtung" aria-labelledby="varianten-title">
-    <div class="container">
-      <div class="section-title"><div><p class="eyebrow">Vor dem Kauf</p><h2 id="varianten-title">Variante, Versorgung und Einrichtung</h2></div></div>
-      <div class="feature-grid">
-        <article class="info-card"><h3>Mit oder ohne evcc-Lizenz</h3><p>Wähle eHive One mit evcc-Lizenz oder ohne mitgekauften Sponsortoken. Welche Variante passt, hängt von den benötigten Geräte-Anbindungen, Funktionen und einem gegebenenfalls vorhandenen gültigen Token ab.</p><p><a href="evcc-ohne-sponsortoken.html">Kombination ohne zusätzlichen Sponsortoken prüfen</a></p></article>
-        <article class="info-card"><h3>Versorgung und Lieferumfang</h3><p>Plane eine geeignete Versorgung über 12–30 V Gleichspannung oder PoE ein. Prüfe, welche Versorgung vor Ort vorhanden ist und welches Zubehör du zusätzlich benötigst. Maßgeblich für Lieferumfang, Preis und Verfügbarkeit ist das gewählte Angebot im Shop.</p><p>Versand eines einzelnen eHive One innerhalb Deutschlands mit DPD: 6,90 €. Die Lieferzeit ab Bestellung bis zur Zustellung beträgt in der Regel 5, maximal 14 Werktage.</p><p><a href="shop.html">Varianten und Zubehör ansehen</a></p></article>
-        <article class="info-card"><h3>Deine Anlage einrichten</h3><p>Prüfe vor dem Kauf die genauen Geräte-Modelle und Schnittstellen. Nach der fachgerechten Montage werden Wallbox, Hauszähler und weitere Komponenten in der Software eingerichtet. Die Hardware ersetzt weder die Gerätekonfiguration noch die Elektroinstallation.</p><p><a href="kompatibilitaet.html">evcc-Kompatibilität prüfen</a> · <a href="#ki-frage">Komponentenprüfung öffnen</a></p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-title"><div><p class="eyebrow">Ein System statt Insellösungen</p><h2>Für die Energieflüsse im ganzen Haus</h2></div></div>
-      <div class="feature-grid">
-        <article class="info-card"><h3>PV &amp; Speicher</h3><p>Erzeugung, Netzbezug und Speicherstatus zusammenführen und für automatisierte Entscheidungen nutzen.</p></article>
-        <article class="info-card"><h3>Wallbox &amp; Fahrzeug</h3><p>PV-Überschussladen, dynamische Tarife, Ladepläne und kompatible Fahrzeuge zentral in evcc verwalten.</p></article>
-        <article class="info-card"><h3>Wärmepumpe &amp; Verbraucher</h3><p>Steuerbare Verbraucher und SG-Ready-Signale über vorhandene Schnittstellen in das Energiemanagement einbinden.</p></article>
-      </div>
     </div>
   </section>
 
@@ -435,7 +524,8 @@
       <details><summary>Wie hängen § 14a EnWG und § 9 EEG zusammen?</summary><p>Beide Regelungen betreffen steuerbare Energieflüsse, aber in unterschiedlicher Richtung: § 14a EnWG adressiert vor allem den Netzbezug steuerbarer Verbraucher, § 9 EEG die Einspeisung von Erzeugungsanlagen. Ein Energiemanagement kann beide Seiten koordinieren, ersetzt aber weder die vorgeschriebene Mess- und Steuertechnik noch die fachgerechte Anlagenplanung. <a href="regulatorik-energiemanagement.html">Regulatorik, Zuständigkeiten und Schnittstellen im Überblick</a>. <a href="https://ehive-dev.github.io/doc/software/iomanager/" target="_blank" rel="noopener noreferrer">Digitale Signale mit ioManager in der Dokumentation</a>.</p></details>
       <details><summary>Kann ich eHive One von unterwegs erreichen?</summary><p>Ein optionaler, abgesicherter Fernzugriff kann eingerichtet werden. Die lokale Bedienoberfläche sollte dabei nicht ungeschützt direkt aus dem Internet erreichbar gemacht werden. <a href="https://ehive-dev.github.io/doc/software/tunnel-manager/" target="_blank" rel="noopener noreferrer">Tunnel Manager in der Dokumentation</a>.</p></details>
       <details><summary>Kann eHive One neben evcc weitere Anwendungen ausführen?</summary><p>Der SmartHub ist für zusätzliche Anwendungen und Erweiterungen ausgelegt. Dazu können – abhängig von Softwarestand und Konfiguration – beispielsweise ioManager, wattRadar oder chargeLedger gehören. <a href="app-store.html">Apps für eHive One ansehen</a>. <a href="https://ehive-dev.github.io/doc/software/other-apps/" target="_blank" rel="noopener noreferrer">Weitere Apps und Dienste in der Dokumentation</a>.</p></details>
-      <details><summary>Was ist der Unterschied zwischen den Varianten mit und ohne evcc-Lizenz?</summary><p>Beide Varianten verwenden dieselbe eHive-One-Hardware. Bei der Variante mit evcc ist die im Shop ausgewiesene evcc-Lizenz enthalten. Preise und aktueller Lieferumfang stehen auf der jeweiligen Shopseite. <a href="https://ehive-dev.github.io/doc/evcc-lizenz/" target="_blank" rel="noopener noreferrer">Hinweise zur evcc-Lizenz in der Dokumentation</a>.</p></details>
+      <details><summary>Was ist der Unterschied zwischen den Varianten mit und ohne evcc-Lizenz?</summary><p>Beide Varianten verwenden dieselbe eHive-One-Hardware. Bei der Variante mit evcc ist die im Shop ausgewiesene evcc-Lizenz enthalten. Mehr zur <a href="evcc-ohne-sponsortoken.html">Variante ohne mitgekauften Sponsortoken</a>. Preise und Lieferumfang findest du im <a href="shop.html">Shop</a>. <a href="https://ehive-dev.github.io/doc/evcc-lizenz/" target="_blank" rel="noopener noreferrer">Hinweise zur evcc-Lizenz in der Dokumentation</a>.</p></details>
+      <details><summary>Was kostet der Versand und wie lange dauert die Lieferung?</summary><p>Ein einzelnes eHive One versenden wir innerhalb Deutschlands mit DPD für 6,90 €. Die Zustellung dauert ab Bestellung in der Regel 5, maximal 14 Werktage. <a href="shop.html#versand-und-lieferzeit">Versand und Lieferzeit im Shop</a>.</p></details>
       <details><summary>Wie erhalte ich Updates?</summary><p>System- und App-Aktualisierungen werden über die dafür vorgesehenen Funktionen des SmartHub verwaltet. Vor wichtigen Änderungen empfiehlt sich ein Blick in die Dokumentation und die jeweiligen Versionshinweise. <a href="https://ehive-dev.github.io/doc/maintenance/updates/" target="_blank" rel="noopener noreferrer">Update-Anleitung öffnen</a>.</p></details>
       <details><summary>Wie funktionieren USB-Backup und Recovery?</summary><p>Ab SmartHub 1.1.6 kann im Bereich <strong>System-Backup</strong> ein portables Backup auf einem vorbereiteten USB-Stick erstellt und per Prüfsumme kontrolliert werden. Ein passender Stick kann außerdem für wöchentliche Sicherungen verwendet werden, ohne eingesteckten Stick wird der Lauf einfach übersprungen. Eine automatische Voll-Wiederherstellung ist derzeit noch nicht freigegeben. Ein Restore nach Gerätetausch wird mit dem geprüften Backup durch Service oder Installateur durchgeführt. Backups können Zugangsdaten und Tokens enthalten und müssen deshalb sicher aufbewahrt werden. <a href="https://ehive-dev.github.io/doc/maintenance/backup-restore/" target="_blank" rel="noopener noreferrer">Anleitung zu Backup und Wiederherstellung</a>.</p></details>
       <details><summary>Kann ich einen USB-Massenspeicher am eHive One verwenden?</summary><p>Ja. Ein vorbereiteter USB-Stick oder USB-Massenspeicher kann – abhängig vom SmartHub-Stand – für Systembackups, Konfigurationsaustausch, Statusdateien und Diagnose-Logs verwendet werden. Empfohlen wird ein vertrauenswürdiger Datenträger mit FAT32 oder exFAT. Da die Vorbereitung und Datenträgerbezeichnung vom verwendeten Arbeitsablauf abhängen, sollte die jeweils aktuelle Anleitung befolgt werden. Das Vorbereiten eines Datenträgers kann vorhandene Daten löschen, wichtige Dateien deshalb vorher sichern. <a href="https://ehive-dev.github.io/doc/software/usb-konfiguration/" target="_blank" rel="noopener noreferrer">USB-Konfiguration ansehen</a>.</p></details>
@@ -459,7 +549,7 @@
 
 </main>
 <div data-include="footer"></div>
-<script src="config.js?v=20261122-merchant-feed"></script><script src="script.js?v=20261122-merchant-feed"></script>
+<script src="config.js?v=20261122-merchant-feed"></script><script src="script.js?v=20261202-layout"></script>
 <script src="product-ratings.js?v=20261130-public-reviews"></script>
 </body>
 </html>

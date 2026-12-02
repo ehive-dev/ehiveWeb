@@ -1,0 +1,35 @@
+main { padding-top: var(--header-h, 76px); }
+.skip-link:focus { z-index: 120; }
+.partner-hero { padding-block: clamp(44px, 6vw, 88px); background: var(--pale); }
+.partner-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+}
+.partner-hero h1 { font-size: clamp(2.6rem, 5vw, 4.7rem); font-weight: 600; }
+.partner-lead { margin-top: 20px; font-size: 1.08rem; max-width: 57ch; }
+.partner-hero .button { margin-top: 28px; }
+.partner-split figure { margin: 0; }
+.partner-split img { width: 100%; border-radius: 12px; }
+.partner-split figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); }
+.partner-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+.partner-benefits article { border-top: 1px solid var(--line); padding-top: 20px; }
+.partner-benefits p, .partner-contact p { margin-top: 12px; }
+.partner-steps { padding-left: 1.5rem; margin: 28px 0 0; }
+.partner-steps li { padding: 14px 0 14px 8px; border-top: 1px solid #ffffff3d; }
+.partner-steps li::marker { color: #ffb27a; }
+.partner-steps p { margin-top: 6px; color: #d3dfe4; }
+.partner-contact { padding: clamp(24px, 4vw, 44px); border-radius: 12px; background: var(--pale); }
+.partner-contact .button { margin-top: 20px; }
+.partner-mail { display: block; width: fit-content; margin-top: 12px; text-decoration: underline; }
+.partner-resources { display: flex; flex-wrap: wrap; gap: 14px 32px; border-top: 1px solid var(--line); padding-block: 28px; }
+@media (max-width: 800px) {
+  .partner-split, .partner-benefits { grid-template-columns: 1fr; }
+  .partner-benefits { gap: 20px; }
+}
