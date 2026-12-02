@@ -14,9 +14,9 @@ body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-s
 .header .nav-links { gap: clamp(12px, 2vw, 32px); }
 .header .nav-links > a, .header .nav-product-menu summary { font-weight: 550; color: var(--text); }
 .header .nav-product-menu { border: 0; padding: 0; }
-.seitenpfad { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding-block: 16px; font-size: .875rem; color: var(--muted); }
-.seitenpfad > :not(:first-child)::before { content: "/"; margin-right: .6rem; color: #78878e; }
-.seitenpfad a:hover { text-decoration: underline; }
+
+
+
 main h1, .content-page .product-hero h1, .content-page .article-hero h1, .news-article h1 {
   font-size: clamp(2rem, 3.8vw, 3.6rem); font-weight: 590; line-height: 1.09; letter-spacing: -.042em; overflow-wrap: break-word;
 }
@@ -39,7 +39,7 @@ main .btn.primary:hover { background: #295365; }
 main :focus-visible { outline: 3px solid #a34a15; outline-offset: 3px; }
 @media (max-width: 700px) {
   .header .nav { min-height: 60px; }
-  .seitenpfad { padding-block: 12px; }
+
   .news-article-body { font-size: 1rem; }
 }
 
