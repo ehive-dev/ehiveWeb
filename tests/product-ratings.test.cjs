@@ -14,8 +14,9 @@ test('adds the same valid aggregate to both actual product structures and preser
   if(original.offers)assert.deepEqual(target.offers,original.offers);
   if(original.hasVariant)assert.deepEqual(target.hasVariant,original.hasVariant);
   assert.equal(original.aggregateRating,undefined);
-  assert.match(html,/data-product-ratings/);
-  assert.match(html,/<script[^>]+src="product-ratings\.js\?v=/);
+  const displaysReviews = filename === 'shop.html';
+  assert.equal(/data-product-ratings/.test(html), displaysReviews);
+  assert.equal(/<script[^>]+src="product-ratings\.js\?v=/.test(html), displaysReviews);
  }
 });
 test('does not emit invalid or empty ratings',()=>{
