@@ -2355,24 +2355,26 @@ if (closingCta) {
 
 function initSystemReportForm() {
   const form = document.querySelector("[data-system-report-form]");
-  if (!form) return;
+  const feed = document.querySelector("[data-system-report-feed]");
+  if (!form && !feed) return;
   const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const endpoint = isLocal ? "http://127.0.0.1:8787/system-report" : "https://ehive-ai-worker.ehive.workers.dev/system-report";
-  const reportsEndpoint = isLocal ? "http://127.0.0.1:8787/system-reports" : "https://ehive-ai-worker.ehive.workers.dev/system-reports";
+  const reportsEndpoint = isLocal
+    ? (form ? "http://127.0.0.1:8787/system-reports" : "/data/preview-system-reports.json")
+    : "https://ehive-ai-worker.ehive.workers.dev/system-reports";
   const siteKey = isLocal ? "1x00000000000000000000AA" : (window.EHIVE_SHOP_CONFIG?.site?.turnstileSiteKey || "");
   const ownershipKey = "ehive-report-edit-tokens-v1";
-  const photoInput = form.querySelector("[data-system-report-photos]");
-  const componentsField = form.elements.components;
-  const softwareAppFields = Array.from(form.querySelectorAll('input[name="softwareApps"]'));
-  const softwareOtherField = form.elements.softwareOther;
-  const coverSelect = form.querySelector("[data-system-report-cover]");
-  const coverField = form.querySelector("[data-system-report-cover-field]");
-  const photoList = form.querySelector("[data-system-report-photo-list]");
-  const status = form.querySelector("[data-system-report-status]");
-  const button = form.querySelector('button[type="submit"]');
-  const actionNote = form.querySelector(".system-report-actions p");
-  const turnstileTarget = form.querySelector("[data-system-report-turnstile]");
-  const feed = document.querySelector("[data-system-report-feed]");
+  const photoInput = form?.querySelector("[data-system-report-photos]");
+  const componentsField = form?.elements.components;
+  const softwareAppFields = Array.from(form?.querySelectorAll('input[name="softwareApps"]') ?? []);
+  const softwareOtherField = form?.elements.softwareOther;
+  const coverSelect = form?.querySelector("[data-system-report-cover]");
+  const coverField = form?.querySelector("[data-system-report-cover-field]");
+  const photoList = form?.querySelector("[data-system-report-photo-list]");
+  const status = form?.querySelector("[data-system-report-status]");
+  const button = form?.querySelector('button[type="submit"]');
+  const actionNote = form?.querySelector(".system-report-actions p");
+  const turnstileTarget = form?.querySelector("[data-system-report-turnstile]");
   const toggleButton = document.querySelector("[data-system-report-toggle]");
   const dialog = document.querySelector("[data-system-report-dialog]");
   const dialogCloseButton = dialog?.querySelector("[data-system-report-dialog-close]");
@@ -2521,7 +2523,7 @@ function initSystemReportForm() {
         feed.appendChild(empty);
         return;
       }
-      const ownershipEntries = readOwnership();
+      const ownershipEntries = form ? readOwnership() : {};
       payload.reports.forEach((report) => {
         const card = document.createElement("details");
         card.className = "system-report-card";
@@ -2644,29 +2646,31 @@ function initSystemReportForm() {
           actions.append(editButton, deleteButton);
           fullCopy.appendChild(actions);
         }
-        const flagButton = document.createElement("button");
-        flagButton.className = "system-report-flag";
-        flagButton.type = "button";
-        flagButton.textContent = "Beitrag melden";
-        flagButton.addEventListener("click", async () => {
-          const reason = window.prompt("Warum möchtest du diesen Beitrag melden?");
-          if (!reason) return;
-          flagButton.disabled = true;
-          try {
-            const response = await fetch(`${endpoint}/${report.id}/flag`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ reason, visitorId: getVisitorId() })
-            });
-            const payload = await response.json();
-            if (!response.ok) throw new Error(payload.error || "Die Meldung konnte nicht gesendet werden.");
-            flagButton.textContent = "Gemeldet – danke";
-          } catch (error) {
-            window.alert(error instanceof Error ? error.message : "Die Meldung konnte nicht gesendet werden.");
-            flagButton.disabled = false;
-          }
-        });
-        fullCopy.appendChild(flagButton);
+        if (form) {
+          const flagButton = document.createElement("button");
+          flagButton.className = "system-report-flag";
+          flagButton.type = "button";
+          flagButton.textContent = "Beitrag melden";
+          flagButton.addEventListener("click", async () => {
+            const reason = window.prompt("Warum möchtest du diesen Beitrag melden?");
+            if (!reason) return;
+            flagButton.disabled = true;
+            try {
+              const response = await fetch(`${endpoint}/${report.id}/flag`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ reason, visitorId: getVisitorId() })
+              });
+              const payload = await response.json();
+              if (!response.ok) throw new Error(payload.error || "Die Meldung konnte nicht gesendet werden.");
+              flagButton.textContent = "Gemeldet – danke";
+            } catch (error) {
+              window.alert(error instanceof Error ? error.message : "Die Meldung konnte nicht gesendet werden.");
+              flagButton.disabled = false;
+            }
+          });
+          fullCopy.appendChild(flagButton);
+        }
         detail.appendChild(fullCopy);
         card.appendChild(detail);
         feed.appendChild(card);
@@ -2678,6 +2682,7 @@ function initSystemReportForm() {
   };
 
   loadPublishedReports();
+  if (!form) return;
 
   const getVisitorId = () => {
     const storageKey = "ehive-report-visitor";

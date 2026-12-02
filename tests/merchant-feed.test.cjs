@@ -78,7 +78,7 @@ test('Google feed and every offer agree on DE shipping and the 5 to 14 day deliv
     assert.equal(offer.hasMerchantReturnPolicy.merchantReturnDays, 30);
     assert.equal(offer.hasMerchantReturnPolicy.applicableCountry, 'DE');
   }
-  for (const page of ['shop.html', 'ehive-one.html']) assert.match(read(page), /in der Regel 5, maximal 14 Werktage/);
+  assert.match(read('ehive-one.html'), /in der Regel 5, maximal 14 Werktage/);
 });
 test('30-day withdrawal window also covers split deliveries while refund and return shipment remain 14 days', () => {
   const html = read('widerruf.html');

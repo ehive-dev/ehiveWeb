@@ -216,7 +216,6 @@ portPoints.forEach(point => {
     portPoints.forEach(control => {
       const selected = open && control === point;
       control.setAttribute('aria-expanded', String(selected));
-      document.getElementById(control.getAttribute('aria-controls')).hidden = !selected;
     });
   });
 });

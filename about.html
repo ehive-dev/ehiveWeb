@@ -21,6 +21,7 @@
 
   <style>
     .vision-copy{max-width:82ch;margin-inline:auto;gap:22px}
+    .vision-copy h1{margin:0}
     .vision-founder{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center;margin:0 0 12px}
     .vision-founder figure{margin:0}
     .vision-founder img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border:0}
@@ -41,13 +42,10 @@
 
 <main><nav class="seitenpfad container" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-current="page">Über eHive</span></nav>
 
-<section class="section">
+<section class="section" aria-labelledby="vision-title">
   <div class="container">
-    <div class="section-title">
-      <h1>Unsere Vision</h1>
-    </div>
-
     <div class="motivation-copy vision-copy">
+      <h1 id="vision-title">Unsere Vision</h1>
       <div class="vision-founder">
         <figure>
           <img src="img/team/dominik-loher.jpg" width="640" height="960" alt="Dominik Loher, Gründer von eHive" decoding="async">
