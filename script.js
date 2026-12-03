@@ -857,7 +857,7 @@ Viele Grüße`
         button.focus();
       }
     });
-    window.matchMedia("(min-width: 951px)").addEventListener("change", close);
+    window.matchMedia("(min-width: 1101px)").addEventListener("change", close);
   }
 
   function initProductNavMenus() {
