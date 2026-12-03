@@ -1,5 +1,20 @@
 window.EHIVE_NEWS = [
   {
+    date: "2026-12-03",
+    dateLabel: "3. Dezember 2026",
+    title: "Eine neue Homepage schafft Platz für neue Ideen",
+    excerpt: "Entdeckt die neue eHive-Startseite mit dem interaktiven Hausmotiv, Beispielen aus evcc und euren Anlagenberichten. Wie findet ihr sie?",
+    href: "https://www.ehiv3.de/news-neue-homepage.html",
+    linkedinApproved: false,
+    linkedinApprovedAt: null,
+    linkedinApprovalHash: null,
+    linkedinText: "Eine neue Homepage schafft Platz für neue Ideen\n\nWir haben die eHive-Startseite neu aufgebaut. Im Hausbild könnt ihr PV-Anlage, Wärmepumpe und E-Auto anklicken. Ausschnitte aus evcc und eure Anlagenberichte zeigen, wie das im Alltag aussieht.\n\nWie findet ihr sie? Was habt ihr sofort gefunden, und was fehlt euch?\n\nZum Beitrag: https://www.ehiv3.de/news-neue-homepage.html\n\n#eHive #evcc #Energiemanagement",
+    linkedinImage: "https://www.ehiv3.de/img/news/ehive-homepage-2026.jpg",
+    image: "img/news/ehive-homepage-2026.webp",
+    imageAlt: "Die neue eHive-Startseite mit eHive One und dem interaktiven Hausmotiv",
+    tags: ["eHive", "Website"]
+  },
+  {
     date: "2026-11-30",
     dateLabel: "30. November 2026",
     title: "Intelligentes Energiemanagement in der Praxis: Wie Prognosen, Speicher und Wärmepumpe optimal zusammenspielen",
