@@ -4,7 +4,7 @@
   background: #fff; box-shadow: 0 1px 0 #152c371c;
 }
 .eh-home .eh-head:not(.is-scrolled):not(:has(details[open], .is-open)) {
-  background: linear-gradient(#14273170,transparent); color: white; box-shadow: none;
+  background: #142d3b; color: white; box-shadow: none;
 }
 .eh-bar {
   max-width: 1540px; margin: auto; min-height: 76px; padding: 8px clamp(20px,3vw,48px);
@@ -12,6 +12,9 @@
 }
 .eh-logo { flex: 0 0 auto; }
 .eh-logo img { display: block; width: 152px; height: auto; }
+@media(min-width:1101px){
+  .eh-home .eh-bar { padding-inline:32px; }
+}
 .eh-home .eh-head:not(.is-scrolled):not(:has(details[open], .is-open)) .eh-logo img { filter: brightness(0) invert(1); }
 .eh-navigation { display: flex; align-items: center; gap: clamp(18px,2vw,32px); margin-inline: auto; font-size: 1.125rem; font-weight: 600; }
 .eh-navigation > a,.eh-products > summary { white-space: nowrap; }

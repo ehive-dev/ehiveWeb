@@ -102,17 +102,20 @@
 @media (min-width: 1000px) {
   .hero.hero--side-by-side {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 420px) minmax(0, 1120px);
+    justify-content: center;
+    align-items: center;
   }
   .hero--side-by-side .hero-content {
-    align-self: center;
-    width: calc(100% - clamp(40px, 7vw, 144px));
+    width: auto;
+    margin: 0 40px 0 32px;
+    padding-block: 42px;
   }
-  .hero--side-by-side h1 { font-size: clamp(2.55rem, 4vw, 4.7rem); }
+  .hero--side-by-side h1 { font-size: clamp(2.55rem, 3.2vw, 3.5rem); }
   .hero--side-by-side .hero-scene {
     width: 100%;
-    min-height: clamp(440px, calc(100svh - 156px), 810px);
-    aspect-ratio: auto;
+    min-height: 0;
+    aspect-ratio: 1671 / 941;
     border-radius: 0;
   }
 }
