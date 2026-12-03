@@ -143,6 +143,7 @@
   </script>
   <script defer src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="WL4UJPJ62Y972"></script>
 <link rel="stylesheet" href="/innen.css">
+<link rel="stylesheet" href="system-reports.css?v=20261203-shop">
 <link rel="stylesheet" href="/rahmen.css">
 </head>
 <body class="shop-page">
@@ -283,12 +284,14 @@
 
 
 <section class="section" id="kundenbewertungen" data-product-ratings aria-labelledby="product-ratings-title">
-  <div class="container narrow">
-    <h2 id="product-ratings-title">Kundenbewertungen für eHive One</h2>
-    <p data-product-rating-summary aria-live="polite">Bewertungen werden geladen.</p>
-    <div data-product-rating-reviews></div>
-    <p><a href="/#community-title">Erfahrungen teilen und eHive One bewerten</a></p>
-    <noscript><p>Bitte aktiviere JavaScript, um die aktuellen Kundenbewertungen zu laden. Weitere Erfahrungen findest du auf unserer <a href="/#community-title">Startseite</a>.</p></noscript>
+  <div class="container system-report-feed">
+    <h2 id="product-ratings-title">Anlagenberichte</h2>
+    <p class="system-report-rating-summary" data-product-rating-summary aria-live="polite" hidden></p>
+    <div class="system-report-feed-grid" data-system-report-feed>
+      <p class="system-report-feed-empty">Anlagenberichte werden geladen …</p>
+    </div>
+    <p><a href="/#open-community">Erfahrungen teilen und eHive One bewerten</a></p>
+    <noscript><p>Die Anlagenberichte benötigen JavaScript.</p></noscript>
   </div>
 </section>
 
@@ -297,8 +300,8 @@
 <div data-include="footer"></div>
 
 <script src="config.js?v=20261122-merchant-feed"></script>
-<script src="script.js?v=20261202-layout"></script>
+<script src="script.js?v=20261203-anlagenberichte"></script>
 
-<script src="product-ratings.js?v=20261130-public-reviews"></script>
+<script src="product-ratings.js?v=20261203-anlagenberichte"></script>
 </body>
 </html>

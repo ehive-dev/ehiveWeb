@@ -2131,7 +2131,7 @@ Viele Grüße`
         initVideoLightbox();
         initAddonDetails();
         initAiCompatibilityForm();
-        initSystemReportForm();
+        initSystemReports();
         initPrivacyFriendlyAnalytics();
         renderNewsFeeds();
         window.addEventListener("resize", syncHeaderHeight);
@@ -2347,26 +2347,26 @@ if (closingCta) {
   }
 }
 
-function initSystemReportForm() {
+function initSystemReports() {
   const form = document.querySelector("[data-system-report-form]");
   const feed = document.querySelector("[data-system-report-feed]");
-  if (!form) return;
+  if (!form && !feed) return;
   const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const endpoint = isLocal ? "http://127.0.0.1:8787/system-report" : "https://ehive-ai-worker.ehive.workers.dev/system-report";
   const reportsEndpoint = isLocal ? "http://127.0.0.1:8787/system-reports" : "https://ehive-ai-worker.ehive.workers.dev/system-reports";
   const siteKey = isLocal ? "1x00000000000000000000AA" : (window.EHIVE_SHOP_CONFIG?.site?.turnstileSiteKey || "");
   const ownershipKey = "ehive-report-edit-tokens-v1";
-  const photoInput = form.querySelector("[data-system-report-photos]");
-  const componentsField = form.elements.components;
-  const softwareAppFields = Array.from(form.querySelectorAll('input[name="softwareApps"]'));
-  const softwareOtherField = form.elements.softwareOther;
-  const coverSelect = form.querySelector("[data-system-report-cover]");
-  const coverField = form.querySelector("[data-system-report-cover-field]");
-  const photoList = form.querySelector("[data-system-report-photo-list]");
-  const status = form.querySelector("[data-system-report-status]");
-  const button = form.querySelector('button[type="submit"]');
-  const actionNote = form.querySelector(".system-report-actions p");
-  const turnstileTarget = form.querySelector("[data-system-report-turnstile]");
+  const photoInput = form?.querySelector("[data-system-report-photos]");
+  const componentsField = form?.elements.components;
+  const softwareAppFields = Array.from(form?.querySelectorAll('input[name="softwareApps"]') ?? []);
+  const softwareOtherField = form?.elements.softwareOther;
+  const coverSelect = form?.querySelector("[data-system-report-cover]");
+  const coverField = form?.querySelector("[data-system-report-cover-field]");
+  const photoList = form?.querySelector("[data-system-report-photo-list]");
+  const status = form?.querySelector("[data-system-report-status]");
+  const button = form?.querySelector('button[type="submit"]');
+  const actionNote = form?.querySelector(".system-report-actions p");
+  const turnstileTarget = form?.querySelector("[data-system-report-turnstile]");
   const toggleButton = document.querySelector("[data-system-report-toggle]");
   const dialog = document.querySelector("[data-system-report-dialog]");
   const dialogCloseButton = dialog?.querySelector("[data-system-report-dialog-close]");
@@ -2518,7 +2518,7 @@ function initSystemReportForm() {
         feed.appendChild(empty);
         return;
       }
-      const ownershipEntries = readOwnership();
+      const ownershipEntries = form ? readOwnership() : {};
       payload.reports.forEach((report) => {
         const card = document.createElement("details");
         card.className = "system-report-card";
@@ -2668,13 +2668,12 @@ function initSystemReportForm() {
         card.appendChild(detail);
         feed.appendChild(card);
       });
+      feed.dispatchEvent(new CustomEvent("system-reports-loaded", { bubbles: true, detail: payload.reports }));
     } catch (_) {
       const empty = feed.querySelector(".system-report-feed-empty");
       if (empty) empty.textContent = "Die Anlagenberichte konnten gerade nicht geladen werden.";
     }
   };
-
-  loadPublishedReports();
 
   const getVisitorId = () => {
     const storageKey = "ehive-report-visitor";
@@ -2689,6 +2688,9 @@ function initSystemReportForm() {
       return crypto.randomUUID();
     }
   };
+
+  loadPublishedReports();
+  if (!form) return;
 
   if (!siteKey && status) {
     status.textContent = "Das Formular wird noch für die Veröffentlichung eingerichtet.";

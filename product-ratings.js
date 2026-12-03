@@ -54,40 +54,44 @@
   }
   const section = document.querySelector("[data-product-ratings]");
   if (!section) return;
-  fetch("https://ehive-ai-worker.ehive.workers.dev/product-ratings")
-    .then(response => {
-      if (!response.ok) throw new Error("Bewertungen nicht verfügbar");
-      return response.json();
-    })
-    .then(data => {
-      if (!validAggregate(data.aggregateRating)) throw new Error("Keine Bewertungen verfügbar");
-      const aggregate = data.aggregateRating;
-      const summary = section.querySelector("[data-product-rating-summary]");
-      const list = section.querySelector("[data-product-rating-reviews]");
-      summary.textContent = `${aggregate.ratingValue.toLocaleString("de-DE", { maximumFractionDigits: 2 })} von 5 Sternen aus ${aggregate.ratingCount} ${aggregate.ratingCount === 1 ? "Bewertung" : "Bewertungen"} für eHive One.`;
-      const reviews = structuredReviews(data.reviews);
-      list.replaceChildren();
-      for (const review of reviews) {
-        const article = document.createElement("article");
-        article.className = "info-card";
-        const heading = document.createElement("h3");
-        heading.textContent = review.name || "Bewertung für eHive One";
-        const author = document.createElement("p");
-        author.textContent = `${review.author.name} · ${review.reviewRating.ratingValue} von 5 Sternen`;
-        const body = document.createElement("p");
-        body.textContent = review.reviewBody;
-        article.append(heading, author, body);
-        list.appendChild(article);
+
+  section.addEventListener("system-reports-loaded", async ({ detail: reports }) => {
+    const reviews = reports.map(report => ({
+      author: report.displayName,
+      title: report.title,
+      body: report.report,
+      rating: report.rating,
+      createdAt: report.createdAt
+    }));
+    const visibleRatings = structuredReviews(reviews);
+    if (!visibleRatings.length) return;
+
+    try {
+      let aggregate;
+      if (["localhost", "127.0.0.1"].includes(location.hostname)) {
+        const ratingCount = visibleRatings.length;
+        const total = visibleRatings.reduce((sum, review) => sum + review.reviewRating.ratingValue, 0);
+        aggregate = { "@type": "AggregateRating", ratingValue: total / ratingCount, ratingCount, bestRating: 5, worstRating: 1 };
+      } else {
+        const response = await fetch("https://ehive-ai-worker.ehive.workers.dev/product-ratings");
+        if (!response.ok) return;
+        const data = await response.json();
+        aggregate = data.aggregateRating;
       }
-      section.hidden = false;
+      if (!validAggregate(aggregate)) return;
+
+      const summary = section.querySelector("[data-product-rating-summary]");
+      const ratingValue = aggregate.ratingValue.toLocaleString("de-DE", { maximumFractionDigits: 2 });
+      const label = aggregate.ratingCount === 1 ? "Bewertung" : "Bewertungen";
+      summary.textContent = `${ratingValue} von 5 Sternen aus ${aggregate.ratingCount} ${label} für eHive One.`;
+      summary.hidden = false;
       document.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
         try {
-          script.textContent = JSON.stringify(withAggregateRating(JSON.parse(script.textContent), aggregate, data.reviews));
+          script.textContent = JSON.stringify(withAggregateRating(JSON.parse(script.textContent), aggregate, reviews));
         } catch (_) { /* Leave unrelated structured data unchanged. */ }
       });
-    })
-    .catch(() => {
-      section.querySelector("[data-product-rating-summary]").textContent = "Die Bewertungen können gerade nicht geladen werden. Bitte versuche es später erneut.";
-      section.hidden = false;
-    });
+    } catch (_) {
+      // The report cards remain available when the rating summary cannot be loaded.
+    }
+  });
 })();

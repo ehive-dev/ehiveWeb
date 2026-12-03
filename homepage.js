@@ -120,6 +120,8 @@ tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectTab(tab));tab.
 // Keep the device markers on their image coordinates as the photo is cropped.
 const heroImage = document.querySelector('.hero-image');
 const heroCharger = document.querySelector('.hero-charger-oem');
+const heroScene = document.querySelector('.hero-scene');
+const heroProductPhoto = document.querySelector('.hero-product-photo');
 const imagePoints = {
   pv: [[.66, .39]],
   heat: [[.476, .747], [.455, .76], [.49, .747], [.438, .747]],
@@ -128,7 +130,7 @@ const imagePoints = {
 function positionDeviceMarkers() {
   if (!heroImage.naturalWidth) return;
   const frame = heroImage.getBoundingClientRect();
-  const hero = document.querySelector('.hero').getBoundingClientRect();
+  const hero = heroScene.getBoundingClientRect();
   const scale = Math.max(frame.width / heroImage.naturalWidth, frame.height / heroImage.naturalHeight);
   const width = heroImage.naturalWidth * scale;
   const height = heroImage.naturalHeight * scale;
@@ -148,11 +150,12 @@ function positionDeviceMarkers() {
   heroCharger.style.height = `${chargerHeight}px`;
   heroCharger.style.setProperty('--charger-scale', chargerWidth / 31);
   // Measure the visible text, rather than hiding devices behind empty copy space.
-  const obstacles = [...document.querySelectorAll('.hero-content .eyebrow, .hero-content h1, .hero-actions a')].flatMap(element => {
+  const obstacles = [...document.querySelectorAll('.hero-content h1, .hero-product-label, .hero-product-description, .hero-actions a')].flatMap(element => {
     const range = document.createRange();
     range.selectNodeContents(element);
     return [...range.getClientRects()].filter(rect => rect.width && rect.height);
   });
+  obstacles.push(heroProductPhoto.getBoundingClientRect());
   let hasHiddenDevices = false;
   document.querySelectorAll('.hotspot[data-component]').forEach(button => {
     // Measure labels even when a previous crop hid their marker.
