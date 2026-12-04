@@ -1,5 +1,20 @@
 window.EHIVE_NEWS = [
   {
+    date: "2026-12-04",
+    dateLabel: "4. Dezember 2026",
+    title: "eHive One im HEMS Finder",
+    excerpt: "Der HEMS Finder macht Angaben zu Energiemanagementsystemen vergleichbar. So könnt ihr sehen, welche Funktionen zu eurer Anlage passen. Auch eHive One ist dabei.",
+    href: "https://www.ehiv3.de/news-hems-finder.html",
+    linkedinApproved: false,
+    linkedinApprovedAt: null,
+    linkedinApprovalHash: null,
+    linkedinText: "eHive One im HEMS Finder\n\nWelche Geräte lassen sich einbinden? Welche Systeme berücksichtigen dynamische Stromtarife? Der HEMS Finder stellt Herstellerangaben nach denselben Kriterien gegenüber. Danke an das Team für die Aufnahme von eHive One und für mehr Transparenz bei der Auswahl.\n\nUnser Profil: https://hems-finder.org/hems/125/ehive-one\nZum Beitrag: https://www.ehiv3.de/news-hems-finder.html\n\n#HEMS #Energiemanagement #eHive",
+    linkedinImage: "https://www.ehiv3.de/products/ehive-one.png",
+    image: "img/news/hems/ehive-one-hutschiene-iphone-pv-laden.webp",
+    imageAlt: "eHive One auf der Hutschiene und ein Smartphone mit der Ladeansicht von evcc",
+    tags: ["HEMS", "Marktübersicht"]
+  },
+  {
     date: "2026-12-03",
     dateLabel: "3. Dezember 2026",
     title: "Eine neue Homepage schafft Platz für neue Ideen",
