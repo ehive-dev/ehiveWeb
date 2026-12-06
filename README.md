@@ -1,7 +1,7 @@
 # eHive One Shop (GitHub Pages)
 
 Dieses Projekt ist ein **statischer** Online‑Shop (HTML/CSS/JS) für **GitHub Pages**.
-Der Warenkorb wird auf den Shop- und Warenkorbseiten **PayPal‑hosted** geführt. Alle anderen Seiten laden PayPal nicht vorab.
+Ein Klick auf den Warenkorb öffnet direkt die Artikelübersicht bei PayPal. Der Shop und der alte Direktlink `cart.html` laden das PayPal-Skript beim Aufruf. Alle anderen Seiten laden es erst beim Klick auf den Warenkorb.
 
 ## 1) Konfiguration
 

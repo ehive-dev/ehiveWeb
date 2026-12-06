@@ -4,7 +4,7 @@
     - initMobileNav(): toggles the mobile navigation panel
     - setActiveNav(): sets aria-current based on current filename
     - money(): formats EUR/other currencies for display
-    - paypalActionUrl(): returns the correct PayPal endpoint for live/sandbox
+    - openPaypalCart(): opens the current PayPal cart from any cart link
     - renderDynamicPaypalAdd(): creates an "Add to Cart" PayPal form for a selected variant + quantity
     - wireShopCard(), wireProductPage(), wireAddonButtons(): bind UI events and render PayPal forms
 
@@ -190,25 +190,6 @@
     }
   }
 
-  function paypalActionUrl() {
-    const env = (cfg().paypal && cfg().paypal.env) || "live";
-    return env === "sandbox"
-      ? "https://www.sandbox.paypal.com/cgi-bin/webscr"
-      : "https://www.paypal.com/cgi-bin/webscr";
-  }
-
-  function paypalViewCartUrl() {
-    const paypal = cfg().paypal || {};
-    const url = new URL(paypalActionUrl());
-    url.searchParams.set("cmd", "_cart");
-    url.searchParams.set("display", "1");
-    url.searchParams.set("business", paypal.business || "WL4UJPJ62Y972");
-    if (paypal.urls && paypal.urls.shopping_url) {
-      url.searchParams.set("shopping_url", paypal.urls.shopping_url);
-    }
-    return url.toString();
-  }
-
   function hostedButtonId(buttonKey) {
     const p = (cfg().paypal && cfg().paypal.hostedButtons) || {};
     return p[buttonKey] || "";
@@ -218,74 +199,97 @@
     return !id || /^PASTE_HOSTED_BUTTON_ID_HERE$/i.test(id) || id.length < 6;
   }
 
-  function createHidden(name, value) {
-    const i = document.createElement("input");
-    i.type = "hidden";
-    i.name = name;
-    i.value = String(value);
-    return i;
+  // PayPal resolves the buyer's cart after its storage iframe loads. Clicking
+  // earlier can silently do nothing or open an empty cart in another session.
+  let cartFrameLoaded = false;
+  document.addEventListener("load", event => {
+    if (event.target.matches?.('iframe[src="https://www.paypal.com/ncp/embed/cart"]')) {
+      cartFrameLoaded = true;
+    }
+  }, true);
+
+  async function preparePaypalCart() {
+    if (!window.cartPaypal?.Cart) {
+      // The shop and legacy cart URL already include the deferred SDK.
+      // On other pages, load it only after the visitor requests the cart.
+      if (document.querySelector("script[src*='paypalobjects.com/ncp/cart/cart.js']")) {
+        throw new Error("PayPal unavailable");
+      }
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://www.paypalobjects.com/ncp/cart/cart.js";
+        script.setAttribute("data-merchant-id", cfg().paypal.business);
+        script.onload = resolve;
+        script.onerror = () => { script.remove(); reject(new Error("PayPal unavailable")); };
+        document.head.appendChild(script);
+      });
+    }
+    let cart = document.querySelector('paypal-cart-button[data-id="pp-view-cart"]');
+    if (!cart) {
+      cart = document.createElement("paypal-cart-button");
+      cart.setAttribute("data-id", "pp-view-cart");
+      cart.hidden = true;
+      document.body.appendChild(cart);
+    }
+    if (!cart.querySelector("button")) await window.cartPaypal.Cart({ id: "pp-view-cart" });
+    const button = cart.querySelector("button");
+    if (!button) throw new Error("PayPal cart button unavailable");
+    return button;
   }
 
-  function ensurePaypalCartScript() {
-    if (window.cartPaypal && typeof window.cartPaypal.Cart === "function") {
-      return Promise.resolve();
+  let openingCart = false;
+  async function openPaypalCart() {
+    if (openingCart) return;
+    openingCart = true;
+    let status = document.querySelector("[data-cart-status]");
+    if (!status) {
+      status = document.createElement("div");
+      status.setAttribute("data-cart-status", "");
+      status.setAttribute("role", "status");
+      status.className = "eh-cart-status";
+      document.body.appendChild(status);
     }
-    const existing = document.querySelector("script[data-ehive-paypal-cart], script[src*='paypalobjects.com/ncp/cart/cart.js']");
-    if (existing) {
-      return new Promise(resolve => {
-        if (window.cartPaypal && typeof window.cartPaypal.Cart === "function") {
-          resolve();
-          return;
-        }
-        existing.addEventListener("load", resolve, { once: true });
-        existing.addEventListener("error", resolve, { once: true });
-        window.setTimeout(resolve, 1500);
-      });
-    }
-
-    const paypal = cfg().paypal || {};
-    const merchantId = paypal.business || "WL4UJPJ62Y972";
-    const script = document.createElement("script");
-    script.src = "https://www.paypalobjects.com/ncp/cart/cart.js";
-    script.defer = true;
-    script.setAttribute("data-merchant-id", merchantId);
-    script.setAttribute("data-ehive-paypal-cart", "true");
-
-    return new Promise(resolve => {
-      script.addEventListener("load", resolve, { once: true });
-      script.addEventListener("error", resolve, { once: true });
-      document.head.appendChild(script);
-    });
-  }
-
-  function initPaypalCartButtons() {
-    const nodes = document.querySelectorAll("paypal-cart-button[data-id]");
-    if (!nodes.length) return;
-    const run = () => {
-      if (!window.cartPaypal || typeof window.cartPaypal.Cart !== "function") return false;
-      nodes.forEach(node => {
-        const id = node.getAttribute("data-id");
-        if (!id) return;
-        try {
-          window.cartPaypal.Cart({ id });
-        } catch (err) {
-          // ignore
-        }
-      });
-      return true;
-    };
-    if (!run()) {
-      ensurePaypalCartScript().then(() => {
-        if (!run()) window.addEventListener("load", run, { once: true });
-      });
+    status.textContent = "Warenkorb wird geöffnet …";
+    let timeout;
+    try {
+      const button = await Promise.race([
+        preparePaypalCart(),
+        new Promise((_, reject) => {
+          timeout = window.setTimeout(() => reject(new Error("PayPal timeout")), 15000);
+        })
+      ]);
+      const deadline = Date.now() + 15000;
+      while (!cartFrameLoaded || window.cartPaypal._isCartCountLoading) {
+        if (Date.now() >= deadline) throw new Error("PayPal cart session timeout");
+        await new Promise(resolve => window.setTimeout(resolve, 75));
+      }
+      button.click();
+      status.textContent = "";
+    } catch {
+      status.textContent = "Der PayPal-Warenkorb konnte nicht geladen werden. ";
+      const retry = document.createElement("a");
+      retry.href = "cart.html";
+      retry.textContent = "Erneut versuchen";
+      status.appendChild(retry);
+    } finally {
+      window.clearTimeout(timeout);
+      openingCart = false;
     }
   }
 
   function initPaypalCartLinks() {
-    const url = paypalViewCartUrl();
-    document.querySelectorAll("[data-paypal-cart-link]").forEach(link => {
-      link.setAttribute("href", url);
+    document.querySelectorAll('a[href="cart.html"], a[href="/cart.html"]').forEach(link => {
+      link.addEventListener("click", event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openPaypalCart();
+      });
     });
+    if (document.querySelector("[data-cart-redirect]")) {
+      // Bookmarks and links opened in a new tab also go straight to PayPal.
+      if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") openPaypalCart();
+    }
   }
 
   function renderPaypalAddButton(mountEl, buttonId) {
@@ -347,8 +351,6 @@
     const paypalUiSelector = [
       ".paypal-slot",
       ".paypal-slot *",
-      "[data-paypal-view-cart]",
-      "[data-paypal-view-cart] *",
       "paypal-add-to-cart-button",
       "paypal-cart-button"
     ].join(",");
@@ -811,26 +813,6 @@ Viele Grüße`
     mountEl.replaceChildren(wrap);
   }
 
-  function createPaypalViewCartForm(mountEl) {
-    if (!mountEl) return;
-    const btn = document.createElement("paypal-cart-button");
-    btn.setAttribute("data-id", "pp-view-cart");
-    mountEl.replaceChildren(btn);
-    if (window.cartPaypal && typeof window.cartPaypal.Cart === "function") {
-      try {
-        window.cartPaypal.Cart({ id: "pp-view-cart" });
-      } catch (err) {
-        // ignore
-      }
-    } else {
-      window.addEventListener("load", () => {
-        if (window.cartPaypal && typeof window.cartPaypal.Cart === "function") {
-          window.cartPaypal.Cart({ id: "pp-view-cart" });
-        }
-      }, { once: true });
-    }
-  }
-
   function initMobileNav() {
     const button = document.querySelector(".eh-toggle");
     const nav = document.querySelector(".eh-navigation");
@@ -1285,11 +1267,6 @@ Viele Grüße`
       if (qtyInput) qtyInput.addEventListener("input", refresh);
       refresh();
     });
-  }
-
-  function wireCartPage() {
-    const mount = document.querySelector("[data-paypal-view-cart]");
-    if (mount) createPaypalViewCartForm(mount);
   }
 
   function initAddonDetails() {
@@ -2116,7 +2093,6 @@ Viele Grüße`
         setActiveNav();
         initNewsNavHighlight();
         initPaypalCartLinks();
-        initPaypalCartButtons();
         fixPaypalCartQuantityLabel();
         wireFooter();
         wireContactLinks();
@@ -2142,7 +2118,6 @@ Viele Grüße`
         wireShopCard();
         wireProductPage();
         wireAddonButtons();
-        wireCartPage();
     });
   });
 })();

@@ -21,38 +21,27 @@
   <link rel="stylesheet" href="style.css" />
   <script defer src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="WL4UJPJ62Y972"></script>
 <link rel="stylesheet" href="/innen.css">
-<link rel="stylesheet" href="/rahmen.css?v=20261206-warenkorb">
+<link rel="stylesheet" href="/rahmen.css?v=20261206-direkt">
 </head>
 <body>
 
 <div data-include="header"></div>
 
-<main>
-
-<section class="section">
-  <div class="container">
-    <div class="section-title">
+<main data-cart-redirect>
+  <section class="section">
+    <div class="container">
       <h1>Warenkorb</h1>
-      <p>Öffne deinen Warenkorb und schließe deine Bestellung ab.</p>
+      <p role="status" data-cart-status></p>
+      <noscript>Bitte aktiviere JavaScript, um den PayPal-Warenkorb zu öffnen.</noscript>
+      <a class="btn" href="/shop.html">Weiter einkaufen</a>
     </div>
-
-    <div class="card" style="padding:18px">
-      <p class="note">Für deine Bestellung gelten unsere <a href="agb.html">Allgemeinen Geschäftsbedingungen</a>. Für Verbraucher gilt die <a href="widerruf.html">Widerrufsbelehrung</a>.</p>
-      <div style="margin-top:14px" data-paypal-view-cart></div>
-
-      <div style="margin-top:14px">
-        <a class="btn" href="/shop.html">Weiter einkaufen</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
 <div data-include="footer"></div>
 
 <script src="config.js"></script>
-<script src="script.js?v=20261202-layout"></script>
+<script src="script.js?v=20261206-direkt"></script>
 
 </body>
 </html>
