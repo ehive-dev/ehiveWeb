@@ -8,7 +8,7 @@ window.EHIVE_NEWS = [
     "linkedinApproved": false,
     "linkedinApprovedAt": null,
     "linkedinApprovalHash": null,
-    "linkedinText": "eHive One einrichten – jetzt mit Videoanleitung\n\nVom ersten Scan des QR-Codes bis zur Sicherung auf dem USB-Stick begleiten wir euch durch die Einrichtung. Über die Kapitel im Handbuch springt ihr direkt zu eurem nächsten Schritt.",
+    "linkedinText": "eHive One einrichten – jetzt mit Videoanleitung\n\nVom ersten Scan des QR-Codes bis zur Sicherung auf dem USB-Stick begleiten wir euch durch die Einrichtung. Über die Kapitel im Handbuch springt ihr direkt zu eurem nächsten Schritt.\n\nhttps://www.ehiv3.de/news-videoanleitung.html",
     "linkedinImage": "https://www.ehiv3.de/img/news/ehive-videoanleitung.jpg",
     "image": "img/news/ehive-videoanleitung.jpg",
     "imageAlt": "Vorschau der eHive-Startseite mit Play-Button am unteren Rand des Hausfotos",
