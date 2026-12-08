@@ -1,5 +1,6 @@
 // The privacy-enhanced player is created only on a user click.
-function showFilm(container, start, title, onEnd) {
+function showFilm(container, start, title, onEnd, videoId = 'zfNJP1pp494') {
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return;
   const origin = 'https://www.youtube-nocookie.com';
   const frame = document.createElement('iframe');
   frame.title = title;
@@ -7,7 +8,7 @@ function showFilm(container, start, title, onEnd) {
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   const params = new URLSearchParams({autoplay:1, playsinline:1, rel:0, start, enablejsapi:1, origin:location.origin});
-  frame.src = origin + '/embed/zfNJP1pp494?' + params;
+  frame.src = origin + '/embed/' + videoId + '?' + params;
   const receive = event => {
     if (event.origin !== origin || event.source !== frame.contentWindow) return;
     let message;
