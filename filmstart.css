@@ -1,0 +1,13 @@
+.hero-scene.playing > :not(#hausfilm){visibility:hidden;pointer-events:none}
+#hausfilm[hidden]{display:none}
+#hausfilm{position:absolute;inset:0;z-index:10;background:#09151b}
+#hausfilm .screen,#hausfilm iframe{display:block;width:100%;height:100%;border:0;background:#09151b;outline-offset:-3px}
+#hausfilm button{position:absolute;right:12px;top:12px;width:40px;height:40px;line-height:1;border:1px solid #ffffff70;border-radius:50%;background:#102936de;color:white;font-size:26px;cursor:pointer;display:grid;place-items:center}
+#hausfilm button:hover{background:#142d3b}
+
+.hero.hero--side-by-side,.hero.hero--side-by-side .hero-scene{overflow:visible}
+.hero.hero--side-by-side{z-index:2}
+.filmstart{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;padding:0;border:none;background:transparent;overflow:visible;cursor:pointer}
+.filmstart span{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);display:grid;place-items:center;width:58px;height:58px;border:4px solid white;border-radius:50%;background:#ed7626;color:white;box-shadow:0 3px 12px #142d3b30}
+.filmstart:hover span,.filmstart:focus-visible span{background:#ce5710}
+@media(max-width:760px){.filmstart span{width:50px;height:50px;border-width:3px}.filmstart svg{width:19px}}
