@@ -5,4 +5,5 @@
 
 .cover.devices{background-image:linear-gradient(#142d3b15,#142d3b40),url(img/videos/geraete-evcc.jpg)}
 .cover.optimizer{background-image:linear-gradient(#142d3b12,#142d3b30),url(img/videos/optimizer-winter.jpg)}
-#geraete,#optimizer{scroll-margin-top:110px}
+.cover.bayernwerk{background-image:linear-gradient(#142d3b12,#142d3b30),url(img/videos/bayernwerk-octopus.jpg)}
+#geraete,#optimizer,#bayernwerk{scroll-margin-top:110px}
