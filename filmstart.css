@@ -2,6 +2,7 @@
 #hausfilm[hidden]{display:none}
 #hausfilm{position:absolute;inset:0;z-index:10;background:#09151b}
 #hausfilm .screen,#hausfilm iframe{display:block;width:100%;height:100%;border:0;background:#09151b;outline-offset:-3px}
+#hausfilm .screen:has(iframe.loading)::after{content:"Video wird geladen …";position:absolute;inset:0;display:grid;place-items:center;color:white;pointer-events:none}
 #hausfilm button{position:absolute;right:12px;top:12px;width:40px;height:40px;line-height:1;border:1px solid #ffffff70;border-radius:50%;background:#102936de;color:white;font-size:26px;cursor:pointer;display:grid;place-items:center}
 #hausfilm button:hover{background:#142d3b}
 
