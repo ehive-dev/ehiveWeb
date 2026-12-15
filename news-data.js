@@ -1,5 +1,23 @@
 window.EHIVE_NEWS = [
   {
+    "date": "2026-12-15",
+    "dateLabel": "15. Dezember 2026",
+    "title": "Eure Apps direkt in der Ladeübersicht",
+    "excerpt": "Wie kommt ihr von der Ladeübersicht zur Monatsabrechnung? Wir zeigen euch, wie ihr den SmartHub über „Mehr“ öffnet und direkt zu chargeLedger wechselt.",
+    "href": "https://www.ehiv3.de/news-smarthub-ladeuebersicht.html",
+    "linkedinApproved": false,
+    "linkedinApprovedAt": null,
+    "linkedinApprovalHash": null,
+    "linkedinText": "Wusstet ihr schon, dass ihr den SmartHub auch direkt in eure Ladeübersicht integrieren könnt?\n\nIm Video wechseln wir auf dem eHive One die Startansicht und öffnen über „Mehr → SmartHub“ die Monatsabrechnung in chargeLedger.\n\nhttps://www.ehiv3.de/news-smarthub-ladeuebersicht.html\n\nWie findet ihr es?",
+    "linkedinImage": "https://www.ehiv3.de/img/news/smarthub-ladeuebersicht.jpg",
+    "image": "img/news/smarthub-ladeuebersicht.jpg",
+    "imageAlt": "Die SmartHub-Übersicht auf dem Smartphone mit der Kachel für chargeLedger",
+    "tags": [
+      "SmartHub",
+      "chargeLedger"
+    ]
+  },
+  {
     "date": "2026-12-08",
     "dateLabel": "8. Dezember 2026",
     "title": "eHive One einrichten – jetzt mit Videoanleitung",
