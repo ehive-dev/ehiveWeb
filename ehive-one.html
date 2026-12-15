@@ -39,29 +39,52 @@
       "@type": "ProductGroup",
       "@id": "https://www.ehiv3.de/ehive-one.html#product",
       "name": "eHive One",
-      "description": "Lokale Hardwareplattform für evcc und weitere Open-Source-Anwendungen im Schaltschrank.",
+      "description": "Hutschienen-PC für lokales Energiemanagement mit SmartHub, Ethernet, PoE und RS485. Beide Ausführungen verwenden dieselbe Hardware.",
       "brand": {
         "@type": "Brand",
         "name": "eHive"
       },
       "productGroupID": "EHIVE-ONE",
-      "variesBy": "https://schema.org/softwareAddOn",
       "image": [
-        "https://www.ehiv3.de/products/ehive-one.png"
+        "https://www.ehiv3.de/products/ehive-one.png",
+        "https://www.ehiv3.de/img/ehive-one-v133-front.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-klemmen.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-draufsicht.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-seitenansicht.webp",
+        "https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp"
       ],
       "hasVariant": [
         {
           "@type": "Product",
-          "name": "eHive One ohne evcc-Lizenz",
-          "description": "Kompakte Hardwareplattform für lokales Energiemanagement mit evcc auf der Hutschiene. Mit Ethernet, RS485, Digitaleingang und Versorgung über 12–30 V DC oder PoE. Variante ohne mitgekauften evcc-Sponsortoken.",
-          "sku": "EHIVE-ONE-BASE",
+          "@id": "https://www.ehiv3.de/ehive-one.html#ehive-one-no-license",
+          "name": "eHive One ohne evcc-Lizenz – evcc Hardware für die Hutschiene, PoE und RS485",
+          "description": "eHive One ohne evcc-Lizenz für die Hutschiene. Diese Variante enthält keinen evcc-Sponsortoken. Sie eignet sich für Geräte und Funktionen ohne Sponsoring-Pflicht oder für Nutzer mit einem passenden eigenen Token. Mit SmartHub und evcc steuerst du das PV-Überschussladen an einer kompatiblen Wallbox und bindest Wechselrichter, Stromzähler und Batteriespeicher im lokalen Netzwerk ein. Der Hutschienen-PC hat Ethernet, RS485, einen Digitaleingang und USB-C. Die Stromversorgung erfolgt über PoE oder 12–30 V DC. Das Netzteil ist separat erhältlich.",
+          "sku": "ehive-one-no-license",
           "mpn": "EHIVE-ONE-BASE",
-          "image": "https://www.ehiv3.de/products/ehive-one.png",
+          "brand": {
+            "@type": "Brand",
+            "name": "eHive"
+          },
+          "additionalProperty": {
+            "@type": "PropertyValue",
+            "name": "evcc-Lizenz",
+            "value": "Ohne evcc-Lizenz"
+          },
+          "image": [
+            "https://www.ehiv3.de/products/ehive-one.png",
+            "https://www.ehiv3.de/img/ehive-one-v133-front.webp",
+            "https://www.ehiv3.de/products/ehive-one-v133-klemmen.webp",
+            "https://www.ehiv3.de/products/ehive-one-v133-draufsicht.webp",
+            "https://www.ehiv3.de/products/ehive-one-v133-seitenansicht.webp",
+            "https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp"
+          ],
           "offers": {
             "@type": "Offer",
+            "name": "eHive One ohne evcc-Lizenz",
+            "sku": "ehive-one-no-license",
             "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-no-license",
-            "price": "369.00",
             "priceCurrency": "EUR",
+            "price": "369.00",
             "availability": "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
             "shippingDetails": {
@@ -101,21 +124,44 @@
               "merchantReturnDays": 30,
               "returnMethod": "https://schema.org/ReturnByMail",
               "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+            },
+            "seller": {
+              "@type": "Organization",
+              "name": "eHive"
             }
           }
         },
         {
           "@type": "Product",
-          "name": "eHive One mit evcc-Lizenz",
-          "description": "Kompakte Hardwareplattform für lokales Energiemanagement mit evcc auf der Hutschiene. Mit Ethernet, RS485, Digitaleingang und Versorgung über 12–30 V DC oder PoE. Variante mit evcc-Lizenz.",
-          "sku": "EHIVE-ONE-EVCC",
+          "@id": "https://www.ehiv3.de/ehive-one.html#ehive-one-with-license",
+          "name": "eHive One mit evcc-Lizenz – evcc Hardware für die Hutschiene, PoE und RS485",
+          "description": "eHive One mit evcc-Lizenz für die Hutschiene. Der evcc-Sponsortoken ist enthalten. Damit lassen sich auch unterstützte Geräte und Funktionen nutzen, die evcc-Sponsoring erfordern. Mit SmartHub und evcc steuerst du das PV-Überschussladen an einer kompatiblen Wallbox und bindest Wechselrichter, Stromzähler und Batteriespeicher im lokalen Netzwerk ein. Der Hutschienen-PC hat Ethernet, RS485, einen Digitaleingang und USB-C. Die Stromversorgung erfolgt über PoE oder 12–30 V DC. Das Netzteil ist separat erhältlich.",
+          "sku": "ehive-one-with-license",
           "mpn": "EHIVE-ONE-EVCC",
-          "image": "https://www.ehiv3.de/products/ehive-one.png",
+          "brand": {
+            "@type": "Brand",
+            "name": "eHive"
+          },
+          "additionalProperty": {
+            "@type": "PropertyValue",
+            "name": "evcc-Lizenz",
+            "value": "Mit evcc-Lizenz"
+          },
+          "image": [
+            "https://www.ehiv3.de/products/ehive-one.png",
+            "https://www.ehiv3.de/img/ehive-one-v133-front.webp",
+            "https://www.ehiv3.de/products/ehive-one-v133-klemmen.webp",
+            "https://www.ehiv3.de/products/ehive-one-v133-draufsicht.webp",
+            "https://www.ehiv3.de/products/ehive-one-v133-seitenansicht.webp",
+            "https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp"
+          ],
           "offers": {
             "@type": "Offer",
+            "name": "eHive One mit evcc-Lizenz",
+            "sku": "ehive-one-with-license",
             "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-with-license",
-            "price": "449.00",
             "priceCurrency": "EUR",
+            "price": "449.00",
             "availability": "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
             "shippingDetails": {
@@ -155,6 +201,10 @@
               "merchantReturnDays": 30,
               "returnMethod": "https://schema.org/ReturnByMail",
               "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+            },
+            "seller": {
+              "@type": "Organization",
+              "name": "eHive"
             }
           }
         }
@@ -298,6 +348,8 @@
   </script>
 <link rel="stylesheet" href="/innen.css">
 <link rel="stylesheet" href="/rahmen.css">
+  <link rel="stylesheet" href="produktbilder.css">
+  <script defer src="produktbilder.js"></script>
 </head>
 <body class="content-page ehive-one-page">
 <div data-include="header"></div>
@@ -432,7 +484,19 @@
         </ul>
       </div>
       <div class="product-visual">
-        <img src="img/kundeninstallation-ehive-one.webp" width="1448" height="1086" alt="eHive One auf der Hutschiene zwischen Netzteil und Netzwerkswitch in einem Kundenschaltschrank" loading="lazy" decoding="async">
+        <div class="one-gallery" role="group" aria-label="Produktbilder eHive One">
+          <a class="one-preview" href="img/kundeninstallation-ehive-one.webp" aria-label="Bild vergrößern">
+            <img src="img/kundeninstallation-ehive-one.webp" width="1448" height="1086" alt="Einbaubeispiel auf der Hutschiene mit separat erhältlichem Zubehör" loading="lazy" decoding="async">
+          </a>
+          <div class="one-thumbs">
+            <a href="products/ehive-one.png"><img loading="lazy" src="products/thumbs/ehive-one.webp" width="72" height="72" alt="eHive One mit Ethernet-Anschluss und USB-C"></a>
+            <a href="img/ehive-one-v133-front.webp"><img loading="lazy" src="products/thumbs/ehive-one-v133-front.webp" width="72" height="72" alt="Frontansicht des eHive One"></a>
+            <a href="products/ehive-one-v133-klemmen.webp"><img loading="lazy" src="products/thumbs/ehive-one-v133-klemmen.webp" width="72" height="72" alt="Klemmenseite mit grünen Steckverbindern"></a>
+            <a href="products/ehive-one-v133-draufsicht.webp"><img loading="lazy" src="products/thumbs/ehive-one-v133-draufsicht.webp" width="72" height="72" alt="Draufsicht mit Beschriftung der Anschlüsse"></a>
+            <a href="products/ehive-one-v133-seitenansicht.webp"><img loading="lazy" src="products/thumbs/ehive-one-v133-seitenansicht.webp" width="72" height="72" alt="Gehäuse und Netzwerkanschluss von der Seite"></a>
+            <a href="img/kundeninstallation-ehive-one.webp" aria-current="true"><img loading="lazy" src="products/thumbs/kundeninstallation-ehive-one.webp" width="72" height="72" alt="Einbaubeispiel auf der Hutschiene mit separat erhältlichem Zubehör"></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

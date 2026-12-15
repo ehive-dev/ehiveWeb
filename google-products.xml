@@ -6,13 +6,15 @@
     <description>eHive One – Produktdaten für Google Merchant Center</description>
     <item>
       <g:id>ehive-one-no-license</g:id>
+      <g:item_group_id>EHIVE-ONE</g:item_group_id>
+      <g:item_group_title>eHive One</g:item_group_title>
       <g:structured_title>
         <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
-        <g:content>eHive One – evcc Hardware für die Hutschiene ohne evcc-Lizenz</g:content>
+        <g:content>eHive One ohne evcc-Lizenz – evcc Hardware für die Hutschiene, PoE und RS485</g:content>
       </g:structured_title>
       <g:structured_description>
         <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
-        <g:content>Kompakte Hardwareplattform für lokales Energiemanagement auf der Hutschiene. Ethernet, RS485, Digitaleingang und USB-C; Versorgung über 12–30 V DC oder PoE. Variante ohne mitgekauften evcc-Sponsortoken. Kompatible Wallbox, Zähler und weitere Geräte werden passend zur Anlage eingerichtet.</g:content>
+        <g:content>eHive One ohne evcc-Lizenz für die Hutschiene. Diese Variante enthält keinen evcc-Sponsortoken. Sie eignet sich für Geräte und Funktionen ohne Sponsoring-Pflicht oder für Nutzer mit einem passenden eigenen Token. Mit SmartHub und evcc steuerst du das PV-Überschussladen an einer kompatiblen Wallbox und bindest Wechselrichter, Stromzähler und Batteriespeicher im lokalen Netzwerk ein. Der Hutschienen-PC hat Ethernet, RS485, einen Digitaleingang und USB-C. Die Stromversorgung erfolgt über PoE oder 12–30 V DC. Das Netzteil ist separat erhältlich.</g:content>
       </g:structured_description>
       <g:link>https://www.ehiv3.de/shop.html?variant=ehive-one-no-license</g:link>
       <g:image_link>https://www.ehiv3.de/products/ehive-one.png</g:image_link>
@@ -22,6 +24,15 @@
       <g:brand>eHive</g:brand>
       <g:mpn>EHIVE-ONE-BASE</g:mpn>
       <g:product_type>Elektronik &gt; Energiemanagement &gt; Hutschienen-Computer</g:product_type>
+      <g:variant_option>
+        <g:name>evcc-Lizenz</g:name>
+        <g:value>Ohne evcc-Lizenz</g:value>
+      </g:variant_option>
+      <g:additional_image_link>https://www.ehiv3.de/img/ehive-one-v133-front.webp</g:additional_image_link>
+      <g:additional_image_link>https://www.ehiv3.de/products/ehive-one-v133-klemmen.webp</g:additional_image_link>
+      <g:additional_image_link>https://www.ehiv3.de/products/ehive-one-v133-draufsicht.webp</g:additional_image_link>
+      <g:additional_image_link>https://www.ehiv3.de/products/ehive-one-v133-seitenansicht.webp</g:additional_image_link>
+      <g:additional_image_link>https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp</g:additional_image_link>
       <g:shipping>
         <g:country>DE</g:country>
         <g:service>DPD Standard</g:service>
@@ -34,13 +45,15 @@
     </item>
     <item>
       <g:id>ehive-one-with-license</g:id>
+      <g:item_group_id>EHIVE-ONE</g:item_group_id>
+      <g:item_group_title>eHive One</g:item_group_title>
       <g:structured_title>
         <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
-        <g:content>eHive One – evcc Hardware für die Hutschiene mit evcc-Lizenz</g:content>
+        <g:content>eHive One mit evcc-Lizenz – evcc Hardware für die Hutschiene, PoE und RS485</g:content>
       </g:structured_title>
       <g:structured_description>
         <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
-        <g:content>Kompakte Hardwareplattform für lokales Energiemanagement auf der Hutschiene. Ethernet, RS485, Digitaleingang und USB-C; Versorgung über 12–30 V DC oder PoE. Variante mit evcc-Lizenz. Kompatible Wallbox, Zähler und weitere Geräte werden passend zur Anlage eingerichtet.</g:content>
+        <g:content>eHive One mit evcc-Lizenz für die Hutschiene. Der evcc-Sponsortoken ist enthalten. Damit lassen sich auch unterstützte Geräte und Funktionen nutzen, die evcc-Sponsoring erfordern. Mit SmartHub und evcc steuerst du das PV-Überschussladen an einer kompatiblen Wallbox und bindest Wechselrichter, Stromzähler und Batteriespeicher im lokalen Netzwerk ein. Der Hutschienen-PC hat Ethernet, RS485, einen Digitaleingang und USB-C. Die Stromversorgung erfolgt über PoE oder 12–30 V DC. Das Netzteil ist separat erhältlich.</g:content>
       </g:structured_description>
       <g:link>https://www.ehiv3.de/shop.html?variant=ehive-one-with-license</g:link>
       <g:image_link>https://www.ehiv3.de/products/ehive-one.png</g:image_link>
@@ -50,6 +63,15 @@
       <g:brand>eHive</g:brand>
       <g:mpn>EHIVE-ONE-EVCC</g:mpn>
       <g:product_type>Elektronik &gt; Energiemanagement &gt; Hutschienen-Computer</g:product_type>
+      <g:variant_option>
+        <g:name>evcc-Lizenz</g:name>
+        <g:value>Mit evcc-Lizenz</g:value>
+      </g:variant_option>
+      <g:additional_image_link>https://www.ehiv3.de/img/ehive-one-v133-front.webp</g:additional_image_link>
+      <g:additional_image_link>https://www.ehiv3.de/products/ehive-one-v133-klemmen.webp</g:additional_image_link>
+      <g:additional_image_link>https://www.ehiv3.de/products/ehive-one-v133-draufsicht.webp</g:additional_image_link>
+      <g:additional_image_link>https://www.ehiv3.de/products/ehive-one-v133-seitenansicht.webp</g:additional_image_link>
+      <g:additional_image_link>https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp</g:additional_image_link>
       <g:shipping>
         <g:country>DE</g:country>
         <g:service>DPD Standard</g:service>

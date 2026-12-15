@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { buildFeed, readCatalog } = require('../tools/build-product-feed.cjs');
+const { buildFeed, readCatalog, variantInfo } = require('../tools/build-product-feed.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const data = name => JSON.parse(read(name).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -45,7 +45,7 @@ test('Stock changes and XML escaping survive feed generation', () => {
   assert.throws(() => buildFeed(catalog), /Missing price/);
 });
 test('Shop and product offers match catalog and variant landing links', () => {
-  const offers = data('shop.html').offers;
+  const offers = data('shop.html').hasVariant.map(p => p.offers);
   const products = data('ehive-one.html')['@graph'].find(x=>x['@type']==='ProductGroup').hasVariant;
   for (const v of readCatalog().products[0].variants) {
     const offer = offers.find(o=>o.sku===v.id);
@@ -60,7 +60,7 @@ test('Google feed and every offer agree on DE shipping and the 5 to 14 day deliv
   const feed = buildFeed();
   const shippingBlocks = [...feed.matchAll(/<g:shipping>([\s\S]*?)<\/g:shipping>/g)].map(m => m[1]);
   assert.equal(shippingBlocks.length, 2);
-  const offers = [...data('shop.html').offers, ...data('ehive-one.html')['@graph'].find(x => x['@type'] === 'ProductGroup').hasVariant.map(p => p.offers)];
+  const offers = [...data('shop.html').hasVariant.map(p=>p.offers), ...data('ehive-one.html')['@graph'].find(x => x['@type'] === 'ProductGroup').hasVariant.map(p => p.offers)];
   for (const offer of offers) {
     const shipping = offer.shippingDetails;
     assert.equal(shipping.shippingDestination.addressCountry, 'DE');
@@ -89,4 +89,56 @@ test('30-day withdrawal window also covers split deliveries while refund and ret
   assert.match(html, /spätestens binnen vierzehn Tagen[^<]*zurückzuzahlen/);
   assert.match(html, /spätestens binnen vierzehn Tagen[^<]*zurückzusenden/);
   assert.equal((html.match(/id="rueckgaberichtlinie"/g) || []).length, 1);
+});
+
+test('Two stable product IDs and distinct license options across both pages and Merchant Center', () => {
+  const variants = readCatalog().products[0].variants;
+  const items = Array.from(buildFeed().matchAll(/<item>([\s\S]*?)<\/item>/g), m => m[1]);
+  const pages = [data('shop.html'),data('ehive-one.html')['@graph'].find(n => n['@type']==='ProductGroup')];
+  assert.deepEqual(Array.from(variants, v => v.id), ['ehive-one-no-license','ehive-one-with-license']);
+  assert.deepEqual(pages[0].hasVariant, pages[1].hasVariant);
+  for (const page of pages) {
+    assert.equal(page['@type'],'ProductGroup');
+    assert.equal(page.name,'eHive One');
+    assert.equal(page.productGroupID,'EHIVE-ONE');
+    assert.equal(page.hasVariant.length,2);
+    for (const v of variants) {
+      const row = items.find(item => item.includes(`<g:id>${v.id}</g:id>`));
+      const p = page.hasVariant.find(p => p.sku === v.id);
+      const info = variantInfo(v);
+      assert.equal(p.mpn, v.mpn);
+      assert.equal(p.offers.sku, v.id);
+      assert.equal(p.offers.availability, 'https://schema.org/' + (v.soldOut ? 'OutOfStock' : 'InStock'));
+      assert.equal(p.name,info.title);
+      assert.equal(p.description,info.description);
+      assert.equal(p.additionalProperty.value,info.option);
+      assert.ok(row.includes(`<g:item_group_id>${page.productGroupID}</g:item_group_id>`));
+      assert.ok(row.includes(`<g:item_group_title>${page.name}</g:item_group_title>`));
+      assert.ok(row.includes(`<g:value>${info.option}</g:value>`));
+      assert.ok(row.includes(`<g:mpn>${v.mpn}</g:mpn>`));
+      assert.ok(read('shop.html').includes(`<strong>${info.option} `));
+    }
+  }
+});
+
+test('All six images are accessible from the galleries and listed separately in each feed item', () => {
+  const site = 'https://www.ehiv3.de/';
+  const files = [];
+  for (const item of buildFeed().matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const images = Array.from(item[1].matchAll(/<g:(?:additional_)?image_link>([^<]+)/g), m=>m[1]);
+    assert.equal(images.length,6);
+    assert.equal(new Set(images).size,6);
+    assert.equal(images[0],site+readCatalog().products[0].image);
+    for (const file of ['shop.html','ehive-one.html']) {
+      const group = file === 'shop.html' ? data(file) : data(file)['@graph'].find(g=>g.hasVariant);
+      assert.deepEqual(group.image,images);
+      for (const product of group.hasVariant) assert.deepEqual(product.image,images);
+      const thumbs = read(file).split('<div class="one-thumbs">')[1].split('</div>')[0];
+      assert.deepEqual(Array.from(thumbs.matchAll(/href="([^"]+)"/g), m=>site+m[1]), images);
+      assert.equal((thumbs.match(/aria-current="true"/g)||[]).length,1);
+      files.push(...Array.from(thumbs.matchAll(/src="([^"]+)"/g), m=>m[1]));
+    }
+    files.push(...images.map(url=>url.slice(site.length)));
+  }
+  for (const file of new Set(files)) assert.ok(fs.statSync(path.join(root,file)).size > 1000,file);
 });

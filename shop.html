@@ -21,124 +21,180 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "ProductGroup",
+  "@id": "https://www.ehiv3.de/ehive-one.html#product",
   "name": "eHive One",
-  "description": "Hardware für evcc im Schaltschrank mit DIN-Schienen-Montage, RS485, digitalem Eingang, PoE und lokalem Energiemanagement.",
-  "image": [
-    "https://www.ehiv3.de/products/ehive-one.png"
-  ],
-  "url": "https://www.ehiv3.de/shop.html",
-  "sku": "ehive-one",
+  "description": "Hutschienen-PC für lokales Energiemanagement mit SmartHub, Ethernet, PoE und RS485. Beide Ausführungen verwenden dieselbe Hardware.",
   "brand": {
     "@type": "Brand",
     "name": "eHive"
   },
-  "offers": [
+  "productGroupID": "EHIVE-ONE",
+  "image": [
+    "https://www.ehiv3.de/products/ehive-one.png",
+    "https://www.ehiv3.de/img/ehive-one-v133-front.webp",
+    "https://www.ehiv3.de/products/ehive-one-v133-klemmen.webp",
+    "https://www.ehiv3.de/products/ehive-one-v133-draufsicht.webp",
+    "https://www.ehiv3.de/products/ehive-one-v133-seitenansicht.webp",
+    "https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp"
+  ],
+  "hasVariant": [
     {
-      "@type": "Offer",
-      "name": "eHive One ohne Lizenz",
+      "@type": "Product",
+      "@id": "https://www.ehiv3.de/ehive-one.html#ehive-one-no-license",
+      "name": "eHive One ohne evcc-Lizenz – evcc Hardware für die Hutschiene, PoE und RS485",
+      "description": "eHive One ohne evcc-Lizenz für die Hutschiene. Diese Variante enthält keinen evcc-Sponsortoken. Sie eignet sich für Geräte und Funktionen ohne Sponsoring-Pflicht oder für Nutzer mit einem passenden eigenen Token. Mit SmartHub und evcc steuerst du das PV-Überschussladen an einer kompatiblen Wallbox und bindest Wechselrichter, Stromzähler und Batteriespeicher im lokalen Netzwerk ein. Der Hutschienen-PC hat Ethernet, RS485, einen Digitaleingang und USB-C. Die Stromversorgung erfolgt über PoE oder 12–30 V DC. Das Netzteil ist separat erhältlich.",
       "sku": "ehive-one-no-license",
-      "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-no-license",
-      "priceCurrency": "EUR",
-      "price": "369.00",
-      "availability": "https://schema.org/InStock",
-      "itemCondition": "https://schema.org/NewCondition",
-      "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingDestination": {
-          "@type": "DefinedRegion",
-          "addressCountry": "DE"
-        },
-        "shippingRate": {
-          "@type": "MonetaryAmount",
-          "value": "6.90",
-          "currency": "EUR"
-        },
-        "deliveryTime": {
-          "@type": "ShippingDeliveryTime",
-          "handlingTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 4,
-            "maxValue": 12,
-            "unitCode": "DAY"
-          },
-          "transitTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 1,
-            "maxValue": 2,
-            "unitCode": "DAY"
-          }
-        }
-      },
-      "hasMerchantReturnPolicy": {
-        "@type": "MerchantReturnPolicy",
-        "@id": "https://www.ehiv3.de/widerruf.html#rueckgaberichtlinie",
-        "merchantReturnLink": "https://www.ehiv3.de/widerruf.html",
-        "applicableCountry": "DE",
-        "returnPolicyCountry": "DE",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 30,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
-      },
-      "seller": {
-        "@type": "Organization",
+      "mpn": "EHIVE-ONE-BASE",
+      "brand": {
+        "@type": "Brand",
         "name": "eHive"
+      },
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "evcc-Lizenz",
+        "value": "Ohne evcc-Lizenz"
+      },
+      "image": [
+        "https://www.ehiv3.de/products/ehive-one.png",
+        "https://www.ehiv3.de/img/ehive-one-v133-front.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-klemmen.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-draufsicht.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-seitenansicht.webp",
+        "https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "eHive One ohne evcc-Lizenz",
+        "sku": "ehive-one-no-license",
+        "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-no-license",
+        "priceCurrency": "EUR",
+        "price": "369.00",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "DE"
+          },
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "6.90",
+            "currency": "EUR"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 4,
+              "maxValue": 12,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "@id": "https://www.ehiv3.de/widerruf.html#rueckgaberichtlinie",
+          "merchantReturnLink": "https://www.ehiv3.de/widerruf.html",
+          "applicableCountry": "DE",
+          "returnPolicyCountry": "DE",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+        },
+        "seller": {
+          "@type": "Organization",
+          "name": "eHive"
+        }
       }
     },
     {
-      "@type": "Offer",
-      "name": "eHive One mit evcc",
+      "@type": "Product",
+      "@id": "https://www.ehiv3.de/ehive-one.html#ehive-one-with-license",
+      "name": "eHive One mit evcc-Lizenz – evcc Hardware für die Hutschiene, PoE und RS485",
+      "description": "eHive One mit evcc-Lizenz für die Hutschiene. Der evcc-Sponsortoken ist enthalten. Damit lassen sich auch unterstützte Geräte und Funktionen nutzen, die evcc-Sponsoring erfordern. Mit SmartHub und evcc steuerst du das PV-Überschussladen an einer kompatiblen Wallbox und bindest Wechselrichter, Stromzähler und Batteriespeicher im lokalen Netzwerk ein. Der Hutschienen-PC hat Ethernet, RS485, einen Digitaleingang und USB-C. Die Stromversorgung erfolgt über PoE oder 12–30 V DC. Das Netzteil ist separat erhältlich.",
       "sku": "ehive-one-with-license",
-      "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-with-license",
-      "priceCurrency": "EUR",
-      "price": "449.00",
-      "availability": "https://schema.org/InStock",
-      "itemCondition": "https://schema.org/NewCondition",
-      "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingDestination": {
-          "@type": "DefinedRegion",
-          "addressCountry": "DE"
-        },
-        "shippingRate": {
-          "@type": "MonetaryAmount",
-          "value": "6.90",
-          "currency": "EUR"
-        },
-        "deliveryTime": {
-          "@type": "ShippingDeliveryTime",
-          "handlingTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 4,
-            "maxValue": 12,
-            "unitCode": "DAY"
-          },
-          "transitTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 1,
-            "maxValue": 2,
-            "unitCode": "DAY"
-          }
-        }
-      },
-      "hasMerchantReturnPolicy": {
-        "@type": "MerchantReturnPolicy",
-        "@id": "https://www.ehiv3.de/widerruf.html#rueckgaberichtlinie",
-        "merchantReturnLink": "https://www.ehiv3.de/widerruf.html",
-        "applicableCountry": "DE",
-        "returnPolicyCountry": "DE",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 30,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
-      },
-      "seller": {
-        "@type": "Organization",
+      "mpn": "EHIVE-ONE-EVCC",
+      "brand": {
+        "@type": "Brand",
         "name": "eHive"
+      },
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "evcc-Lizenz",
+        "value": "Mit evcc-Lizenz"
+      },
+      "image": [
+        "https://www.ehiv3.de/products/ehive-one.png",
+        "https://www.ehiv3.de/img/ehive-one-v133-front.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-klemmen.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-draufsicht.webp",
+        "https://www.ehiv3.de/products/ehive-one-v133-seitenansicht.webp",
+        "https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "eHive One mit evcc-Lizenz",
+        "sku": "ehive-one-with-license",
+        "url": "https://www.ehiv3.de/shop.html?variant=ehive-one-with-license",
+        "priceCurrency": "EUR",
+        "price": "449.00",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "DE"
+          },
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "6.90",
+            "currency": "EUR"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 4,
+              "maxValue": 12,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "@id": "https://www.ehiv3.de/widerruf.html#rueckgaberichtlinie",
+          "merchantReturnLink": "https://www.ehiv3.de/widerruf.html",
+          "applicableCountry": "DE",
+          "returnPolicyCountry": "DE",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+        },
+        "seller": {
+          "@type": "Organization",
+          "name": "eHive"
+        }
       }
     }
-  ]
+  ],
+  "url": "https://www.ehiv3.de/shop.html"
 }
   </script>
   <script defer src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="WL4UJPJ62Y972"></script>
@@ -146,6 +202,8 @@
 <link rel="stylesheet" href="system-reports.css?v=20261203-shop">
 <link rel="stylesheet" href="/rahmen.css?v=20261206-direkt">
   <link rel="stylesheet" href="varianten.css">
+  <link rel="stylesheet" href="produktbilder.css">
+  <script defer src="produktbilder.js"></script>
 </head>
 <body class="shop-page">
 
@@ -176,7 +234,19 @@
 
     <div class="products" data-layout="split" id="auswahl">
       <div class="pro">
-        <img src="products/ehive-one-512.webp" width="1473" height="1457" fetchpriority="high" alt="eHive One" />
+        <div class="one-gallery" role="group" aria-label="Produktbilder eHive One">
+          <a class="one-preview" href="products/ehive-one.png" aria-label="Bild vergrößern">
+            <img src="products/ehive-one-512.webp" width="1473" height="1457" alt="eHive One mit Ethernet-Anschluss und USB-C" fetchpriority="high">
+          </a>
+          <div class="one-thumbs">
+            <a href="products/ehive-one.png" aria-current="true"><img loading="lazy" src="products/thumbs/ehive-one.webp" width="72" height="72" alt="eHive One mit Ethernet-Anschluss und USB-C"></a>
+            <a href="img/ehive-one-v133-front.webp"><img loading="lazy" src="products/thumbs/ehive-one-v133-front.webp" width="72" height="72" alt="Frontansicht des eHive One"></a>
+            <a href="products/ehive-one-v133-klemmen.webp"><img loading="lazy" src="products/thumbs/ehive-one-v133-klemmen.webp" width="72" height="72" alt="Klemmenseite mit grünen Steckverbindern"></a>
+            <a href="products/ehive-one-v133-draufsicht.webp"><img loading="lazy" src="products/thumbs/ehive-one-v133-draufsicht.webp" width="72" height="72" alt="Draufsicht mit Beschriftung der Anschlüsse"></a>
+            <a href="products/ehive-one-v133-seitenansicht.webp"><img loading="lazy" src="products/thumbs/ehive-one-v133-seitenansicht.webp" width="72" height="72" alt="Gehäuse und Netzwerkanschluss von der Seite"></a>
+            <a href="img/kundeninstallation-ehive-one.webp"><img loading="lazy" src="products/thumbs/kundeninstallation-ehive-one.webp" width="72" height="72" alt="Einbaubeispiel auf der Hutschiene mit separat erhältlichem Zubehör"></a>
+          </div>
+        </div>
         <div class="des">
           <h5><a class="shop-one-link" href="ehive-one.html" data-product-detail-link aria-label="Mehr über eHive One erfahren"><span class="product-one">One</span><span class="shop-one-arrow" aria-hidden="true">→</span></a></h5>
           <div class="addon-overview">

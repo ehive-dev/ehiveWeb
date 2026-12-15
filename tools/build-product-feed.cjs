@@ -8,6 +8,36 @@ function readCatalog() {
   return context.window.EHIVE_SHOP_CONFIG.catalog;
 }
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const site = 'https://www.ehiv3.de/';
+const group = { id: 'EHIVE-ONE', name: 'eHive One' };
+const extraImages = [
+  'img/ehive-one-v133-front.webp',
+  'products/ehive-one-v133-klemmen.webp',
+  'products/ehive-one-v133-draufsicht.webp',
+  'products/ehive-one-v133-seitenansicht.webp',
+  'img/kundeninstallation-ehive-one.webp'
+];
+function variantInfo(variant) {
+  const versions = {
+    'ehive-one-no-license': {
+      option: 'Ohne evcc-Lizenz',
+      intro: 'Diese Variante enthält keinen evcc-Sponsortoken. Sie eignet sich für Geräte und Funktionen ohne Sponsoring-Pflicht oder für Nutzer mit einem passenden eigenen Token.'
+    },
+    'ehive-one-with-license': {
+      option: 'Mit evcc-Lizenz',
+      intro: 'Der evcc-Sponsortoken ist enthalten. Damit lassen sich auch unterstützte Geräte und Funktionen nutzen, die evcc-Sponsoring erfordern.'
+    }
+  };
+  const version = versions[variant.id];
+  if (!version) throw new Error(`Unknown eHive One variant: ${variant.id}`);
+  const option = version.option;
+  const label = option[0].toLowerCase() + option.slice(1);
+  return {
+    option,
+    title: `eHive One ${label} – evcc Hardware für die Hutschiene, PoE und RS485`,
+    description: `eHive One ${label} für die Hutschiene. ${version.intro} Mit SmartHub und evcc steuerst du das PV-Überschussladen an einer kompatiblen Wallbox und bindest Wechselrichter, Stromzähler und Batteriespeicher im lokalen Netzwerk ein. Der Hutschienen-PC hat Ethernet, RS485, einen Digitaleingang und USB-C. Die Stromversorgung erfolgt über PoE oder 12–30 V DC. Das Netzteil ist separat erhältlich.`
+  };
+}
 function buildFeed(catalog = readCatalog()) {
   const product = catalog.products.find(p => p.id === 'ehive-one');
   const tag = (key, value) => `      <g:${key}>${escape(value)}</g:${key}>`;
@@ -21,13 +51,14 @@ function buildFeed(catalog = readCatalog()) {
   ].join('\n');
   const items = product.variants.map(variant => {
     if (!Number.isFinite(variant.price) || variant.price <= 0) throw new Error(`Missing price: ${variant.id}`);
-    const licensed = variant.id === 'ehive-one-with-license';
+    const { option, title, description } = variantInfo(variant);
     const fields = {
       id: variant.id,
-      title: `eHive One – evcc Hardware für die Hutschiene ${licensed ? 'mit evcc-Lizenz' : 'ohne evcc-Lizenz'}`,
-      description: `Kompakte Hardwareplattform für lokales Energiemanagement auf der Hutschiene. Ethernet, RS485, Digitaleingang und USB-C; Versorgung über 12–30 V DC oder PoE. ${licensed ? 'Variante mit evcc-Lizenz.' : 'Variante ohne mitgekauften evcc-Sponsortoken.'} Kompatible Wallbox, Zähler und weitere Geräte werden passend zur Anlage eingerichtet.`,
-      link: `https://www.ehiv3.de/shop.html?variant=${variant.id}`,
-      image_link: 'https://www.ehiv3.de/products/ehive-one.png',
+      item_group_id: group.id,
+      item_group_title: group.name,
+      title, description,
+      link: `${site}shop.html?variant=${variant.id}`,
+      image_link: site + product.image,
       availability: product.soldOut || variant.soldOut ? 'out_of_stock' : 'in_stock',
       price: `${variant.price.toFixed(2)} EUR`,
       condition: 'new', brand: 'eHive', mpn: variant.mpn,
@@ -46,7 +77,16 @@ function buildFeed(catalog = readCatalog()) {
       '        <g:max_transit_time>2</g:max_transit_time>',
       '      </g:shipping>'
     ].join('\n');
-    return `    <item>\n${Object.entries(fields).map(([k,v]) => ['title','description'].includes(k) ? structuredText(k,v) : tag(k,v)).join('\n')}\n${shipping}\n    </item>`;
+    const attributes = Object.entries(fields).map(([k,v]) =>
+      ['title','description'].includes(k) ? structuredText(k,v) : tag(k,v));
+    attributes.push(
+      '      <g:variant_option>',
+      '  ' + tag('name', 'evcc-Lizenz'),
+      '  ' + tag('value', option),
+      '      </g:variant_option>',
+      ...extraImages.map(file => tag('additional_image_link', site + file))
+    );
+    return `    <item>\n${attributes.join('\n')}\n${shipping}\n    </item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>eHive Produkte</title>\n    <link>https://www.ehiv3.de/shop.html</link>\n    <description>eHive One – Produktdaten für Google Merchant Center</description>\n${items.join('\n')}\n  </channel>\n</rss>\n`;
 }
@@ -57,4 +97,4 @@ if (require.main === module) {
     if (fs.readFileSync(output, 'utf8') !== feed) throw new Error('Feed outdated: run node tools/build-product-feed.cjs');
   } else fs.writeFileSync(output, feed);
 }
-module.exports = { buildFeed, readCatalog };
+module.exports = { buildFeed, readCatalog, group, extraImages, variantInfo };
