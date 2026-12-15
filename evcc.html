@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="eHive One ist die kompakte Hardware für evcc auf der Hutschiene: mit RS485, PoE, SLC-Speicher und lokaler Integration von PV, Speicher und Wallbox." />
+  <meta name="description" content="So richtest du evcc auf dem eHive One ein. Vom ersten Start im SmartHub bis zur Prüfung von Netzzähler, Wechselrichter, Speicher und Wallbox." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="eHive" />
-  <meta property="og:title" content="evcc Hardware für die Hutschiene | eHive One" />
-  <meta property="og:description" content="Kompakte Hardware für evcc im Schaltschrank: RS485, PoE, SLC-Speicher und lokale Integration von PV, Speicher und Wallbox." />
+  <meta property="og:title" content="evcc im Schaltschrank einrichten – Anleitung für eHive One" />
+  <meta property="og:description" content="So richtest du evcc auf dem eHive One ein. Vom ersten Start im SmartHub bis zur Prüfung von Netzzähler, Wechselrichter, Speicher und Wallbox." />
   <meta property="og:url" content="https://www.ehiv3.de/evcc.html" />
   <meta property="og:image" content="https://www.ehiv3.de/products/ehive-one.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="evcc Hardware für die Hutschiene | eHive One" />
-  <meta name="twitter:description" content="Kompakte Hardware für evcc im Schaltschrank: RS485, PoE, SLC-Speicher und lokale Integration von PV, Speicher und Wallbox." />
+  <meta name="twitter:title" content="evcc im Schaltschrank einrichten – Anleitung für eHive One" />
+  <meta name="twitter:description" content="So richtest du evcc auf dem eHive One ein. Vom ersten Start im SmartHub bis zur Prüfung von Netzzähler, Wechselrichter, Speicher und Wallbox." />
   <meta name="twitter:image" content="https://www.ehiv3.de/products/ehive-one.png" />
-  <title>evcc Hardware für die Hutschiene | eHive One</title>
+  <title>evcc im Schaltschrank einrichten – Anleitung für eHive One</title>
   <link rel="canonical" href="https://www.ehiv3.de/evcc.html" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
@@ -24,9 +24,9 @@
       "@graph": [
         {
           "@type": "WebPage",
-          "name": "evcc Hardware für die Hutschiene | eHive One",
+          "name": "evcc im Schaltschrank einrichten – Anleitung für eHive One",
           "url": "https://www.ehiv3.de/evcc.html",
-          "description": "eHive One ist kompakte Hardware für evcc auf der Hutschiene mit RS485, PoE und lokaler Integration."
+          "description": "So richtest du evcc auf dem eHive One ein. Vom ersten Start im SmartHub bis zur Prüfung von Netzzähler, Wechselrichter, Speicher und Wallbox."
         },
         {
           "@type": "BreadcrumbList",
@@ -90,19 +90,17 @@
   <div class="container">
     <div class="section-title">
       <p class="logo-strip-title">#EVCC</p>
-      <h1>eHive One – Hardware für evcc auf der Hutschiene</h1>
-      <p>Die kompakte, lokal betriebene Hardwarebasis für PV, Speicher, Wallbox, Wärmepumpe und weitere Energiekomponenten – sauber montiert im Schaltschrank.</p>
-      <p><a class="btn primary" href="/shop.html">eHive One im Shop ansehen</a></p>
+      <h1>evcc im Schaltschrank einrichten</h1>
+      <p>Nach der Montage auf der Hutschiene richtest du evcc im SmartHub ein. Prüfe zuerst den Netzzähler und füge danach PV-Anlage, Speicher und Wallbox hinzu.</p>
+      <nav class="eh-chapters" aria-label="Einrichtung">
+        <a href="video-inbetriebnahme.html">Erste Inbetriebnahme</a>
+        <a href="video-evcc-geraete.html">Geräte in evcc einrichten</a>
+        <a href="shop.html">eHive One im Shop</a>
+      </nav>
     </div>
 
     <div class="motivation-copy">
-      <p>
-        Wer evcc produktiv im Schaltschrank einsetzen will, braucht mehr als nur Software. Entscheidend ist eine
-        Hardware, die sich sauber in die elektrische Anlage einfügt und Anforderungen aus der DIN VDE 0100 für
-        Niederspannungsanlagen ebenso mitdenkt wie Vorgaben rund um Netzanschluss und Zählerplatz nach
-        VDE-AR-N 4100. Genau für dieses Umfeld ist eHive One gedacht: robust im Schaltschrank, klar in der Integration
-        und ausgelegt für Wallbox, Speicher, Wärmepumpen, Energiezähler und weitere Komponenten im realen Anlagenbetrieb.
-      </p>
+      <p>Halte die Modellbezeichnungen und Netzwerkadressen deiner Geräte bereit. Vergleiche nach jedem Schritt die Werte in evcc mit der Anzeige am Gerät. So kannst du eine falsche Zuordnung früh erkennen.</p>
     </div>
 
     <div class="cap-grid">
@@ -177,13 +175,15 @@
 
     <div class="card info-card">
       <div class="section-title">
-        <h2>So kommt evcc in den Schaltschrank</h2>
+        <h2>Vom ersten Start bis zum PV-Überschussladen</h2>
       </div>
       <ol class="story-list">
-        <li>eHive One auf der DIN-Schiene montieren und über 12 bis 30 V DC oder PoE versorgen.</li>
-        <li>Mit dem lokalen Netzwerk verbinden und die Einrichtung über die bereitgestellte Oberfläche starten.</li>
-        <li>PV-Anlage, Zähler, Speicher, Wallbox oder Wärmepumpe entsprechend der evcc-Kompatibilität einbinden.</li>
-        <li>Energieflüsse lokal visualisieren und Regeln für Überschussladen, Tarife und Lastmanagement festlegen.</li>
+        <li>Lass den eHive One von einer Elektrofachkraft montieren und anschließen.</li>
+        <li>Öffne den SmartHub im lokalen Netzwerk. Folge der <a href="video-inbetriebnahme.html">Videoanleitung zur Inbetriebnahme</a> und richte den Zugang zu evcc ein.</li>
+        <li>Wähle die passende <a href="kompatibilitaet.html#compat-search">Geräteanbindung</a> für deinen Netzzähler. Vergleiche Netzbezug und Einspeisung mit den angezeigten Messwerten.</li>
+        <li>Füge PV-Anlage und gegebenenfalls Speicher hinzu. Prüfe die Leistung jedes Geräts einzeln.</li>
+        <li>Ordne die Wallbox einem Ladepunkt zu. Im <a href="video-evcc-geraete.html?t=151#film">Beispiel mit einer Alphatec Wallbox Mini</a> siehst du die einzelnen Schritte.</li>
+        <li>Teste das <a href="pv-ueberschussladen-evcc.html">PV-Überschussladen</a> und sichere deine Konfiguration.</li>
       </ol>
       <p class="note">Arbeiten an der Elektroinstallation und im Schaltschrank gehören in die Hände einer Elektrofachkraft.</p>
     </div>

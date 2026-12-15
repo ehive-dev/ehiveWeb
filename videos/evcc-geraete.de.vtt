@@ -1,0 +1,327 @@
+WEBVTT
+
+1
+00:00:12.800 --> 00:00:19.557
+Willkommen zurück! Heute zeigen wir euch, wie
+ihr in evcc eure Geräte einbindet.
+
+2
+00:00:20.477 --> 00:00:24.784
+Wir starten im SmartHub und öffnen unsere
+Management-Software.
+
+3
+00:00:25.704 --> 00:00:30.081
+Unten rechts klicken wir auf Mehr und wählen
+die Konfiguration.
+
+4
+00:00:31.001 --> 00:00:34.833
+Legt euch die Netzwerkadressen und die
+Geräteadressen bereit.
+
+5
+00:00:35.383 --> 00:00:37.276
+Wir nutzen Beispieladressen.
+
+6
+00:00:38.196 --> 00:00:41.556
+Beginnen wir mit dem Netzzähler. Hier soll die
+Software
+
+7
+00:00:41.556 --> 00:00:44.732
+sehen, wie viel Strom wir beziehen oder
+einspeisen.
+
+8
+00:00:45.652 --> 00:00:48.931
+In unserer Anlage liefert der Solis diese
+Werte.
+
+9
+00:00:48.931 --> 00:00:51.527
+Wir wählen die passende Baureihe aus.
+
+10
+00:00:52.447 --> 00:00:55.369
+Hier kommt die Adresse des Wechselrichters
+hinein.
+
+11
+00:00:55.369 --> 00:00:59.401
+Vergleicht auch den Anschluss und die
+Gerätenummer mit eurer Anlage.
+
+12
+00:00:59.951 --> 00:01:04.549
+Die Netzwerkadresse führt zum Adapter. In
+diesem Beispiel ist
+
+13
+00:01:04.549 --> 00:01:09.448
+für die serielle Verbindung das Protokoll
+Modbus RTU ausgewählt.
+
+14
+00:01:09.998 --> 00:01:12.949
+Jetzt klicken wir auf Prüfen. Unser Netzzähler
+
+15
+00:01:12.949 --> 00:01:16.093
+meldet vierhundertvierundsiebzig Watt
+Netzbezug.
+
+16
+00:01:16.643 --> 00:01:22.030
+Der Wert passt. Wir speichern den Zähler und
+sehen ihn jetzt unter Netzanschluss.
+
+17
+00:01:22.950 --> 00:01:26.758
+Für die Solarleistung öffnen wir den Bereich
+für die Photovoltaik.
+
+18
+00:01:27.678 --> 00:01:30.308
+Wir haben zwei Wechselrichter von Huawei.
+
+19
+00:01:30.308 --> 00:01:33.773
+Beide erreichen wir über denselben
+Netzwerkanschluss.
+
+20
+00:01:34.693 --> 00:01:37.178
+Für den ersten Wechselrichter nehmen wir die
+
+21
+00:01:37.178 --> 00:01:39.777
+Geräteadresse eins und prüfen die Verbindung.
+
+22
+00:01:40.327 --> 00:01:44.239
+Die Leistung liegt gerade bei null Watt. Der
+Zählerstand zeigt
+
+23
+00:01:44.239 --> 00:01:48.025
+uns, dass Daten ankommen. Wir speichern den
+ersten Eintrag.
+
+24
+00:01:48.575 --> 00:01:51.074
+Jetzt fügen wir die zweite Anlage hinzu.
+
+25
+00:01:51.074 --> 00:01:55.634
+Die Netzwerkadresse bleibt gleich, die
+Gerätenummer ändern wir auf zwei.
+
+26
+00:01:56.184 --> 00:02:00.970
+Auch hier prüfen wir den Zählerstand. Er
+unterscheidet sich deutlich vom ersten.
+
+27
+00:02:00.970 --> 00:02:04.021
+Nach dem Speichern sehen wir beide
+Wechselrichter.
+
+28
+00:02:04.941 --> 00:02:10.118
+Jetzt zum Speicher. Auch hier wählen wir den
+passenden Wechselrichter von Solis.
+
+29
+00:02:11.038 --> 00:02:15.347
+Die Kapazität unserer Batterie beträgt zwölf
+Komma fünf Kilowattstunden.
+
+30
+00:02:15.347 --> 00:02:18.340
+Das ist die Energiemenge, die sie speichern
+kann.
+
+31
+00:02:18.890 --> 00:02:21.783
+Der Speicher ist zu zwanzig Prozent geladen.
+
+32
+00:02:21.783 --> 00:02:24.544
+Im Moment lädt und entlädt er sich nicht.
+
+33
+00:02:25.094 --> 00:02:27.825
+Wir übernehmen den Speicher. In der Übersicht
+
+34
+00:02:27.825 --> 00:02:30.678
+steht der Ladestand direkt neben der Leistung.
+
+35
+00:02:31.599 --> 00:02:36.382
+Für die Ladestation legen wir einen Ladepunkt
+an. Wir nennen ihn Garage.
+
+36
+00:02:37.302 --> 00:02:42.828
+Über diese Schaltfläche fügen wir die
+Ladestation hinzu. Wir suchen nach Alphatec.
+
+37
+00:02:43.748 --> 00:02:47.225
+Unsere Wahl ist die Wallbox Mini. Hier führt
+der Weg
+
+38
+00:02:47.225 --> 00:02:50.970
+über einen Netzwerkadapter zur seriellen
+Schnittstelle.
+
+39
+00:02:51.520 --> 00:02:55.375
+Für dieses Modell benötigt ihr einen gültigen
+Sponsorenschlüssel.
+
+40
+00:02:56.295 --> 00:02:59.985
+Tragt die Adresse des Adapters ein. Achtet
+darauf, dass
+
+41
+00:02:59.985 --> 00:03:03.876
+Übertragungsart und Geräteadresse zur
+Ladestation passen.
+
+42
+00:03:04.426 --> 00:03:07.034
+Hier ist gerade kein Auto angeschlossen.
+
+43
+00:03:07.034 --> 00:03:10.358
+Entsprechend liegt die Ladeleistung bei null
+Watt.
+
+44
+00:03:10.908 --> 00:03:14.611
+Wir übernehmen die Ladestation für den
+Ladepunkt Garage.
+
+45
+00:03:15.531 --> 00:03:19.436
+Den Stromverbrauch der Ladestation erfasst ein
+eigener
+
+46
+00:03:19.436 --> 00:03:23.774
+Zähler von Eastron. Wir ordnen ihn dem
+Ladepunkt Garage zu.
+
+47
+00:03:24.324 --> 00:03:29.621
+Öffnet dazu den Ladepunkt und klickt auf
+zusätzlichen Energiezähler hinzufügen.
+
+48
+00:03:29.621 --> 00:03:33.577
+Wählt das Modell aus und gebt die Adresse des
+Zählers ein.
+
+49
+00:03:34.127 --> 00:03:36.743
+Mit Prüfen lesen wir den Zähler aus.
+
+50
+00:03:36.743 --> 00:03:40.594
+Die Anzeige von null Kilowatt passt zur
+Ladestation.
+
+51
+00:03:41.144 --> 00:03:43.617
+Wir speichern die Zuordnung für die Garage.
+
+52
+00:03:44.537 --> 00:03:47.836
+Für weitere Verbraucher nutzen wir zwei
+Messsteckdosen.
+
+53
+00:03:47.836 --> 00:03:52.455
+Jede bekommt einen eigenen Eintrag und die
+Kennung der jeweiligen Steckdose.
+
+54
+00:03:53.005 --> 00:03:56.401
+Wo ihr die Kennung findet? Sie steht auf der
+Steckdose.
+
+55
+00:03:56.401 --> 00:04:00.970
+Tragt hier auch den Benutzernamen und das
+Passwort für eure Fritzbox ein.
+
+56
+00:04:01.520 --> 00:04:04.739
+Nach der Prüfung sehen wir bei der ersten
+Steckdose
+
+57
+00:04:04.739 --> 00:04:07.453
+knapp ein Watt. Wir speichern den Eintrag.
+
+58
+00:04:08.003 --> 00:04:10.967
+Für die zweite Steckdose wählen wir das
+passende
+
+59
+00:04:10.967 --> 00:04:13.622
+Modell und tragen ihre eigene Kennung ein.
+
+60
+00:04:14.172 --> 00:04:16.912
+Hier kommen null Watt an. Nach dem Speichern
+
+61
+00:04:16.912 --> 00:04:19.652
+sind beide Verbraucher getrennt aufgeführt.
+
+62
+00:04:20.572 --> 00:04:23.926
+Zum Schluss wählen wir unter Fahrzeuge unseren
+Tesla.
+
+63
+00:04:23.926 --> 00:04:27.723
+Für die Anmeldung braucht ihr das zugehörige
+Benutzerkonto.
+
+64
+00:04:28.273 --> 00:04:32.783
+Wir tragen die Batteriekapazität von sechzig
+Kilowattstunden ein.
+
+65
+00:04:32.783 --> 00:04:36.737
+Persönliche Zugangsdaten lassen wir in der
+Aufnahme weg.
+
+66
+00:04:37.287 --> 00:04:40.216
+Nach der Anmeldung übernehmen wir das
+Fahrzeug.
+
+67
+00:04:40.216 --> 00:04:43.394
+Jetzt ist der Tesla in der Fahrzeugliste zu
+sehen.
+
+68
+00:04:44.314 --> 00:04:46.951
+Damit sind alle Geräte in der Übersicht.
+
+69
+00:04:46.951 --> 00:04:50.444
+Vielen Dank fürs Zuschauen und bis zum
+nächsten Mal!

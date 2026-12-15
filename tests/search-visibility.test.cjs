@@ -1,0 +1,77 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { readCatalog } = require('../tools/build-product-feed.cjs');
+const { updateDates } = require('../tools/update-sitemap.cjs');
+const read = file => fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
+const origin = 'https://www.ehiv3.de/';
+const sitemap = read('sitemap.xml');
+
+test('Sitemap dates reflect the latest page edit and ignore shallow roots and unrelated builds', () => {
+  const xml = '<loc>'+origin+'</loc>\n<lastmod>2026-02-01</lastmod><loc>'+origin+'shop.html</loc><lastmod>2026-03-01</lastmod>';
+  const log = '@new 2026-09-10T00:01:00+02:00\n\nindex.html\n@old 2026-07-12T10:01:00Z\n\nindex.html\nshop.html';
+  assert.equal(updateDates(xml, log, ['old']), xml.replace('02-01', '09-10'));
+  assert.equal(updateDates(xml, log), xml.replace('02-01', '09-10').replace('03-01','07-12'));
+});
+
+test('Sitemap pages are canonical with one H1, distinct titles, descriptions and readable JSON-LD', () => {
+  const pages = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
+  assert.ok(pages.length > 50);
+  assert.equal(new Set(pages).size, pages.length);
+  const titles = new Set(), descriptions = new Set();
+  for (const url of pages) {
+    assert.ok(url.startsWith(origin));
+    const html = read(url.slice(origin.length) || 'index.html');
+    assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
+    assert.doesNotMatch(html, /<meta[^>]+noindex/i);
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1, url);
+    const title = html.match(/<title>(.+?)<\/title>/i)?.[1];
+    const desc = html.match(/<meta name="description" content="([^"]+)"/i)?.[1];
+    assert.ok(title && desc && !titles.has(title) && !descriptions.has(desc), url);
+    titles.add(title);
+    descriptions.add(desc);
+    for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)) JSON.parse(block[1]);
+  }
+});
+
+test('Prices on the shop, hardware guide and product page match the corresponding catalog variants', () => {
+  const variants = readCatalog().products.find(p => p.id === 'ehive-one').variants;
+  for (const v of variants) {
+    const price = v.price.toLocaleString('de-DE') + ' €';
+    for (const file of ['shop.html','ehive-one.html','evcc-hardware.html']) assert.ok(read(file).includes(price),file);
+    assert.ok(read('shop.html').includes(`href="shop.html?variant=${v.id}#auswahl"`));
+    assert.ok(read('shop.html').split(`<option value="${v.id}"`)[1].split('</option>')[0].includes(price));
+  }
+  assert.ok(read('evcc-hardware.html').indexOf('href="shop.html"') < read('evcc-hardware.html').indexOf('id="vergleich"'));
+});
+
+test('Each video sitemap entry has a native player, captions, transcript and linked chapters', () => {
+  const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]).filter(x=>x.includes('<video:video>'));
+  assert.ok(entries.length >= 4);
+  for (const entry of entries) {
+    const url = entry.match(/<loc>(.*?)<\/loc>/)[1];
+    const slug = url.slice(origin.length);
+    assert.ok(read('videos.html').includes(`href="${slug}"`));
+    const html = read(slug);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+    assert.equal(data['@type'],'VideoObject');
+    for (const [field, attr, tag] of [['contentUrl','src','content_loc'],['thumbnailUrl','poster','thumbnail_loc']]) {
+      const file = data[field].slice(origin.length);
+      assert.ok(fs.statSync(path.resolve(__dirname,'..',file)).size > 0);
+      assert.ok(html.includes(`${attr}="${file}"`));
+      assert.ok(entry.includes(`<video:${tag}>${data[field]}</video:${tag}>`));
+    }
+    assert.ok(read(html.match(/<track [^>]*src="([^"]+)"/)[1]).startsWith('WEBVTT'));
+    assert.match(html, /Transkript lesen/);
+    let offset = 0;
+    for (const clip of data.hasPart) {
+      assert.equal(clip.startOffset, offset);
+      assert.ok(clip.endOffset > offset && html.includes(`href="?t=${offset}#film"`));
+      assert.equal(clip.url, url+'?t='+offset+'#film');
+      offset = clip.endOffset;
+    }
+    assert.ok(entry.includes(`<video:duration>${offset}</video:duration>`));
+    assert.equal(data.duration,`PT${Math.floor(offset/60)}M${offset%60}S`);
+  }
+});

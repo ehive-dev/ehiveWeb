@@ -23,6 +23,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Update sitemap dates from page history
+        run: node tools/update-sitemap.cjs
 
       - name: Build news RSS feed
         run: node tools/build-news-feed.cjs

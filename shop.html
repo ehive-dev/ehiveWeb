@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="eHive One kaufen: Hardware für evcc im Schaltschrank mit offener Integration für PV, Speicher, Wallbox und passendem Zubehör." />
+  <meta name="description" content="Vergleiche eHive One ohne Sponsortoken für 369 € und mit evcc-Lizenz für 449 €. Finde die passende Variante für deine Wallbox und PV-Anlage." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="eHive" />
-  <meta property="og:title" content="eHive One Shop | Hardware für evcc und Energiemanagement" />
-  <meta property="og:description" content="eHive One kaufen: Hardware für evcc im Schaltschrank mit offener Integration für PV, Speicher, Wallbox und passendem Zubehör." />
+  <meta property="og:title" content="eHive One kaufen – evcc Hardware ab 369 € für die Hutschiene" />
+  <meta property="og:description" content="Vergleiche eHive One ohne Sponsortoken für 369 € und mit evcc-Lizenz für 449 €. Finde die passende Variante für deine Wallbox und PV-Anlage." />
   <meta property="og:url" content="https://www.ehiv3.de/shop.html" />
   <meta property="og:image" content="https://www.ehiv3.de/products/ehive-one.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="eHive One Shop | Hardware für evcc und Energiemanagement" />
-  <meta name="twitter:description" content="eHive One kaufen: Hardware für evcc im Schaltschrank mit offener Integration für PV, Speicher, Wallbox und passendem Zubehör." />
+  <meta name="twitter:title" content="eHive One kaufen – evcc Hardware ab 369 € für die Hutschiene" />
+  <meta name="twitter:description" content="Vergleiche eHive One ohne Sponsortoken für 369 € und mit evcc-Lizenz für 449 €. Finde die passende Variante für deine Wallbox und PV-Anlage." />
   <meta name="twitter:image" content="https://www.ehiv3.de/products/ehive-one.png" />
-  <title>eHive One Shop | Hardware für evcc und Energiemanagement</title>
+  <title>eHive One kaufen – evcc Hardware ab 369 € für die Hutschiene</title>
   <link rel="canonical" href="https://www.ehiv3.de/shop.html" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css?v=20261130-public-reviews" />
@@ -145,6 +145,7 @@
 <link rel="stylesheet" href="/innen.css">
 <link rel="stylesheet" href="system-reports.css?v=20261203-shop">
 <link rel="stylesheet" href="/rahmen.css?v=20261206-direkt">
+  <link rel="stylesheet" href="varianten.css">
 </head>
 <body class="shop-page">
 
@@ -156,12 +157,24 @@
   <div class="container">
     <div class="section-title shop-title">
       <div>
-        <h1>Shop</h1>
-        <p>Für Bestellungen gelten unsere <a href="/agb.html">Allgemeinen Geschäftsbedingungen</a>.</p>
+        <h1>eHive One kaufen – Varianten und Preise</h1>
+        <p>Beide Varianten enthalten dieselbe Hardware für die Hutschiene mit SmartHub. Das Netzteil ist separat erhältlich.</p>
+        <div class="variant-choices" aria-label="Varianten vergleichen">
+          <a href="shop.html?variant=ehive-one-no-license#auswahl">
+            <strong>Ohne evcc-Lizenz <span>369 €</span></strong>
+            <span>Du hast bereits einen passenden Sponsortoken oder deine Geräte und Funktionen brauchen keinen.</span>
+          </a>
+          <a href="shop.html?variant=ehive-one-with-license#auswahl">
+            <strong>Mit evcc-Lizenz <span>449 €</span></strong>
+            <span>Der Sponsortoken für deinen eHive One ist enthalten. Damit nutzt du auch evcc-Anbindungen, die Sponsoring erfordern.</span>
+          </a>
+        </div>
+        <p class="variant-info"><a href="evcc-ohne-sponsortoken.html">Brauche ich einen Sponsortoken?</a> · <a href="kompatibilitaet.html#compat-search">Geräte prüfen</a></p>
+        <p class="variant-info">Zzgl. Versand (ein eHive One innerhalb Deutschlands 6,90 €). Es gelten unsere <a href="/agb.html">AGB</a>.</p>
       </div>
     </div>
 
-    <div class="products" data-layout="split">
+    <div class="products" data-layout="split" id="auswahl">
       <div class="pro">
         <img src="products/ehive-one-512.webp" width="1473" height="1457" fetchpriority="high" alt="eHive One" />
         <div class="des">
@@ -182,8 +195,8 @@
           <div class="field">
             <label for="variantShop">Variante</label>
             <select id="variantShop" data-variant-select="ehive-one">
-              <option value="ehive-one-no-license">Ohne Lizenz</option>
-              <option value="ehive-one-with-license" selected>Mit evcc</option>
+              <option value="ehive-one-no-license">Ohne evcc-Lizenz · 369 €</option>
+              <option value="ehive-one-with-license" selected>Mit evcc-Lizenz · 449 €</option>
             </select>
           </div>
         </div>

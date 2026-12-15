@@ -1,0 +1,20 @@
+.shop-title > div { width:100%; min-width:0 }
+.shop-title h1 { font-size:clamp(1.75rem,3.2vw,3rem); letter-spacing:-.035em; text-wrap:balance }
+.shop-title p { max-width:none }
+.variant-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0 12px }
+.variant-choices a {
+  display:block; padding:16px 20px; border:1px solid var(--border); border-radius:12px;
+  color:var(--text); background:#f3f6f7; text-decoration:none; line-height:1.45
+}
+.variant-choices a:hover, .variant-choices a:focus-visible { background:#fff8f1; border-color:#cd7138 }
+.variant-choices strong { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 14px; font-size:1.12rem }
+.variant-choices strong span { font-size:1.4rem; color:#914312; white-space:nowrap; font-variant-numeric:tabular-nums }
+.variant-choices a > span { display:block; margin-top:5px; font-size:.96rem; color:#415661 }
+.shop-title .variant-info { font-size:.92rem }
+.variant-info a { text-decoration:underline; text-underline-offset:3px }
+@media (max-width:720px) {
+  .variant-choices { grid-template-columns:1fr; gap:10px }
+  .variant-choices a { padding:12px 14px }
+  .variant-choices strong { font-size:1rem }
+  .variant-choices strong span { font-size:1.14rem }
+}

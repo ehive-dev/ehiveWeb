@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.ehiv3.de/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url><loc>https://www.ehiv3.de/ehive-one.html</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.ehiv3.de/ehive-one.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.ehiv3.de/app-store.html</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.ehiv3.de/bafa-foerderung-energiemanagement.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/regulatorik-energiemanagement.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.ehiv3.de/kompatibilitaet.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.ehiv3.de/kompatibilitaet.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.ehiv3.de/stromkosten-rechner.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.ehiv3.de/wissen.html</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.ehiv3.de/evcc-hardware.html</loc><lastmod>2026-11-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.ehiv3.de/evcc-hardware.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/ehive-one-vs-raspberry-pi.html</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/pv-ueberschussladen-evcc.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/evcc-ohne-cloud.html</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -21,7 +21,7 @@
   <url><loc>https://www.ehiv3.de/wallbox-waermepumpe-energiemanagement.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://www.ehiv3.de/news.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -153,13 +153,13 @@
   </url>
   <url>
     <loc>https://www.ehiv3.de/shop.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.ehiv3.de/evcc.html</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -206,9 +206,53 @@
   <url><loc>https://www.ehiv3.de/news-smarthub-schicker-schneller-sicherer.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://www.ehiv3.de/news-hems-freie-herstellerwahl-intelligente-optimierung.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/news-smarthub-ladeuebersicht.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.ehiv3.de/news-videoanleitung.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.ehiv3.de/news-videoanleitung.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/news-hems-finder.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/news-neue-homepage.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/news-optimizer-speicher-waermepumpe-winter.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.ehiv3.de/videos.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.ehiv3.de/videos.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://www.ehiv3.de/video-inbetriebnahme.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.ehiv3.de/videos/inbetriebnahme.jpg</video:thumbnail_loc>
+      <video:title>eHive One einrichten mit SmartHub und evcc</video:title>
+      <video:description>Vom QR-Code bis zur Sicherung der Konfiguration. Richte deinen SmartHub ein, verbinde evcc mit deiner Anlage und prüfe die Messwerte.</video:description>
+      <video:content_loc>https://www.ehiv3.de/videos/inbetriebnahme.mp4</video:content_loc>
+      <video:duration>370</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.ehiv3.de/video-evcc-geraete.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.ehiv3.de/videos/evcc-geraete.jpg</video:thumbnail_loc>
+      <video:title>Geräte in evcc einrichten</video:title>
+      <video:description>Am Beispiel von Solis, Huawei SUN2000 und einer Alphatec Wallbox Mini siehst du, wie du die Geräte einzeln einbindest und ihre Messwerte prüfst.</video:description>
+      <video:content_loc>https://www.ehiv3.de/videos/evcc-geraete.mp4</video:content_loc>
+      <video:duration>293</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.ehiv3.de/video-optimizer-winter.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.ehiv3.de/videos/optimizer-winter.jpg</video:thumbnail_loc>
+      <video:title>Wann lohnt sich Nachtstrom im Winter?</video:title>
+      <video:description>Die Modellrechnung zeigt, wie der eHive Optimizer günstige Stunden für Auto, Wärmepumpe und Speicher nutzt. Ladeverluste und Batterieverschleiß sind eingerechnet.</video:description>
+      <video:content_loc>https://www.ehiv3.de/videos/optimizer-winter.mp4</video:content_loc>
+      <video:duration>215</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.ehiv3.de/video-octopus-go-bayernwerk.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.ehiv3.de/videos/octopus-go-bayernwerk.jpg</video:thumbnail_loc>
+      <video:title>Octopus Go bei Bayernwerk Netz</video:title>
+      <video:description>Was kostet eine Ladung von 30 kWh? Das Rechenbeispiel für 2026 vergleicht Modul 1 mit der Kombination aus Modul 1 und 3 im Sommer und Winter.</video:description>
+      <video:content_loc>https://www.ehiv3.de/videos/octopus-go-bayernwerk.mp4</video:content_loc>
+      <video:duration>269</video:duration>
+    </video:video>
+  </url>
 </urlset>

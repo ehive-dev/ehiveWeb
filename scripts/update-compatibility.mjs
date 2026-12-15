@@ -324,6 +324,13 @@ ${sections}
 ${endMarker}`;
 }
 
+export function updateSummary(html, total, chargers) {
+  return html
+    .replace(/Durchsuche \d+ Geräteintegrationen/g, `Durchsuche ${total} Geräteintegrationen`)
+    .replace(/Suche in \d+ Geräteintegrationen/, `Suche in ${total} Geräteintegrationen`)
+    .replace(/\d+ Wallbox-Integrationen von \d+ Herstellern/, `${chargers.integrations} Wallbox-Integrationen von ${chargers.manufacturers} Herstellern`);
+}
+
 function replaceGeneratedBlock(html, block) {
   const starts = html.split(startMarker).length - 1;
   const ends = html.split(endMarker).length - 1;
@@ -382,6 +389,7 @@ export function validateGeneratedFiles() {
   const html = fs.readFileSync(pagePath, "utf8");
   const state = readJson(statePath);
   if ((html.split(startMarker).length - 1) !== 1 || (html.split(endMarker).length - 1) !== 1) fail("Generierter HTML-Block ist nicht eindeutig markiert.");
+  if (updateSummary(html, state.uniqueIntegrations, state.categories.chargers) !== html) fail("Veraltete Integrationszahlen in der Seitenbeschreibung.");
   const categoryCount = (html.match(/data-compat-category/g) || []).length;
   const manufacturerCount = (html.match(/data-manufacturer/g) || []).length;
   const modelCount = (html.match(/data-model(?:\s|>)/g) || []).length;
@@ -428,10 +436,10 @@ async function update(args) {
 
   const block = renderCompatibilityBlock(categories, date, uniqueIntegrations);
   const oldHtml = fs.readFileSync(pagePath, "utf8");
-  const newHtml = replaceGeneratedBlock(oldHtml, block);
   const newSitemap = updateSitemap(fs.readFileSync(sitemapPath, "utf8"), date);
   const state = stateFrom(categories, date, args["upstream-sha"].toLowerCase(), indexContent, uniqueIntegrations);
 
+  const newHtml = updateSummary(replaceGeneratedBlock(oldHtml, block), uniqueIntegrations, state.categories.chargers);
   atomicWrite(pagePath, newHtml);
   atomicWrite(sitemapPath, newSitemap);
   atomicWrite(statePath, `${JSON.stringify(state, null, 2)}\n`);

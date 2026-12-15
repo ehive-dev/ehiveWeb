@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  updateSummary,
   buildCategories,
   escapeHtml,
   isDue,
@@ -70,4 +71,10 @@ test("rendert Modelle als statischen, semantischen HTML-Inhalt", () => {
   assert.match(html, /data-model/);
   assert.match(html, /Demo &amp; Co/);
   assert.match(html, /Modell &lt;One&gt;/);
+});
+
+test("aktualisiert Suchbeschreibung, Einleitung und Wallboxzahlen gemeinsam", () => {
+  const page = "Durchsuche 891 Geräteintegrationen. Suche in 891 Geräteintegrationen. 354 Wallbox-Integrationen von 153 Herstellern.";
+  const next = updateSummary(page, 920, { integrations: 360, manufacturers: 160 });
+  assert.equal(next, "Durchsuche 920 Geräteintegrationen. Suche in 920 Geräteintegrationen. 360 Wallbox-Integrationen von 160 Herstellern.");
 });

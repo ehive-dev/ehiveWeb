@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>evcc Kompatibilitätsliste: unterstützte Geräte | eHive One</title>
-  <meta name="description" content="evcc-Kompatibilität prüfen: Finde unterstützte Wallboxen, Wechselrichter, Speicher, Zähler und Fahrzeuge für eHive One sowie Hinweise zu Modell und Schnittstelle.">
+  <title>evcc-Kompatibilitätsliste für Wallboxen, Wechselrichter und Speicher</title>
+  <meta name="description" content="Welche Wallbox funktioniert mit evcc? Durchsuche 891 Geräteintegrationen für Wallboxen, Wechselrichter, Speicher, Zähler und weitere Geräte.">
   <link rel="canonical" href="https://www.ehiv3.de/kompatibilitaet.html">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="evcc Kompatibilitätsliste: unterstützte Geräte | eHive One">
-  <meta property="og:description" content="Kompatibilitätsübersicht für Wallboxen, Wechselrichter, Speicher, Wärmepumpen, Fahrzeuge und Energiezähler.">
+  <meta property="og:title" content="evcc-Kompatibilitätsliste für Wallboxen, Wechselrichter und Speicher">
+  <meta property="og:description" content="Welche Wallbox funktioniert mit evcc? Durchsuche 891 Geräteintegrationen für Wallboxen, Wechselrichter, Speicher, Zähler und weitere Geräte.">
   <meta property="og:url" content="https://www.ehiv3.de/kompatibilitaet.html">
   <meta property="og:image" content="https://www.ehiv3.de/products/ehive-one.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="evcc Kompatibilitätsliste: unterstützte Geräte | eHive One">
-  <meta name="twitter:description" content="Finde unterstützte Hersteller für Wallbox, PV, Speicher, Wärmepumpe, Fahrzeug und Energiezähler.">
+  <meta name="twitter:title" content="evcc-Kompatibilitätsliste für Wallboxen, Wechselrichter und Speicher">
+  <meta name="twitter:description" content="Welche Wallbox funktioniert mit evcc? Durchsuche 891 Geräteintegrationen für Wallboxen, Wechselrichter, Speicher, Zähler und weitere Geräte.">
   <meta name="twitter:image" content="https://www.ehiv3.de/products/ehive-one.png">
   <script type="application/ld+json">
   {
@@ -25,8 +25,8 @@
         "@type": "WebPage",
         "@id": "https://www.ehiv3.de/kompatibilitaet.html#webpage",
         "url": "https://www.ehiv3.de/kompatibilitaet.html",
-        "name": "evcc Kompatibilitätsliste: unterstützte Geräte | eHive One",
-        "description": "Kompatibilitätsübersicht für Wallboxen, Wechselrichter, Batteriespeicher, Wärmepumpen, Fahrzeuge und Energiezähler.",
+        "name": "evcc-Kompatibilitätsliste für Wallboxen, Wechselrichter und Speicher",
+        "description": "Welche Wallbox funktioniert mit evcc? Durchsuche 891 Geräteintegrationen für Wallboxen, Wechselrichter, Speicher, Zähler und weitere Geräte.",
         "inLanguage": "de-DE",
         "isPartOf": {"@id": "https://www.ehiv3.de/#website"},
         "about": {"@id": "https://www.ehiv3.de/ehive-one.html#product"}
@@ -50,9 +50,14 @@
     <div class="container">
       <div class="compat-hero-grid">
         <div>
-          <h1>Welche Geräte sind mit evcc und eHive One kompatibel?</h1>
-          <p class="lead">Diese evcc-Kompatibilitätsliste zeigt unterstützte Wallboxen, Wechselrichter, Batteriespeicher, Energiezähler, Fahrzeuge und weitere Verbraucher für eHive One. Suche dein konkretes Modell und prüfe die Voraussetzungen für die gewünschte Funktion.</p>
-          <p><a class="compat-inline-link" href="ehive-one.html#ki-frage">Komponentenprüfung nutzen</a></p>
+          <h1>Welche Geräte unterstützt evcc?</h1>
+          <p class="lead">Suche in 891 Geräteintegrationen nach deinem Modell. Die Liste enthält 354 Wallbox-Integrationen von 153 Herstellern.</p>
+          <nav class="eh-chapters" aria-label="Direkt zur Geräteauswahl">
+            <a href="#compat-search">Modell suchen</a>
+            <a href="#compat-chargers-title">Kompatible Wallboxen</a>
+            <a href="#compat-inverters-title">Wechselrichter und Speicher</a>
+          </nav>
+          <p><a class="compat-inline-link" href="ehive-one.html#ki-frage">Gerätekombination prüfen</a></p>
         </div>
         <figure class="compat-energy-flow">
           <div class="compat-flow-stage" aria-hidden="true">
@@ -100,13 +105,14 @@
     <div class="container">
       <div class="compat-section-heading">
         <div><h2 id="compat-directory-title">evcc-Kompatibilitätsliste: Hersteller und Geräte</h2></div>
-        <p>Finde passende Hersteller für Wallboxen, Wechselrichter, Batteriespeicher, Wärmepumpen, Fahrzeuge, Energiezähler und weitere steuerbare Verbraucher.</p>
+        <p>Für eine Wallbox zählt die genaue Modellvariante. Prüfe in der <a href="https://docs.evcc.io/de/chargers/">evcc-Geräteliste</a>, welche Schnittstelle sie nutzt, ob sie automatisch zwischen einer und drei Phasen umschalten kann und ob du einen <a href="evcc-ohne-sponsortoken.html">Sponsortoken</a> brauchst.</p>
       </div>
       <div class="compat-search" role="search">
         <label for="compat-search">Hersteller oder Modell suchen</label>
         <input id="compat-search" type="search" placeholder="Zum Beispiel SMA, Sunny Boy, go-e oder Viessmann" autocomplete="off" aria-controls="compatibility-lists" data-compat-search>
         <button class="compat-reset" type="button" data-compat-reset hidden>Suche zurücksetzen</button>
       </div>
+      <p>Beispiel aus unserer <a class="compat-inline-link" href="video-evcc-geraete.html">Videoanleitung</a> mit <a class="compat-inline-link" href="video-evcc-geraete.html?t=38#film">Solis als Netzzähler</a>, <a class="compat-inline-link" href="video-evcc-geraete.html?t=82#film">Huawei SUN2000</a> und <a class="compat-inline-link" href="video-evcc-geraete.html?t=151#film">Alphatec Wallbox Mini</a>.</p>
       <p class="compat-search-status" role="status" aria-live="polite" data-compat-status></p>
       <p class="compat-empty" data-compat-empty hidden>Kein passender Hersteller und kein passendes Modell gefunden. Prüfe die Schreibweise oder frage unsere KI-Hilfe.</p>
 
@@ -5076,7 +5082,7 @@
     <div class="container">
       <p class="eyebrow">Kompatibilität richtig einordnen</p>
       <h2 id="compat-check-title">Hersteller gefunden – was bedeutet das?</h2>
-      <p>Prüfe die Voraussetzungen des konkreten Modells auch in der offiziellen evcc-Dokumentation: <a class="compat-inline-link" href="https://docs.evcc.io/de/chargers">Wallboxen</a>, <a class="compat-inline-link" href="https://docs.evcc.io/de/meters">Wechselrichter, Speicher und Zähler</a> sowie <a class="compat-inline-link" href="https://docs.evcc.io/de/vehicles">Fahrzeuge</a>. Dort findest du Hinweise zu Einrichtung, Schnittstellen und verfügbaren Funktionen.</p>
+      <p>Prüfe die Voraussetzungen des konkreten Modells auch in der offiziellen evcc-Dokumentation: <a class="compat-inline-link" href="https://docs.evcc.io/de/chargers/">Wallboxen</a>, <a class="compat-inline-link" href="https://docs.evcc.io/de/meters">Wechselrichter, Speicher und Zähler</a> sowie <a class="compat-inline-link" href="https://docs.evcc.io/de/vehicles">Fahrzeuge</a>. Dort findest du Hinweise zu Einrichtung, Schnittstellen und verfügbaren Funktionen.</p>
       <ol class="compat-steps">
         <li><span class="compat-step-number">01</span><h3>Hersteller und Modell vergleichen</h3><p>Prüfe die vollständige Modellbezeichnung. Ein Hersteller kann unterstützte und nicht unterstützte Produktserien anbieten.</p></li>
         <li><span class="compat-step-number">02</span><h3>Schnittstelle und Firmware prüfen</h3><p>Kontrolliere, ob die benötigte lokale oder cloudbasierte Schnittstelle aktiviert ist und ob die Firmware zum verwendeten evcc-Treiber passt.</p></li>
