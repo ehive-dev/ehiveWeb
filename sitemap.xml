@@ -255,4 +255,15 @@
       <video:duration>269</video:duration>
     </video:video>
   </url>
+  <url>
+    <loc>https://www.ehiv3.de/video-smarthub-ladeuebersicht.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.ehiv3.de/img/news/smarthub-ladeuebersicht.jpg</video:thumbnail_loc>
+      <video:title>SmartHub in der Ladeübersicht</video:title>
+      <video:description>Öffne deine Apps über „Mehr“ direkt in der Ladeübersicht. Am Beispiel von chargeLedger siehst du, wie du Fahrzeug und Monat auswählst und die Abrechnung als PDF herunterlädst.</video:description>
+      <video:content_loc>https://www.ehiv3.de/videos/smarthub-ladeuebersicht.mp4</video:content_loc>
+      <video:duration>42</video:duration>
+    </video:video>
+  </url>
 </urlset>
