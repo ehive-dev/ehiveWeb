@@ -1,5 +1,23 @@
 window.EHIVE_NEWS = [
   {
+    "date": "2026-12-17",
+    "dateLabel": "17. Dezember 2026",
+    "title": "Loxone im SmartHub – lädt das Auto schon?",
+    "excerpt": "Mit der Loxone Bridge könnt ihr in eurer Loxone App sehen, ob das Auto angesteckt ist und mit welcher Leistung es lädt. Die Werte kommen direkt aus evcc.",
+    "href": "https://www.ehiv3.de/news-loxone-bridge-smarthub.html",
+    "linkedinApproved": false,
+    "linkedinApprovedAt": null,
+    "linkedinApprovalHash": null,
+    "linkedinText": "Loxone im SmartHub – lädt das Auto schon?\n\nIhr kommt nach Hause, steckt das Auto an und evcc wartet auf genügend Solarüberschuss. In eurer Loxone App steht „Angesteckt“. Kommt die Sonne raus und evcc startet den Ladevorgang, wechselt die Anzeige zum Beispiel auf „Lädt mit 4,2 kW“.\n\nGenau so eine Anzeige könnt ihr euch mit der neuen Loxone Bridge im SmartHub einrichten. Ihr wählt auf dem eHive One aus, welche Werte aus evcc ihr in Loxone nutzen möchtet. Die Bridge sendet sie direkt über euer Heimnetz an den Miniserver.\n\nAuch die aktuelle PV-Leistung oder den Netzbezug könnt ihr so einbinden. Die Ladesteuerung bleibt bei evcc.\n\nDie Loxone Bridge ist als Beta verfügbar.\n\nhttps://www.ehiv3.de/news-loxone-bridge-smarthub.html\n\nWie findet ihr das?",
+    "linkedinImage": "https://www.ehiv3.de/img/news/loxone-bridge.png",
+    "image": "img/news/loxone-bridge.png",
+    "imageAlt": "Die Loxone Bridge im SmartHub mit drei evcc-Datenpunkten für Ladeleistung, Ladestatus und Verbindung zur Wallbox",
+    "tags": [
+      "SmartHub",
+      "Loxone"
+    ]
+  },
+  {
     "date": "2026-12-15",
     "dateLabel": "15. Dezember 2026",
     "title": "Eure Apps direkt in der Ladeübersicht",

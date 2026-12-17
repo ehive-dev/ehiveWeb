@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loxone im SmartHub – lädt das Auto schon? | eHive</title>
+  <meta name="description" content="Mit der Loxone Bridge könnt ihr in eurer Loxone App sehen, ob das Auto angesteckt ist und mit welcher Leistung es lädt. Die Werte kommen direkt aus evcc.">
+  <link rel="canonical" href="https://www.ehiv3.de/news-loxone-bridge-smarthub.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="eHive">
+  <meta property="og:title" content="Loxone im SmartHub – lädt das Auto schon?">
+  <meta property="og:description" content="Mit der Loxone Bridge könnt ihr in eurer Loxone App sehen, ob das Auto angesteckt ist und mit welcher Leistung es lädt. Die Werte kommen direkt aus evcc.">
+  <meta property="og:url" content="https://www.ehiv3.de/news-loxone-bridge-smarthub.html">
+  <meta property="og:image" content="https://www.ehiv3.de/img/news/loxone-bridge.png">
+  <meta property="og:image:alt" content="Die Loxone Bridge im SmartHub mit drei evcc-Datenpunkten für Ladeleistung, Ladestatus und Verbindung zur Wallbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loxone im SmartHub – lädt das Auto schon?">
+  <meta name="twitter:description" content="Mit der Loxone Bridge könnt ihr in eurer Loxone App sehen, ob das Auto angesteckt ist und mit welcher Leistung es lädt. Die Werte kommen direkt aus evcc.">
+  <meta name="twitter:image" content="https://www.ehiv3.de/img/news/loxone-bridge.png">
+  <meta name="twitter:image:alt" content="Die Loxone Bridge im SmartHub mit drei evcc-Datenpunkten für Ladeleistung, Ladestatus und Verbindung zur Wallbox">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/innen.css">
+  <link rel="stylesheet" href="/rahmen.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Loxone im SmartHub – lädt das Auto schon?",
+      "description": "Mit der Loxone Bridge könnt ihr in eurer Loxone App sehen, ob das Auto angesteckt ist und mit welcher Leistung es lädt. Die Werte kommen direkt aus evcc.",
+      "mainEntityOfPage": "https://www.ehiv3.de/news-loxone-bridge-smarthub.html",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "image": ["https://www.ehiv3.de/img/news/loxone-bridge.png"],
+      "author": {"@type": "Organization", "name": "eHive"},
+      "publisher": {"@type": "Organization", "name": "eHive"}
+    }
+  </script>
+</head>
+<body>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container news-detail-layout">
+        <article class="card news-article">
+          <a class="news-backlink" href="news.html">Zurück zu den News</a>
+          <div class="news-article-meta">
+            <time datetime="2026-12-17">17. Dezember 2026</time>
+            <span class="news-tag">SmartHub</span>
+            <span class="news-tag">Loxone</span>
+          </div>
+          <h1>Loxone im SmartHub – lädt das Auto schon?</h1>
+          <p class="news-lead">Das Ladekabel steckt. Aber lädt das Auto schon oder wartet evcc noch auf mehr Sonne? Mit der <strong>Loxone Bridge</strong> im SmartHub könnt ihr euch das direkt in der Loxone App anzeigen lassen.</p>
+          <div class="news-article-body">
+            <h2>Ein Blick auf die Wallbox</h2>
+            <p>Ihr kommt mittags nach Hause und steckt das Auto an. Im Moment reicht der Solarüberschuss noch nicht zum Laden. In eurer Loxone Visualisierung steht „Angesteckt“. Sobald evcc den Ladevorgang startet, wechselt die Anzeige zum Beispiel auf <strong>„Lädt mit 4,2&nbsp;kW“</strong>.</p>
+            <p>Für diese Anzeige braucht ihr drei Werte aus evcc. <strong>connected</strong> sagt euch, ob das Auto angesteckt ist. <strong>charging</strong> zeigt, ob es gerade lädt. Die aktuelle Ladeleistung liefert <strong>chargePower</strong>.</p>
+            <figure style="margin:0">
+              <a href="img/news/loxone-bridge.png" target="_blank" rel="noopener" aria-label="Zuordnung der drei Datenpunkte vergrößern"><img src="img/news/loxone-bridge.png" alt="Die Loxone Bridge im SmartHub mit drei evcc-Datenpunkten für Ladeleistung, Ladestatus und Verbindung zur Wallbox" width="1160" height="580" style="display:block;width:100%;height:auto;border-radius:12px"></a>
+              <figcaption style="font-size:.92em;margin-top:.6rem">Beispieldaten im Reiter „Mapping“. Der Faktor 0,001 rechnet 4.200&nbsp;W in 4,2&nbsp;kW um.</figcaption>
+            </figure>
+            <h2>So kommen die Werte zu Loxone</h2>
+            <p>Auf dem eHive One liest die Bridge die ausgewählten Werte aus evcc und sendet sie über euer Heimnetz an den Loxone Miniserver. Ihr könnt auch die PV-Leistung oder den Netzbezug einbinden, sofern eure Anlage diese Werte in evcc bereitstellt.</p>
+            <ol>
+              <li>Installiert die <strong>Loxone Bridge</strong> im SmartHub unter <strong>App Store → Werkzeuge</strong>. Fehlt der Eintrag bei euch noch, findet ihr hier die <a href="https://github.com/ehive-dev/LoxoneBridge_releases#installation">manuelle Installation</a>. Unter <strong>Verbindungen</strong> tragt ihr die IP-Adresse des Miniservers und den UDP-Port ein. Speichert die Einstellungen.</li>
+              <li>Legt in Loxone Config einen <a href="https://www.loxone.com/dede/kb/kommunikation-mit-udp/">virtuellen UDP-Eingang</a> an. Gebt die IP-Adresse des eHive One als Absender an und wählt denselben Port. Mit <strong>Test senden</strong> könnt ihr im UDP-Monitor prüfen, ob das Testsignal ankommt.</li>
+              <li>Wählt unter <strong>Mapping</strong> die drei Werte eures Ladepunkts aus und speichert für jeden eine eigene Kennung. Übernehmt die angezeigte Befehlserkennung jeweils in einen analogen Eingangsbefehl in Loxone Config. Aktiviert anschließend unter <strong>Verbindungen</strong> die Option <strong>Automatisch senden</strong> und speichert erneut.</li>
+            </ol>
+            <p>Wie ihr die Anzeige gestaltet, legt ihr in Loxone fest. Die Ladesteuerung bleibt bei evcc. Die Bridge überträgt Daten ausschließlich an den Miniserver.</p>
+            <p>Die <a href="https://github.com/ehive-dev/LoxoneBridge_releases#einrichtung">Loxone Bridge</a> ist als <strong>Beta</strong> verfügbar. Wir haben die Übertragung mit einem UDP-Testempfänger geprüft. Der Test an einem echten Loxone Miniserver steht noch aus.</p>
+            <p><strong>Wie findet ihr das?</strong></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script src="config.js"></script>
+  <script src="script.js?v=20261203-bilder"></script>
+</body>
+</html>
