@@ -8,7 +8,7 @@
       shop.pathname = "/produkt/ehive-one/";
       shop.searchParams.set("attribute_lizenz", variant === "ehive-one-no-license" ? "Ohne evcc-Lizenz" : "Mit evcc-Lizenz");
     }
-    location.replace(shop.href);
+    location.replace(shop.pathname === "/" ? "https://www.ehiv3.de/katalog.html" : shop.href);
   </script>
   <noscript><meta http-equiv="refresh" content="0;url=https://ehive-shop.de/" /></noscript>
   <meta charset="utf-8" />

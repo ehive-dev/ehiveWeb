@@ -8,7 +8,7 @@
   const product = page.searchParams.get('artikel') || '';
   const category = page.searchParams.get('kategorie') || '';
   if (slug.test(product)) shop.pathname = '/produkt/' + product + '/';
-  else if (slug.test(category)) shop.searchParams.set('kategorie', category);
+  else shop.searchParams.set('kategorie', slug.test(category) ? category : 'alle');
   fallback.querySelector('a').href = shop.href;
   shop.searchParams.set('eh_katalog', '1');
 

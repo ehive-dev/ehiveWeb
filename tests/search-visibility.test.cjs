@@ -101,11 +101,45 @@ test('Old shop bookmarks keep the license selection and never start the old paym
     let dest;
     const location = { search, replace: url => { dest = new URL(url); } };
     require('node:vm').runInNewContext(script, { URL, URLSearchParams, location });
-    assert.equal(dest.origin + dest.pathname, checkout + (license ? 'produkt/ehive-one/' : ''));
+    assert.equal(dest.origin + dest.pathname, license ? checkout + 'produkt/ehive-one/' : origin + 'katalog.html');
     assert.equal(dest.searchParams.get('attribute_lizenz'), license);
   }
   assert.match(read('cart.html'), /content="0;url=https:\/\/ehive-shop\.de\/warenkorb\/"/);
   for (const path of ['shop.html', 'cart.html', 'partials/header.html', 'partials/footer.html', 'index.html']) {
     assert.doesNotMatch(read(path), /data-(?:paypal-slot|addon-slot|cart-redirect)|paypalobjects\.com\/ncp|href="\/?(?:shop|cart)\.html/, path);
   }
+});
+
+test('Catalog has one site header, a direct fallback and an independent checkout', () => {
+  const page = read('katalog.html');
+  assert.equal((page.match(/data-include="header"/g)||[]).length,1);
+  assert.equal((page.match(/<iframe /g)||[]).length,1);
+  assert.ok(page.includes('href="https://ehive-shop.de/"'));
+  for(const name of ['index.html','partials/header.html']){
+    assert.ok(read(name).includes('class="eh-shop" href="/katalog.html"'));
+    assert.ok(read(name).includes('class="eh-cart" href="https://ehive-shop.de/warenkorb/"'));
+  }
+});
+
+test('Catalog accepts only shop messages, safe product slugs and bounded heights', () => {
+  function run(query) {
+    const listeners = {};
+    const frame = {contentWindow:{},style:{},classList:{add(){}}};
+    const fallback = {querySelector:()=>({})};
+    const document = {getElementById:id=>id==='katalog'?frame:fallback,querySelector:()=>null};
+    const window = {addEventListener:(key,handler)=>listeners[key]=handler};
+    const location = new URL(origin + 'katalog.html' + query);
+    require('node:vm').runInNewContext(read('katalog.js'),{document,window,location,URL,scrollY:0,setTimeout(){},clearTimeout(){}});
+    return {frame,send:listeners.message};
+  }
+  assert.equal(run('?artikel=ehive-one').frame.src,'https://ehive-shop.de/produkt/ehive-one/?eh_katalog=1');
+  const {frame,send}=run('?artikel=../kasse/&add-to-cart=123');
+  assert.equal(frame.src,'https://ehive-shop.de/?kategorie=alle&eh_katalog=1');
+  const valid={origin:'https://ehive-shop.de',source:frame.contentWindow,data:{type:'ehive:catalog',height:1111}};
+  send({...valid,origin:'https://example.com'});
+  send({...valid,source:{}});
+  send({...valid,data:{...valid.data,height:999999}});
+  assert.equal(frame.style.height,undefined);
+  send(valid);
+  assert.equal(frame.style.height,'1111px');
 });
