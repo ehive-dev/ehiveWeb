@@ -52,7 +52,8 @@ test('Shop and product offers match catalog and variant landing links', () => {
     const product = products.find(p=>p.mpn===v.mpn);
     assert.equal(Number(offer.price), v.price);
     assert.equal(Number(product.offers.price), v.price);
-    assert.equal(offer.url, `https://www.ehiv3.de/shop.html?variant=${v.id}`);
+    const license = v.id === 'ehive-one-with-license' ? 'Mit' : 'Ohne';
+    assert.equal(offer.url, `https://ehive-shop.de/produkt/ehive-one/?attribute_lizenz=${license}%20evcc-Lizenz`);
     assert.equal(product.offers.url, offer.url);
   }
 });

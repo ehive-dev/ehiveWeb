@@ -47,7 +47,8 @@ test('Prices on the shop, hardware guide and product page match the correspondin
     for (const file of ['ehive-one.html','evcc-hardware.html']) assert.ok(read(file).includes(price),file);
     assert.ok(selection.split(`<option value="${v.id}"`)[1].split('</option>')[0].includes(price));
   }
-  assert.ok(read('evcc-hardware.html').indexOf('href="shop.html"') < read('evcc-hardware.html').indexOf('id="vergleich"'));
+  const first = read('evcc-hardware.html').indexOf('href="https://ehive-shop.de/produkt/ehive-one/"');
+  assert.ok(first >= 0 && first < read('evcc-hardware.html').indexOf('id="vergleich"'));
 });
 
 test('Each video sitemap entry has a native player, captions, transcript and linked chapters', () => {
@@ -77,5 +78,34 @@ test('Each video sitemap entry has a native player, captions, transcript and lin
     }
     assert.ok(entry.includes(`<video:duration>${offset}</video:duration>`));
     assert.equal(data.duration,`PT${Math.floor(offset/60)}M${offset%60}S`);
+  }
+});
+
+test('Redirects stay out of the sitemap and buying guides link to the new catalog', () => {
+  for (const name of ['shop.html','cart.html']) assert.ok(!sitemap.includes('<loc>'+origin+name+'</loc>'));
+  assert.ok(read('shop.html').includes('rel="canonical" href="https://ehive-shop.de/"'));
+  assert.ok(read('cart.html').includes('noindex'));
+  for (const slug of ['go-e-charger-core-ehive-one','go-e-charger-pro-ehive-one','warp4-charger-ehive-one']) {
+    assert.ok(read('pv-ueberschussladen-evcc.html').includes('href="https://ehive-shop.de/produkt/'+slug+'/"'));
+  }
+  assert.ok(read('evcc-ohne-sponsortoken.html').includes('attribute_lizenz=Ohne%20evcc-Lizenz'));
+});
+
+test('Old shop bookmarks keep the license selection and never start the old payment flow', () => {
+  const shop = read('shop.html');
+  const checkout = 'https://ehive-shop.de/';
+  const script = shop.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const [search, license] of [['', null], ['?variant=other', null],
+      ['?variant=ehive-one-no-license', 'Ohne evcc-Lizenz'],
+      ['?variant=ehive-one-with-license', 'Mit evcc-Lizenz']]) {
+    let dest;
+    const location = { search, replace: url => { dest = new URL(url); } };
+    require('node:vm').runInNewContext(script, { URL, URLSearchParams, location });
+    assert.equal(dest.origin + dest.pathname, checkout + (license ? 'produkt/ehive-one/' : ''));
+    assert.equal(dest.searchParams.get('attribute_lizenz'), license);
+  }
+  assert.match(read('cart.html'), /content="0;url=https:\/\/ehive-shop\.de\/warenkorb\/"/);
+  for (const path of ['shop.html', 'cart.html', 'partials/header.html', 'partials/footer.html', 'index.html']) {
+    assert.doesNotMatch(read(path), /data-(?:paypal-slot|addon-slot|cart-redirect)|paypalobjects\.com\/ncp|href="\/?(?:shop|cart)\.html/, path);
   }
 });
