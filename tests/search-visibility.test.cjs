@@ -37,11 +37,15 @@ test('Sitemap pages are canonical with one H1, distinct titles, descriptions and
 
 test('Prices on the shop, hardware guide and product page match the corresponding catalog variants', () => {
   const variants = readCatalog().products.find(p => p.id === 'ehive-one').variants;
+  const shop = read('shop.html');
+  const selection = shop.match(/<select[^>]+data-variant-select="ehive-one"[^>]*>([\s\S]*?)<\/select>/)?.[1];
+  assert.ok(selection);
+  assert.ok(shop.includes('id="auswahl"'));
+  assert.doesNotMatch(shop, /class="variant-(?:choices|info)"|Brauche ich einen Sponsortoken\?|Zzgl\. Versand \(ein eHive One/);
   for (const v of variants) {
     const price = v.price.toLocaleString('de-DE') + ' €';
-    for (const file of ['shop.html','ehive-one.html','evcc-hardware.html']) assert.ok(read(file).includes(price),file);
-    assert.ok(read('shop.html').includes(`href="shop.html?variant=${v.id}#auswahl"`));
-    assert.ok(read('shop.html').split(`<option value="${v.id}"`)[1].split('</option>')[0].includes(price));
+    for (const file of ['ehive-one.html','evcc-hardware.html']) assert.ok(read(file).includes(price),file);
+    assert.ok(selection.split(`<option value="${v.id}"`)[1].split('</option>')[0].includes(price));
   }
   assert.ok(read('evcc-hardware.html').indexOf('href="shop.html"') < read('evcc-hardware.html').indexOf('id="vergleich"'));
 });

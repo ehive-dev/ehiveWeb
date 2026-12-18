@@ -116,7 +116,8 @@ test('Two stable product IDs and distinct license options across both pages and 
       assert.ok(row.includes(`<g:item_group_title>${page.name}</g:item_group_title>`));
       assert.ok(row.includes(`<g:value>${info.option}</g:value>`));
       assert.ok(row.includes(`<g:mpn>${v.mpn}</g:mpn>`));
-      assert.ok(read('shop.html').includes(`<strong>${info.option} `));
+      const option = read('shop.html').split(`<option value="${v.id}"`)[1].split('</option>')[0];
+      assert.ok(option.includes(`>${info.option} · `));
     }
   }
 });
