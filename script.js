@@ -16,6 +16,99 @@
 (function () {
   "use strict";
 
+  function renderCartCount(count) {
+    if (!Number.isSafeInteger(count) || count < 0) return;
+    const label = count ? 'Warenkorb öffnen, ' + count + ' Artikel' : 'Warenkorb öffnen';
+    for (const link of document.querySelectorAll('.eh-head .eh-cart')) {
+      if (count) link.dataset.count = count > 99 ? '99+' : String(count);
+      else delete link.dataset.count;
+      link.title = label;
+      link.setAttribute('aria-label', label);
+    }
+    const mobile = document.querySelector('.eh-navigation .eh-extra[href*="/warenkorb/"]');
+    if (mobile) mobile.textContent = count ? 'Warenkorb (' + count + ')' : 'Warenkorb';
+  }
+
+  // The storefront has a different origin. Only its last reported quantity
+  // is kept for display. It never determines the contents of a real cart.
+  function initCartCount() {
+    const key = 'ehive:cart-count:v1';
+    const lifetime = 48 * 60 * 60 * 1000;
+    let fallback = null;
+    function remember(count) {
+      fallback = {count, until: Date.now() + lifetime};
+      try {
+        if (count) localStorage.setItem(key, JSON.stringify(fallback));
+        else localStorage.removeItem(key);
+      } catch { /* The visible count still works without web storage. */ }
+      renderCartCount(count);
+    }
+    function refresh() {
+      let record = fallback;
+      try { record = JSON.parse(localStorage.getItem(key)); } catch {}
+      const valid = record?.until > Date.now() && Number.isSafeInteger(record.count) && record.count >= 0;
+      renderCartCount(valid ? record.count : 0);
+    }
+    const shopOrigin = new URL('https://ehive-shop.de/').origin;
+    const pending = 'ehive:cart-check';
+    function expectReturn(ref) {
+      try { sessionStorage.setItem(pending, JSON.stringify({ref, until:Date.now()+900000})); } catch {}
+    }
+    function clearPending() {
+      try { sessionStorage.removeItem(pending); } catch {}
+    }
+    window.addEventListener('message', event => {
+      const frame = document.getElementById('katalog');
+      if (frame && event.origin === shopOrigin && event.source === frame.contentWindow &&
+          event.data?.type === 'ehive:cart-check' && /^[a-f0-9]{32}$/.test(event.data.ref)) {
+        expectReturn(event.data.ref);
+      }
+    });
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest?.('a[href]');
+      if (!link || link.target === '_blank' || !crypto.randomUUID) return;
+      const url = new URL(link.href);
+      if (url.origin !== shopOrigin || url.pathname !== '/warenkorb/') return;
+      const ref = crypto.randomUUID().replaceAll('-', '');
+      expectReturn(ref);
+      url.hash = 'eh-check=' + ref;
+      link.href = url.href;
+    });
+    async function checkReturn() {
+      refresh();
+      try {
+        const check = JSON.parse(sessionStorage.getItem(pending));
+        if (!check || check.until < Date.now()) return clearPending();
+        const response = await fetch(shopOrigin + '/?wc-ajax=eh_badge', {
+          method:'POST', credentials:'omit', cache:'no-store',
+          body:new URLSearchParams({ref:check.ref})
+        });
+        if (!response.ok) return;
+        const count = await response.json();
+        if (Number.isSafeInteger(count) && count >= 0 &&
+            JSON.parse(sessionStorage.getItem(pending))?.ref === check.ref) {
+          remember(count);
+          clearPending();
+        }
+      } catch { /* Without storage, normal links still carry the count. */ }
+    }
+    const incoming = /^#eh-cart=(\d{1,9})(?:&(.*))?$/.exec(location.hash);
+    if (incoming) {
+      const clean = new URL(location.href);
+      clean.hash = incoming[2] || '';
+      history.replaceState(history.state, '', clean.href);
+      if (document.referrer && new URL(document.referrer).origin === shopOrigin) {
+        clearPending();
+        remember(Number(incoming[1]));
+      }
+    }
+    window.addEventListener('pageshow', checkReturn);
+    window.addEventListener('storage', e => { if (!e.key || e.key === key) refresh(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    return refresh;
+  }
+
   function syncViewportWidthVar() {
     const root = document.documentElement;
     const docWidth = root && root.clientWidth ? root.clientWidth : 0;
@@ -2076,6 +2169,7 @@ Viele Grüße`
   // Init
   syncViewportWidthVar();
   maybeRedirectToCanonicalUrl();
+  const refreshCartCount = initCartCount();
   window.addEventListener("resize", syncViewportWidthVar);
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", syncViewportWidthVar);
@@ -2083,6 +2177,7 @@ Viele Grüße`
 
   document.addEventListener("DOMContentLoaded", () => {
       loadPartials().then(() => {
+        refreshCartCount();
         syncViewportWidthVar();
         syncHeaderHeight();
         syncHeroPretextOffset();

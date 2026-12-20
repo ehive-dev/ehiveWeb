@@ -93,3 +93,16 @@
 @media(max-width:510px){.eh-head .eh-logo img{width:96px}.eh-head .eh-bar{gap:7px;padding-inline:10px}.eh-head .eh-bar .eh-shop,.eh-head .eh-toggle{font-size:14px;padding:8px}.eh-head .vid{font-size:14px;gap:4px}.vid svg{width:17px}}
 @media(max-width:370px){.eh-head .eh-bar .eh-shop{display:none}.eh-navigation .mini-shop{display:block}}
 @media(max-width:405px){.eh-head .eh-bar .eh-cart{flex-basis:36px;width:36px;min-width:36px;padding:3px;border:none}.eh-head .eh-bar{gap:5px;padding-inline:8px}.eh-head .eh-logo img{width:90px}}
+
+/* The quantity floats over the icon without moving the navigation. */
+.eh-head .eh-cart{position:relative;overflow:visible}
+.eh-head .eh-cart[data-count]::after{
+  content:attr(data-count);position:absolute;top:-7px;right:-7px;
+  min-width:21px;height:21px;box-sizing:border-box;padding:0 5px;
+  display:grid;place-items:center;border-radius:20px;
+  background:#ff943e;color:#132637;box-shadow:0 0 0 2px #fff;
+  font:750 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  letter-spacing:0;pointer-events:none
+}
+.eh-home .eh-head:not(.is-scrolled):not(:has(details[open],.is-open)) .eh-cart[data-count]::after{box-shadow:0 0 0 2px #142d3b}
+@media(max-width:700px){.eh-head .eh-cart[data-count]::after{right:-4px;top:-4px;min-width:19px;height:19px;padding:0 4px;font-size:11px}}
