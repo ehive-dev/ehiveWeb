@@ -1,0 +1,27 @@
+name: Öffentlichen Shop-Katalog vorladen
+
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: katalog-cache
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    if: github.repository == 'ehive-dev/ehiveWeb'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts/katalog-cache.py
+          sparse-checkout-cone-mode: false
+      - name: Öffentliche Übersicht und Produktseiten abrufen
+        run: python3 -I .github/scripts/katalog-cache.py

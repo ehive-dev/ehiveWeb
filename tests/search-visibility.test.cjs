@@ -121,6 +121,13 @@ test('Catalog has one site header, a direct fallback and an independent checkout
   }
 });
 
+test('Catalog connects early and starts independently of the shared site scripts', () => {
+  const head = read('katalog.html').split('</head>')[0];
+  assert.match(head, /<link rel="preconnect" href="https:\/\/ehive-shop\.de\/"/);
+  const scripts = [...head.matchAll(/<script defer src="\/([^"?]+)/g)];
+  assert.deepEqual(scripts.map(m => m[1]), ['katalog.js', 'config.js', 'script.js']);
+});
+
 test('Catalog accepts only shop messages, safe product slugs and bounded heights', () => {
   function run(query) {
     const listeners = {};
