@@ -17,7 +17,17 @@
   }
   window.addEventListener('scroll', updateHeader, {passive:true});
   window.addEventListener('pageshow', updateHeader);
-  const timer = setTimeout(() => { loading.hidden = true; fallback.hidden = false; }, 8000);
+  const retry = document.getElementById('retry');
+  retry?.addEventListener('click', () => location.reload());
+  const timer = setTimeout(() => {
+    loading.classList.add('is-waiting');
+    loading.textContent = 'Der Katalog lädt noch. Du kannst hier warten oder den Shop direkt öffnen.';
+    fallback.hidden = false;
+  }, 8000);
+  const retryTimer = setTimeout(() => {
+    loading.textContent = 'Der Katalog hat noch nicht geantwortet. Du kannst die Seite neu laden oder den Shop direkt öffnen.';
+    if (retry) retry.hidden = false;
+  }, 30000);
   let first = true;
   window.addEventListener('message', event => {
     const data = event.data;
@@ -25,6 +35,7 @@
         data?.type !== 'ehive:catalog' || !Number.isInteger(data.height) ||
         data.height < 80 || data.height > 100000) return;
     clearTimeout(timer);
+    clearTimeout(retryTimer);
     fallback.hidden = true;
     loading.hidden = true;
     frame.classList.add('ready');

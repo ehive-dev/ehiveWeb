@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://ehive-shop.de/">
-  <script defer src="/katalog.js?v=20261219-alle"></script>
+  <script defer src="/katalog.js?v=20261222-wartehinweis"></script>
   <script defer src="/config.js"></script>
   <script defer src="/script.js?v=20261219-count"></script>
   <title>eHive Shop – eHive One, Wallboxen und Energiezähler</title>
@@ -22,7 +22,13 @@
     #loading{min-height:100vh;padding:9vh 20px;text-align:center;color:#57636c}
     #loading:not([hidden]) + #fallback{padding-top:0}
     #fallback{padding:40px 20px;text-align:center}
-    #fallback a,.shop-info a{text-decoration:underline;text-underline-offset:3px}
+    #loading.is-waiting{min-height:0;margin:0 auto;padding:9vh 20px 20px;max-width:38rem}
+    #fallback a,#fallback button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;margin:6px;border:1px solid #142d3b;border-radius:12px;font:inherit;font-weight:650;cursor:pointer}
+    #fallback a{background:#142d3b;color:white;text-decoration:none}
+    #fallback button{background:white;color:#142d3b}
+    #fallback button[hidden]{display:none}
+    #fallback :is(a,button):focus-visible{outline:3px solid #ed7626;outline-offset:3px}
+    .shop-info a{text-decoration:underline;text-underline-offset:3px}
     .shop-info{display:flex;flex-wrap:wrap;gap:12px 24px;padding-bottom:30px;font-size:.95rem}
   </style>
 </head>
@@ -31,7 +37,9 @@
 <div data-include="header"></div>
 <main id="inhalt">
   <p id="loading" role="status" hidden>Produkte werden geladen …</p>
-  <div id="fallback"><a href="https://ehive-shop.de/">Shop direkt öffnen</a></div>
+  <div id="fallback"><a href="https://ehive-shop.de/">Shop direkt öffnen</a>
+    <button id="retry" type="button" hidden>Erneut versuchen</button>
+  </div>
   <iframe id="katalog" title="eHive Produktkatalog" hidden
     sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation allow-popups allow-popups-to-escape-sandbox"
     referrerpolicy="strict-origin-when-cross-origin"></iframe>

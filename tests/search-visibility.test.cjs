@@ -133,7 +133,7 @@ test('Catalog accepts only shop messages, safe product slugs and bounded heights
     const listeners = {};
     const frame = {contentWindow:{},style:{},classList:{add(){}}};
     const fallback = {querySelector:()=>({})};
-    const document = {getElementById:id=>id==='katalog'?frame:fallback,querySelector:()=>null};
+    const document = {getElementById:id=>id==='katalog'?frame:id==='retry'?null:fallback,querySelector:()=>null};
     const window = {addEventListener:(key,handler)=>listeners[key]=handler};
     const location = new URL(origin + 'katalog.html' + query);
     require('node:vm').runInNewContext(read('katalog.js'),{document,window,location,URL,scrollY:0,setTimeout(){},clearTimeout(){}});
@@ -149,4 +149,45 @@ test('Catalog accepts only shop messages, safe product slugs and bounded heights
   assert.equal(frame.style.height,undefined);
   send(valid);
   assert.equal(frame.style.height,'1111px');
+});
+
+test('Catalog offers a single manual retry, preserves the destination and clears both timers on success', () => {
+  for (const delay of [0, 8000, 30000]) {
+    const scheduled=new Map(), listeners={}, anchor={};
+    const frame={contentWindow:{},style:{},classList:{add(){}}};
+    const loading={hidden:true,classList:{add(){}}};
+    const fallback={querySelector:()=>anchor};
+    const retry={hidden:true,addEventListener:(k,fn)=>{listeners[k]=fn;}};
+    const elements={katalog:frame,loading,fallback,retry};
+    const document={getElementById:id=>elements[id],querySelector:()=>null};
+    const window={addEventListener:(k,fn)=>{listeners[k]=fn;}};
+    let reloads=0;
+    const location={href:origin+'katalog.html?artikel=ehive-one',reload:()=>{reloads++;}};
+    require('node:vm').runInNewContext(read('katalog.js'),{
+      document,window,location,URL,scrollY:0,
+      setTimeout(fn,ms){scheduled.set(ms,fn); return ms;},
+      clearTimeout(ms){scheduled.delete(ms);}
+    });
+    assert.equal(fallback.hidden,true);
+    assert.equal(loading.hidden,false);
+    assert.equal(anchor.href,'https://ehive-shop.de/produkt/ehive-one/');
+    if(delay>=8000){
+      scheduled.get(8000)();
+      assert.equal(fallback.hidden,false);
+      assert.equal(retry.hidden,true);
+      assert.match(loading.textContent,/lädt noch/);
+    }
+    if(delay>=30000){
+      scheduled.get(30000)();
+      assert.equal(retry.hidden,false);
+      assert.equal(reloads,0);
+      listeners.click();
+      assert.equal(reloads,1);
+    }
+    listeners.message({origin:'https://ehive-shop.de',source:frame.contentWindow,data:{type:'ehive:catalog',height:910}});
+    assert.equal(scheduled.size,0);
+    assert.equal(fallback.hidden,true);
+    assert.equal(loading.hidden,true);
+    assert.equal(frame.style.height,'910px');
+  }
 });
