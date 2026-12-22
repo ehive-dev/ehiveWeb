@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "lastSuccessfulUpdate": "2026-12-08",
+  "lastSuccessfulUpdate": "2026-12-22",
   "source": {
     "repository": "https://github.com/evcc-io/docs",
     "branch": "main",
     "directory": "templates/release/de",
-    "commit": "5843020b41e903636b272657a34c98fb7dc2dafb",
+    "commit": "38db5c87441b78d807ac0df44db47aed50d6b298",
     "deviceIndex": "https://docs.evcc.io/llms-devices.txt",
-    "deviceIndexSha256": "f9f1774d70c489e9ca32bf86e057f9e63feee610ac93a263639b5fd3ab6bf74a"
+    "deviceIndexSha256": "ab70ee08d1d6187fdb24ac7f0e0d6b42743d58981624e1dadf716cac51b2ca91"
   },
-  "uniqueIntegrations": 891,
+  "uniqueIntegrations": 902,
   "categories": {
     "chargers": {
-      "manufacturers": 153,
-      "integrations": 354
+      "manufacturers": 154,
+      "integrations": 359
     },
     "inverters": {
       "manufacturers": 133,
       "integrations": 337
     },
     "heating": {
-      "manufacturers": 35,
-      "integrations": 65
+      "manufacturers": 39,
+      "integrations": 69
     },
     "meters": {
       "manufacturers": 141,
@@ -33,7 +33,7 @@
     },
     "switches": {
       "manufacturers": 14,
-      "integrations": 25
+      "integrations": 27
     }
   }
 }
