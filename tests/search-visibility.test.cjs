@@ -191,3 +191,17 @@ test('Catalog offers a single manual retry, preserves the destination and clears
     assert.equal(frame.style.height,'910px');
   }
 });
+
+test('HEMS guide is indexable and linked from the strongest existing landing pages', () => {
+  assert.ok(sitemap.includes('<loc>'+origin+'evcc-hems.html</loc>'));
+  const guide=read('evcc-hems.html');
+  assert.match(guide, /<h1>evcc als HEMS:/);
+  assert.match(guide, /Home Energy Management System/);
+  for (const file of ['index.html','partials/header.html','ehive-one.html','evcc-hardware.html','kompatibilitaet.html','evcc.html','wissen.html','news.html','pv-ueberschussladen-evcc.html','evcc-ohne-cloud.html']) {
+    assert.ok(read(file).includes('href="evcc-hems.html"'),file);
+  }
+  for(const file of ['ehive-one.html','evcc-hardware.html','kompatibilitaet.html','fachbetriebe.html','video-inbetriebnahme.html','video-evcc-geraete.html']) {
+    assert.ok(guide.includes('href="'+file+'"'),file);
+  }
+  assert.ok(guide.includes('https://ehive-shop.de/produkt/ehive-one/'));
+});
