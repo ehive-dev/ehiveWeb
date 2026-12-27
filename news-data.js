@@ -1,5 +1,23 @@
 window.EHIVE_NEWS = [
   {
+    "date": "2026-12-28",
+    "dateLabel": "28. Dezember 2026",
+    "title": "FNN-Steuerbox und eHive One: Wer ist wofür zuständig?",
+    "excerpt": "Die Steuerbox übermittelt die Vorgaben des Netzbetreibers. eHive One setzt sie als Energiemanagementsystem in der Kundenanlage um. Wer kümmert sich um was – und brauchst du beide Geräte?",
+    "href": "https://www.ehiv3.de/news-fnn-steuerbox-ehive-one.html",
+    "linkedinApproved": false,
+    "linkedinApprovedAt": null,
+    "linkedinApprovalHash": null,
+    "linkedinText": "FNN-Steuerbox und eHive One: Wer ist wofür zuständig?\n\nDie Steuerbox übermittelt die Vorgaben des Netzbetreibers. eHive One setzt sie als Energiemanagementsystem in der Kundenanlage um. Wer kümmert sich um was – und brauchst du beide Geräte?\n\nhttps://www.ehiv3.de/news-fnn-steuerbox-ehive-one.html\n\n#HEMS #eHive #§14a #FNN",
+    "linkedinImage": "https://www.ehiv3.de/products/ehive-one.png",
+    "image": "img/news/hems/ehive-one-im-kleinverteiler.webp",
+    "imageAlt": "eHive One im Kleinverteiler auf der Hutschiene",
+    "tags": [
+      "§ 14a EnWG",
+      "FNN-Steuerbox"
+    ]
+  },
+  {
     "date": "2026-12-17",
     "dateLabel": "17. Dezember 2026",
     "title": "Loxone im SmartHub – lädt das Auto schon?",

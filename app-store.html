@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apps für eHive One | Energie, Analyse &amp; Steuerung</title>
-  <meta name="description" content="Apps für eHive One: evcc, HiveScope, wattRadar, ioManager, KNX Bridge, KNX Logger, Node-RED, ioBroker, chargeLedger, tenantLedger, TunnelManager und weitere Werkzeuge im Überblick.">
+  <meta name="description" content="Apps für eHive One: evcc, HiveScope, wattRadar, WärmeRadar, ioManager, KNX Bridge, KNX Logger, Loxone Bridge, Node-RED, ioBroker, chargeLedger, tenantLedger, TunnelManager und weitere Werkzeuge im Überblick.">
   <link rel="canonical" href="https://www.ehiv3.de/app-store.html">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261117-knx-logger">
+  <link rel="stylesheet" href="style.css?v=20261228-apps">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="eHive">
   <meta property="og:title" content="Apps für eHive One | Energie, Analyse &amp; Steuerung">
@@ -28,7 +28,7 @@
     "description":"Anwendungen für Energiemanagement, Analyse, Abrechnung, Inbetriebnahme und Fernzugriff auf eHive One.",
     "isPartOf":{"@type":"WebSite","name":"eHive","url":"https://www.ehiv3.de/"},
     "about":{"@type":"Thing","name":"eHive One","url":"https://www.ehiv3.de/ehive-one.html"},
-    "dateModified":"2026-11-17",
+    "dateModified":"2026-12-28",
     "inLanguage":"de-DE"
   }
   </script>
@@ -125,6 +125,13 @@
             </div>
             <div class="app-entry-copy"><p class="app-entry-type">Monitoring</p><h3>wattRadar</h3><p>Visualisiert Erzeugung, Verbrauch, Netzbezug, Speicher und Ladevorgänge über die Zeit und macht Lastverläufe leichter vergleichbar.</p><a href="news-wattradar-energiefluesse.html">wattRadar kennenlernen</a><a href="https://ehive-dev.github.io/doc/software/wattradar/" target="_blank" rel="noopener noreferrer">wattRadar-Dokumentation</a><button class="app-entry-video" type="button" data-video-src="videos/wattRadar.mp4" data-video-label="wattRadar: Energieflüsse und Lastverläufe auswerten">wattRadar-Video ansehen</button></div>
           </article>
+          <article class="app-entry" id="waermeradar">
+            <div class="app-entry-brand">
+              <span class="app-entry-icon app-entry-icon--app"><img src="img/app-icons/waermeradar.svg" width="72" height="72" alt=""></span>
+              <span class="app-entry-owner"><img src="img/favicon.svg" width="96" height="96" alt="">eHive</span>
+            </div>
+            <div class="app-entry-copy"><p class="app-entry-type">Wärmepumpen-Monitoring</p><h3>WärmeRadar</h3><p>Macht Stromverbrauch und erzeugte Wärme sichtbar. Aktuelle Leistungszahl (COP), Arbeitszahl, Temperaturverläufe und Verdichterstarts helfen dabei, die Effizienz der Wärmepumpe zu beurteilen. Eine Jahresarbeitszahl setzt ein vollständiges Messjahr voraus.</p><a href="https://github.com/ehive-dev/waermeradar-releases#einrichtung" target="_blank" rel="noopener noreferrer">WärmeRadar kennenlernen</a><button class="app-entry-video" type="button" data-video-src="videos/waermeradar.mp4" data-video-label="WärmeRadar – App im Überblick">WärmeRadar-Video ansehen</button></div>
+          </article>
         </div>
       </section>
 
@@ -179,6 +186,13 @@
             </div>
             <div class="app-entry-copy"><p class="app-entry-type">KNX-Aufzeichnung</p><h3>KNX Logger</h3><p>Importiert Gruppenadressen, Namen und Datenpunkttypen aus einem ETS-XML-Export, zeichnet KNX-Telegramme lokal auf und stellt Zeitreihen als Trends dar. Daten können kurzzeitig im Arbeitsspeicher oder dauerhaft auf einem USB-Datenträger gespeichert werden.</p><a href="news-knx-logger.html">KNX Logger kennenlernen</a><a href="https://ehive-dev.github.io/doc/software/knx-logger/" target="_blank" rel="noopener noreferrer">KNX-Logger-Dokumentation</a></div>
           </article>
+          <article class="app-entry" id="loxone-bridge">
+            <div class="app-entry-brand">
+              <span class="app-entry-icon app-entry-icon--app"><img src="img/app-icons/loxone-bridge.svg" width="72" height="72" alt=""></span>
+              <span class="app-entry-owner"><img src="img/favicon.svg" width="96" height="96" alt="">eHive</span>
+            </div>
+            <div class="app-entry-copy"><p class="app-entry-type">Gebäudeautomation · Beta</p><h3>Loxone Bridge</h3><p>Überträgt ausgewählte evcc-Messwerte und Zustände über UDP an virtuelle Eingänge eines Loxone Miniservers. Die Steuerung bleibt bei evcc. Die App ist als Beta verfügbar.</p><a href="news-loxone-bridge-smarthub.html">Loxone Bridge kennenlernen</a><a href="https://github.com/ehive-dev/LoxoneBridge_releases#einrichtung" target="_blank" rel="noopener noreferrer">Loxone-Bridge-Dokumentation</a><button class="app-entry-video" type="button" data-video-src="videos/loxone-bridge.mp4" data-video-label="Loxone Bridge – App im Überblick">Loxone Bridge-Video ansehen</button></div>
+          </article>
         </div>
       </section>
 
@@ -209,14 +223,21 @@
       <div class="app-store-section-intro">
         <p class="eyebrow">In Erprobung</p>
         <h2 id="app-store-preview-title">Was als Nächstes entsteht.</h2>
-        <p>Diese Anwendung wird vorbereitet, ist aber noch nicht allgemein verfügbar. Funktionsumfang und Veröffentlichung können sich ändern.</p>
+        <p>Diese Anwendungen werden vorbereitet oder erprobt, sind aber noch nicht allgemein verfügbar. Funktionsumfang und Veröffentlichung können sich ändern.</p>
       </div>
-      <div class="app-store-preview-list app-store-preview-list--single">
+      <div class="app-store-preview-list">
         <article>
           <div class="app-preview-meta"><span>Vorschau</span><span class="app-entry-owner"><img src="img/favicon.svg" width="96" height="96" alt="">eHive</span></div>
           <h3>charge&amp;go</h3>
           <p>Wird für den Betrieb öffentlich nutzbarer Ladepunkte vorbereitet. Die Anwendung befindet sich noch in Entwicklung und ist nicht allgemein verfügbar.</p>
           <a href="news-charge-and-go-ladepark.html">charge&amp;go Vorschau ansehen</a>
+        </article>
+        <article id="ithowifi">
+          <div class="app-preview-meta"><span>Vorabversion</span><span class="app-entry-owner"><img src="img/favicon.svg" width="96" height="96" alt="">eHive</span></div>
+          <h3>ithoWifi</h3>
+          <p>Visualisiert und steuert die Itho Daalderop HRU 200 ECO E RFT mit passender NRG.Watch-Platine. Zeigt Sensorwerte und Lüftungsverläufe und unterstützt nach Einrichtung Zeitprogramme und Feuchteregeln.</p>
+          <a href="https://github.com/ehive-dev/ithoWifi-releases#vorabversion-installieren" target="_blank" rel="noopener noreferrer">ithoWifi-Vorabversion kennenlernen</a>
+          <button class="app-entry-video app-entry-video--preview" type="button" data-video-src="videos/ithowifi.mp4" data-video-label="ithoWifi – Vorabversion">ithoWifi-Video ansehen</button>
         </article>
       </div>
     </div>
@@ -245,6 +266,27 @@
       </button>
       <div class="logo-row" data-app-video-rail tabindex="0" aria-label="eHive Apps mit Videovorschau">
         <div class="app-rail-track" data-app-video-track>
+      <div class="logo-item logo-stack logo-video-card">
+        <button class="logo-video-button" type="button" data-video-src="videos/waermeradar.mp4" data-video-label="WärmeRadar" aria-label="Video WärmeRadar öffnen">
+          <span class="logo-item-name">WärmeRadar</span>
+          <span class="logo-item-icon" aria-hidden="true"><img src="img/app-icons/waermeradar.svg" width="48" height="48" alt=""></span>
+        </button>
+        <a class="logo-item-description logo-description-link" href="#waermeradar">Wärmepumpen-Effizienz im Blick</a>
+      </div>
+      <div class="logo-item logo-stack logo-video-card">
+        <button class="logo-video-button" type="button" data-video-src="videos/loxone-bridge.mp4" data-video-label="Loxone Bridge" aria-label="Video Loxone Bridge öffnen">
+          <span class="logo-item-name">Loxone Bridge</span>
+          <span class="logo-item-icon" aria-hidden="true"><img src="img/app-icons/loxone-bridge.svg" width="48" height="48" alt=""></span>
+        </button>
+        <a class="logo-item-description logo-description-link" href="#loxone-bridge">evcc-Daten in Loxone anzeigen · Beta</a>
+      </div>
+      <div class="logo-item logo-stack logo-video-card">
+        <button class="logo-video-button" type="button" data-video-src="videos/ithowifi.mp4" data-video-label="ithoWifi" aria-label="Video ithoWifi öffnen">
+          <span class="logo-item-name">ithoWifi</span>
+          <span class="logo-item-icon" aria-hidden="true"><img src="img/app-icons/ithowifi.svg" width="48" height="48" alt=""></span>
+        </button>
+        <a class="logo-item-description logo-description-link" href="#ithowifi">Lüftung lokal im Blick · Vorabversion</a>
+      </div>
       <div class="logo-item logo-stack logo-video-card">
         <button class="logo-video-button" type="button" data-video-src="videos/Settings.mp4" data-video-label="Administration" aria-label="Video Administration öffnen">
           <span class="logo-item-name">Administration</span>

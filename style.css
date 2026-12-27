@@ -5852,3 +5852,6 @@ body.lightbox-open{
 .support-photo-status,.support-source-note{font-size:.92rem;opacity:.85}
 .support-form>.btn{justify-self:start}
 @media(max-width:640px){.support-grid{grid-template-columns:1fr}.support-photo-actions .btn{width:100%}.support-form fieldset{padding:12px}}
+
+.app-store-preview .app-entry-video--preview{color:#72cfc2;text-decoration-color:#72cfc2}
+.app-store-preview .app-entry-video--preview:hover{color:#fff;text-decoration-color:#fff}
