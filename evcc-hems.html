@@ -3,22 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>evcc HEMS: lokales Energiemanagement für PV, Wallbox &amp; Wärmepumpe</title>
-  <meta name="description" content="Wie funktioniert evcc als Home Energy Management System? PV, Speicher, Wallbox und Wärmepumpe lokal verbinden: Funktionen, Kompatibilität, Hardware und Kosten.">
+  <title>HEMS mit evcc: Funktionen, Hardware &amp; Kosten | eHive</title>
+  <meta name="description" content="HEMS mit evcc für PV, Wallbox, Speicher und Wärmepumpe: lokaler Betrieb, passende Hardware, §14a EnWG, Kompatibilität und Kosten.">
   <link rel="canonical" href="https://www.ehiv3.de/evcc-hems.html">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="eHive">
-  <meta property="og:title" content="evcc HEMS: lokales Energiemanagement für PV, Wallbox und Wärmepumpe">
-  <meta property="og:description" content="Ein Home Energy Management System mit evcc: Funktionen, kompatible Geräte, Hardware und Kosten verständlich erklärt.">
+  <meta property="og:title" content="HEMS mit evcc: Funktionen, Hardware und Kosten | eHive">
+  <meta property="og:description" content="Ein HEMS mit evcc: kompatible Geräte, Hardware, Kosten, Betrieb ohne Pflicht-Cloud und §14a EnWG.">
   <meta property="og:url" content="https://www.ehiv3.de/evcc-hems.html">
   <meta property="og:image" content="https://www.ehiv3.de/products/ehive-one.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HEMS mit evcc: Funktionen, Hardware und Kosten | eHive">
+  <meta name="twitter:description" content="Lokales Energiemanagement mit evcc, kompatible Geräte, Hardware und Netzbetreiber-Anbindung.">
+  <meta name="twitter:image" content="https://www.ehiv3.de/products/ehive-one.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/innen.css">
   <link rel="stylesheet" href="/rahmen.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"evcc als HEMS: lokales Energiemanagement für dein Zuhause","description":"Wie sich PV, Speicher, Wallbox und Wärmepumpe lokal über evcc verbinden lassen.","mainEntityOfPage":"https://www.ehiv3.de/evcc-hems.html","image":"https://www.ehiv3.de/products/ehive-one.png","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"de","author":{"@type":"Organization","name":"eHive","url":"https://www.ehiv3.de/"},"publisher":{"@type":"Organization","name":"eHive","url":"https://www.ehiv3.de/"}}
+  {"@context":"https://schema.org","@type":"Article","headline":"evcc als HEMS: lokales Energiemanagement für dein Zuhause","description":"Wie sich PV, Speicher, Wallbox und Wärmepumpe lokal über evcc verbinden lassen.","mainEntityOfPage":"https://www.ehiv3.de/evcc-hems.html","image":"https://www.ehiv3.de/products/ehive-one.png","datePublished":"2026-12-23","dateModified":"2026-12-27","inLanguage":"de","author":{"@type":"Organization","name":"eHive","url":"https://www.ehiv3.de/"},"publisher":{"@type":"Organization","name":"eHive","url":"https://www.ehiv3.de/"}}
   </script>
 </head>
 <body class="content-page">
@@ -55,8 +58,11 @@
     <p>Die eigentliche evcc-Steuerung und die eHive-Plattform laufen lokal. Viele Geräte können über lokale Schnittstellen angesprochen werden. Einzelne Fahrzeuge, Herstellerdienste, dynamische Tarife und Prognosen benötigen gegebenenfalls eine Internetverbindung. Mehr dazu im Ratgeber <a href="evcc-ohne-cloud.html">Energiemanagement ohne Pflicht-Cloud</a>.</p>
     <h2>Wie sieht das in einer realen Anlage aus?</h2>
     <p>In den eHive-Videoanleitungen zeigen wir anhand konkreter Geräte die Einrichtung und Prüfung der Messwerte: <a href="video-inbetriebnahme.html">eHive One in Betrieb nehmen</a> und <a href="video-evcc-geraete.html">Netzzähler, Wechselrichter, Speicher und Wallbox in evcc einrichten</a>. Weitere Beispiele findest du unter <a href="pv-ueberschussladen-evcc.html">PV-Überschussladen</a> und <a href="wallbox-waermepumpe-energiemanagement.html">Wallbox und Wärmepumpe gemeinsam steuern</a>.</p>
-    <h2>HEMS und §14a EnWG</h2>
-    <p>Bei der Planung steuerbarer Verbrauchseinrichtungen sind Netzbetreiber, Messstellenbetreiber, Elektrofachbetrieb und das Energiemanagement zu unterscheiden. Ob die vorhandenen Schnittstellen für eine konkrete Umsetzung geeignet sind, muss gemeinsam geprüft werden. Der <a href="regulatorik-energiemanagement.html">Ratgeber zu §14a, §9 EEG und Schnittstellen</a> ordnet die Rollen ein.</p>
+    <h2>Kann evcc als HEMS §14a EnWG umsetzen?</h2>
+    <p>evcc unterstützt externe Leistungsbegrenzung. Für eHive One ist eine eigene <a href="https://docs.evcc.io/de/external-limit/ehive-one/">Integration für die kontaktbasierte Anbindung einer Steuerbox</a> dokumentiert. ioManager stellt das Signal lokal zur Verfügung; evcc verwendet die Anlagenkonfiguration zur Begrenzung geeigneter Verbraucher. Voraussetzung sind die passende Hardware, Softwareversion, Gerätekette und Prüfung durch den Fachbetrieb.</p>
+    <p><a href="hems-14a-enwg.html">HEMS für §14a EnWG mit evcc und eHive One einrichten</a> · <a href="regulatorik-energiemanagement.html">Rollen und regulatorische Grundlagen</a>.</p>
+    <h2>HEMS vergleichen und die passende Lösung finden</h2>
+    <p>Nicht jedes HEMS bietet bei jedem Gerätehersteller dieselben Steuerfunktionen. Bei der Auswahl zählen neben dem Preis die Art der Installation, lokaler Betrieb, Kompatibilität, Wartung und unterstützte Netzbetreiber-Anbindung. Unser <a href="hems-vergleich.html">HEMS Vergleich</a> stellt die wichtigsten Entscheidungskriterien gegenüber.</p>
     <h2>Mehr erfahren und Geräte prüfen</h2>
     <p>Dieser Ratgeber stammt von eHive, Anbieter der eHive-One-Plattform. Weitere Informationen zur Open-Source-Software bietet die <a href="https://docs.evcc.io/de/">offizielle evcc-Dokumentation</a>. Einen herstellerübergreifenden Marktüberblick bietet der <a href="https://hems-finder.org/">HEMS Finder</a>.</p>
     <p><a href="ehive-one.html">Technische Daten und Varianten des eHive One</a> · <a href="kompatibilitaet.html">Geräte prüfen</a> · <a href="https://ehive-shop.de/produkt/ehive-one/">eHive One kaufen</a></p>

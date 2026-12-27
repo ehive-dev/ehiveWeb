@@ -205,3 +205,41 @@ test('HEMS guide is indexable and linked from the strongest existing landing pag
   }
   assert.ok(guide.includes('https://ehive-shop.de/produkt/ehive-one/'));
 });
+
+
+test('HEMS topic cluster is crawlable, intent-specific and has static inbound links', () => {
+  const guides = ['hems-14a-enwg.html','hems-vergleich.html'];
+  for (const name of guides) {
+    const page = read(name);
+    assert.ok(sitemap.includes('<loc>'+origin+name+'</loc>'),name);
+    assert.match(page, /<meta property="og:url" content="https:\/\/www\.ehiv3\.de\//);
+    const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+    assert.equal(data['@graph'][0].mainEntityOfPage,origin+name);
+    assert.equal(data['@graph'][1]['@type'],'BreadcrumbList');
+    for (const source of ['index.html','evcc-hems.html','ehive-one.html','wissen.html','news.html','partials/header.html','partials/footer.html']) {
+      assert.ok(read(source).includes('href="'+name+'"'),source+' -> '+name);
+    }
+    for (const href of [...page.matchAll(/href="([^"#:?]+\.html)(?:#[^"]*)?"/g)].map(m=>m[1])) assert.ok(fs.existsSync(path.resolve(__dirname,'..',href)),name+' -> '+href);
+  }
+  const guide=read(guides[0]);
+  assert.match(guide, /<h1>HEMS für §14a EnWG/);
+  assert.match(guide, /ehive-one-fnn/);
+  assert.match(guide, /ioManager ab Version 1\.1\.3/);
+  assert.match(guide, /https:\/\/docs\.evcc\.io\/de\/external-limit\/ehive-one\//);
+  assert.match(guide, /https:\/\/www\.bundesnetzagentur\.de\//);
+  assert.match(guide, /EEBUS-Zertifizierung.*nicht zugesichert/i);
+  assert.ok(read('regulatorik-energiemanagement.html').includes('href="hems-14a-enwg.html"'));
+  assert.match(read(guides[1]), /<h1>HEMS Vergleich:/);
+  assert.match(read(guides[1]), /kein unabhängiger Produkttest/);
+});
+
+test('Reported legacy product 404 is a targeted redirect, not a duplicate sitemap URL', () => {
+  const redirect = read('produkt/ehive-one/index.html');
+  const target = 'https://ehive-shop.de/produkt/ehive-one/';
+  assert.ok(redirect.includes('rel="canonical" href="'+target+'"'));
+  assert.ok(redirect.includes('http-equiv="refresh" content="0;url='+target+'"'));
+  assert.ok(redirect.includes('href="'+target+'"'));
+  for(const name of ['produkt/ehive-one/','produkt/ehive-one/index.html','katalog.html?artikel=ehive-one','shop.html?variant=ehive-one-no-license']) assert.ok(!sitemap.includes('<loc>'+origin+name+'</loc>'),name);
+  assert.ok(!read('shop.html').includes('shop.pathname = "/produkt/ehive-one/"'));
+  assert.ok(read('katalog.html').includes('rel="canonical" href="https://ehive-shop.de/"'));
+});

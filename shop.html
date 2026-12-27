@@ -2,13 +2,12 @@
 <html lang="de">
 <head>
   <script>
-    const shop = new URL("https://ehive-shop.de/");
     const variant = new URLSearchParams(location.search).get("variant");
-    if (variant === "ehive-one-no-license" || variant === "ehive-one-with-license") {
-      shop.pathname = "/produkt/ehive-one/";
-      shop.searchParams.set("attribute_lizenz", variant === "ehive-one-no-license" ? "Ohne evcc-Lizenz" : "Mit evcc-Lizenz");
-    }
-    location.replace(shop.pathname === "/" ? "https://www.ehiv3.de/katalog.html" : shop.href);
+    const hasLicense = variant === "ehive-one-with-license";
+    const validVariant = hasLicense || variant === "ehive-one-no-license";
+    const destination = new URL(validVariant ? "https://ehive-shop.de/produkt/ehive-one/" : "https://www.ehiv3.de/katalog.html");
+    if (validVariant) destination.searchParams.set("attribute_lizenz", hasLicense ? "Mit evcc-Lizenz" : "Ohne evcc-Lizenz");
+    location.replace(destination.href);
   </script>
   <noscript><meta http-equiv="refresh" content="0;url=https://ehive-shop.de/" /></noscript>
   <meta charset="utf-8" />

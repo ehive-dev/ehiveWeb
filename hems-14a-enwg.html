@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HEMS §14a EnWG mit evcc: Steuerbox &amp; Wallbox | eHive</title>
+  <meta name="description" content="§14a EnWG mit eHive One und evcc praktisch umsetzen: W4-Kontakt, ioManager, Leistungsgrenze, Wallbox, Wärmepumpe und Funktionsprüfung.">
+  <link rel="canonical" href="https://www.ehiv3.de/hems-14a-enwg.html">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="eHive">
+  <meta property="og:title" content="HEMS §14a EnWG mit evcc: Steuerbox &amp; Wallbox | eHive">
+  <meta property="og:description" content="§14a EnWG mit eHive One und evcc praktisch umsetzen: W4-Kontakt, ioManager, Leistungsgrenze, Wallbox, Wärmepumpe und Funktionsprüfung.">
+  <meta property="og:url" content="https://www.ehiv3.de/hems-14a-enwg.html">
+  <meta property="og:image" content="https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HEMS §14a EnWG mit evcc: Steuerbox &amp; Wallbox | eHive">
+  <meta name="twitter:description" content="§14a EnWG mit eHive One und evcc praktisch umsetzen: W4-Kontakt, ioManager, Leistungsgrenze, Wallbox, Wärmepumpe und Funktionsprüfung.">
+  <meta name="twitter:image" content="https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/innen.css">
+  <link rel="stylesheet" href="/rahmen.css">
+  <link rel="stylesheet" href="hems-guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.ehiv3.de/hems-14a-enwg.html#article",
+      "headline": "HEMS für §14a EnWG – mit evcc und eHive One",
+      "description": "§14a EnWG mit eHive One und evcc praktisch umsetzen: W4-Kontakt, ioManager, Leistungsgrenze, Wallbox, Wärmepumpe und Funktionsprüfung.",
+      "mainEntityOfPage": "https://www.ehiv3.de/hems-14a-enwg.html",
+      "image": "https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "de-DE",
+      "author": {
+        "@type": "Organization",
+        "name": "eHive",
+        "url": "https://www.ehiv3.de/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "eHive",
+        "url": "https://www.ehiv3.de/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://www.ehiv3.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wissen",
+          "item": "https://www.ehiv3.de/wissen.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "§14a EnWG",
+          "item": "https://www.ehiv3.de/hems-14a-enwg.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="content-page hems-guide">
+<a class="skip-link" href="#inhalt">Zum Inhalt</a>
+<div data-include="header"></div>
+<main id="inhalt">
+  <section class="article-hero"><div class="container narrow">
+    <nav class="hems-breadcrumb" aria-label="Brotkrumennavigation"><a href="index.html">Startseite</a> <span aria-hidden="true">/</span> <a href="wissen.html">Wissen</a> <span aria-hidden="true">/</span> <span aria-current="page">§14a EnWG</span></nav>
+    <h1>HEMS für §14a EnWG – mit evcc und eHive One</h1>
+    <p class="lead">Wie ein lokales Energiemanagement das Steuersignal des Netzbetreibers verarbeitet, welche Geräte tatsächlich regelbar sind und was dein Elektrofachbetrieb bei der Einrichtung prüfen muss.</p>
+  </div></section>
+  <article class="container article-body">
+    <div class="answer-box"><strong>Die Lösung im Überblick:</strong> eHive One kann das potentialfreie Steuersignal einer geeigneten Steuerbox über seinen Digitaleingang aufnehmen. ioManager stellt den Kontaktzustand lokal bereit; evcc verwendet ihn zur externen Leistungsbegrenzung. Die offizielle evcc-Integration für eHive One unterstützt die Zuordnung von FNN-Steuersignalen. Die konkrete Umsetzung hängt von Geräteversion, evcc-Version, Schnittstellen und Netzbetreibervorgaben ab.</div>
+    <p class="hems-jumps"><a href="#signalweg">Signalweg</a><a href="#einrichtung">Einrichtung</a><a href="#geraete">Verbraucher</a><a href="#pruefung">Funktionsprüfung</a></p>
+    <figure class="hems-photo"><img src="img/kundeninstallation-ehive-one.webp" width="1448" height="1086" alt="eHive One im elektrischen Verteiler auf der DIN-Hutschiene" loading="lazy" decoding="async"><figcaption>eHive One in einer Kundeninstallation. Die externe Steuerbox und weitere Anlagenkomponenten werden projektbezogen geplant.</figcaption></figure>
+    <h2>Was bedeutet §14a EnWG für ein HEMS?</h2>
+    <p>Seit Januar 2024 gelten für bestimmte neu in Betrieb genommene steuerbare Verbrauchseinrichtungen im Niederspannungsnetz die Festlegungen der Bundesnetzagentur. Typische Beispiele sind private Wallboxen, Wärmepumpen, Klimageräte und netzladbare Heimspeicher mit entsprechender Anschlussleistung. Im konkreten Netzengpass kann der Netzbetreiber den netzwirksamen Bezug dieser Geräte zeitweise begrenzen. Der gewöhnliche Haushaltsverbrauch ist davon nicht betroffen.</p>
+    <p>Bei einer Steuerung über ein Energiemanagementsystem wird eine gemeinsame Leistungsgrenze für die angeschlossenen steuerbaren Verbrauchseinrichtungen berücksichtigt. Im Unterschied zur Direktsteuerung kann ein geeignetes HEMS die verfügbare Leistung auf die Verbraucher verteilen und zeitgleich verfügbaren eigenen Solarstrom berücksichtigen. Die Mindestleistung wird für die konkrete Anlage nach den Vorgaben ermittelt; 4,2 kW sind kein pauschal einzustellender Wert für jede Kombination.</p>
+    <h2 id="signalweg">Steuerbox, eHive One und evcc: der Signalweg</h2>
+    <ol class="hems-flow" aria-label="Funktionaler Signalweg, keine Verdrahtungsanleitung">
+      <li><strong>Netzbetreiber</strong><span>Steuervorgabe</span></li>
+      <li><strong>Steuerbox</strong><span>Geeigneter Kontakt</span></li>
+      <li><strong>eHive One</strong><span>Digitaleingang &amp; ioManager</span></li>
+      <li><strong>evcc HEMS</strong><span>Externe Begrenzung</span></li>
+      <li><strong>Verbraucher</strong><span>Unterstützte Leistungsregelung</span></li>
+    </ol>
+    <p>Bei der kontaktbasierten Umsetzung ist W4 das Signal für die Dimmung der steuerbaren Verbraucher. Auf einem eHive mit der entsprechenden Hardware erfasst der Digitaleingang den Zustandswechsel; die Software übermittelt ihn lokal per HTTP an evcc. Das garantiert allein noch keine regelkonforme Anlage: Die Verbraucher müssen die vorgesehene Begrenzung umsetzen können, die Messung muss stimmen und die Wirkrichtung des Signals muss geprüft werden.</p>
+    <h2 id="einrichtung">§14a mit evcc einrichten: worauf es ankommt</h2>
+    <ol>
+      <li><strong>Steuerungsart abstimmen.</strong> Mit Netz- und Messstellenbetreiber klären, welche Steuerbox vorhanden ist, welche Signale bereitgestellt werden und welche Verbraucher dem HEMS zugeordnet sind.</li>
+      <li><strong>Hardware und Apps prüfen.</strong> eHive One mit passender Hardwareversion und ioManager ab Version 1.1.3 für die aktuelle evcc-Vorlage einsetzen. Die Anzahl und Bezeichnung der verfügbaren Eingänge anhand der tatsächlichen Geräteversion prüfen.</li>
+      <li><strong>Externe Begrenzung in evcc konfigurieren.</strong> In unterstützten evcc-Versionen die Integration <em>eHive One</em> für die externe Begrenzung auswählen. Die Vorlage heißt <code>ehive-one-fnn</code>. Bei W4 werden der zugehörige Eingang und die für die Anlage ermittelte Mindestleistung in Watt konfiguriert. Bei älteren Softwareständen steht die dokumentierte Relais-/HTTP-Anbindung zur Verfügung.</li>
+      <li><strong>Lastmanagement und Messwerte einrichten.</strong> Ladepunkte der vorgesehenen Stromkreisstruktur zuordnen und die unterstützten Geräte sowie erforderlichen Messwerte konfigurieren.</li>
+      <li><strong>Gesamtkette prüfen.</strong> Der Fachbetrieb kontrolliert die Signalübertragung, tatsächliche Leistungsbegrenzung, Wiederfreigabe sowie das Verhalten im Fehlerfall. Ergebnisse dokumentieren.</li>
+    </ol>
+    <p class="hems-notice"><strong>Wichtig:</strong> Nur entsprechend der Klemmenbezeichnung und Hardware-Dokumentation anschließen. Die dokumentierten Digitaleingänge sind nicht galvanisch getrennt und dürfen nicht mit einer externen Spannung beaufschlagt werden. Die elektrische Installation muss durch einen Elektrofachbetrieb erfolgen. Dies ist ein Funktionsüberblick, kein Anschlussplan.</p>
+    <p><a href="https://docs.evcc.io/de/external-limit/ehive-one/">Offizielle evcc-Integration mit Parametern und YAML-Beispiel</a> · <a href="https://ehive-dev.github.io/doc/software/iomanager/#evcc-hems">eHive ioManager-Dokumentation</a> · <a href="https://ehive-dev.github.io/doc/hardware/connectors/">Anschlüsse des eHive One</a></p>
+    <h2 id="geraete">Welche Verbraucher lassen sich nach §14a steuern?</h2>
+    <div class="comparison-wrap" role="region" aria-label="Voraussetzungen nach Verbraucher" tabindex="0"><table class="comparison-table"><thead><tr><th scope="col">Verbraucher</th><th scope="col">Mögliche Umsetzung</th><th scope="col">Vorab prüfen</th></tr></thead><tbody>
+      <tr><th scope="row">Wallbox</th><td>Reduktion der Ladeleistung über evcc-Lastmanagement.</td><td>Kompatible, regelbare Wallbox; Stromkreiszuordnung.</td></tr>
+      <tr><th scope="row">Wärmepumpe</th><td>Einbindung einer tatsächlich unterstützten dimmbaren Verbraucherintegration.</td><td>Modell, Firmware, Schnittstelle und unterstützter Anwendungsfall; SG Ready allein beweist keine vollständige Dimmung.</td></tr>
+      <tr><th scope="row">Heimspeicher</th><td>Bei unterstützter aktiver Batteriesteuerung kann Netzladen bei einer Begrenzung unterbrochen werden.</td><td>Konkrete Batterie-/Wechselrichterintegration und Anforderungen der Anlage.</td></tr>
+      <tr><th scope="row">PV-Anlage</th><td>Eigener Solarstrom kann im HEMS berücksichtigt werden. §9 EEG betrifft separat die Erzeugungsseite.</td><td>Netz- und PV-Messwerte sowie gegebenenfalls geeignete Einspeisebegrenzung.</td></tr>
+    </tbody></table></div>
+    <p>Die eHive-Geräteübersicht hilft bei der Modellauswahl; der Hersteller muss die benötigte Funktion unterstützen. <a href="kompatibilitaet.html">Kompatibilität von Wallbox, Wärmepumpe, Speicher und Wechselrichter prüfen</a>.</p>
+    <h2 id="pruefung">Checkliste für die Funktionsprüfung</h2>
+    <ul class="hems-checklist"><li>Schaltsignal in ioManager nachvollziehbar und richtig zugeordnet.</li><li>Externe Leistungsgrenze in evcc im richtigen Zustand aktiv.</li><li>Messwerte und tatsächliches Verhalten der betroffenen Verbraucher stimmen mit der Vorgabe überein.</li><li>Freigabe, Neustart und Ausfall der Signal-/Messwertquelle geprüft.</li><li>Protokollierung der Begrenzung, Anlagenkonfiguration und Nachweis durch den Fachbetrieb geklärt.</li></ul>
+    <h2>Ist eHive One auch mit EEBUS und §9 EEG einsetzbar?</h2>
+    <p>Die dokumentierte eHive-One-Integration verwendet die lokalen Kontakte und HTTP. Zwei entsprechend ausgerüstete Eingänge können in der aktuellen evcc-Vorlage den verfügbaren FNN-Signalen zugeordnet werden. Damit lassen sich auch ausgewählte Einspeisevorgaben einbeziehen, sofern Hardware, Wechselrichter, erforderliche Signale und Softwarestand zusammenpassen. Eine direkte EEBUS-Zertifizierung oder vollständige Vier-Kontakt-Anbindung wird damit nicht zugesichert. Für eine digitale Anbindung müssen die kompatiblen EEBUS-Rollen und Use Cases der gesamten Kette separat geprüft werden.</p>
+    <p><a href="regulatorik-energiemanagement.html">Unterschied zwischen §14a EnWG, §9 EEG, EEBUS und Steuerbox</a>.</p>
+    <h2>HEMS für dein Projekt auswählen</h2>
+    <p>eHive One kombiniert lokales Energiemanagement mit vorbereiteter Hutschienen-Hardware, SmartHub, optionalem Installateurzugang und Geräteintegration über evcc. Prüfe vor dem Kauf, ob alle benötigten Verbraucher regelbar sind und die gewählte Variante die Anforderungen deiner konkreten Anlage erfüllt.</p>
+    <div class="hems-actions"><a class="btn primary" href="ehive-one.html">eHive One ansehen</a><a class="btn" href="fachbetriebe.html">Für Fachbetriebe</a><a class="btn" href="hems-vergleich.html">HEMS vergleichen</a></div>
+    <h2>Quellen &amp; weiterführende Informationen</h2>
+    <ul><li><a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/BetroffeneAnlagen_table.html">Bundesnetzagentur: betroffene Anlagen und Dimm-Regelungen</a></li><li><a href="https://docs.evcc.io/de/external-limit/">evcc: externe Begrenzung (§14a und §9)</a></li><li><a href="https://docs.evcc.io/de/external-limit/ehive-one/">evcc: eHive-One-Integration</a></li><li><a href="https://ehive-dev.github.io/doc/software/iomanager/">eHive: ioManager und Eingangsprüfung</a></li></ul>
+    <p class="fineprint">Stand: 27. Dezember 2026. Dieser Ratgeber stammt von eHive, Anbieter der eHive-One-Plattform. Er ersetzt keine Prüfung des Einzelfalls durch den Fachbetrieb und die zuständigen Stellen.</p>
+  </article>
+</main>
+<div data-include="footer"></div>
+<script src="config.js"></script><script src="script.js?v=20261202-layout"></script>
+</body>
+</html>
