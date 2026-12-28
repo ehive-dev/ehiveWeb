@@ -1,45 +1,19 @@
-# eHive One Shop (GitHub Pages)
+# eHive Website (GitHub Pages)
 
-Dieses Projekt ist ein **statischer** Online‑Shop (HTML/CSS/JS) für **GitHub Pages**.
-Ein Klick auf den Warenkorb öffnet direkt die Artikelübersicht bei PayPal. Der Shop und der alte Direktlink `cart.html` laden das PayPal-Skript beim Aufruf. Alle anderen Seiten laden es erst beim Klick auf den Warenkorb.
+Die statische Website bindet den WooCommerce-Shop über `/katalog.html` ein. Die Produktansicht für den eHive One liegt unter `/katalog.html?artikel=ehive-one`. Für die Vorauswahl akzeptiert sie als `attribute_lizenz` nur `Ohne evcc-Lizenz` und `Mit evcc-Lizenz`. Warenkorb und Kasse laufen auf ehive-shop.de.
 
-## 1) Konfiguration
+`shop.html` leitet bestehende Lesezeichen und die beiden Variantenlinks des bisherigen Merchant-Feeds weiter. `cart.html` führt zum WooCommerce-Warenkorb. Neue Produktlinks auf der Website nutzen den eingebetteten Katalog. Die kanonischen Angebotsadressen in den strukturierten Daten zeigen direkt auf WooCommerce.
 
-Öffne `config.js` und setze:
+## GitHub Pages
 
-- `paypal.env`: `live` oder `sandbox`
-- `paypal.business`: PayPal Merchant ID (empfohlen) oder bestätigte Business‑E-Mail
-- `paypal.hostedButtons`: Für **jede Variante / jedes Add‑on** die `hosted_button_id` eintragen
+Ein Push auf `main` startet `.github/workflows/pages.yml`. Vor der Freigabe in einer separaten Arbeitskopie prüfen.
 
-> PayPal empfiehlt, pro Produkt einen eigenen „Add to Cart“-Button zu erstellen und einen „View Cart“-Button für die gesamte Site zu verwenden.
-
-### URL-Empfehlung (Return/Cancel)
-Setze in `config.js` am besten **absolute** URLs (mit https://…), z. B.:
-- `return_url`: `https://<user>.github.io/<repo>/success.html`
-- `cancel_return_url`: `https://<user>.github.io/<repo>/cancel.html`
-- `shopping_url`: `https://<user>.github.io/<repo>/shop.html`
-
-## 2) Wie Stückzahl & Summe funktionieren
-
-- Die **Stückzahl** wird als `quantity` an PayPal übergeben (oder kann im PayPal‑Warenkorb angepasst werden, je nach Button‑Einstellung).
-- Die **Summe** berechnet PayPal im Warenkorb/Checkout anhand deiner PayPal‑Button‑Konfiguration.
-
-## 3) GitHub Pages veröffentlichen (2 Varianten)
-
-### Variante A (ohne Actions, am simpelsten)
-1. Repo pushen
-2. GitHub → **Settings → Pages**
-3. **Build and deployment → Source: Deploy from a branch**
-4. Branch: `main`, Folder: `/ (root)`
-5. Optional: `.nojekyll` ist bereits enthalten (verhindert Jekyll-Sonderbehandlung)
-
-### Variante B (mit GitHub Actions, robust)
-1. Repo pushen
-2. GitHub → **Settings → Pages**
-3. **Build and deployment → Source: GitHub Actions**
-4. Workflow ist enthalten: `.github/workflows/pages.yml`
-
-> Wichtig: Verwende **nicht** `actions/jekyll-build-pages`, da dieses Projekt keine Jekyll-Site ist.
+```sh
+node tools/update-sitemap.cjs
+node tools/build-news-feed.cjs
+node tools/build-product-feed.cjs --check
+node --test tests/*.test.cjs
+```
 
 ## Hinweise
 
@@ -53,7 +27,7 @@ Setze in `config.js` am besten **absolute** URLs (mit https://…), z. B.:
 ## Produktdaten für Google Merchant Center
 
 Öffentlicher Feed: `https://www.ehiv3.de/google-products.xml` (RSS 2.0 / Google-Namensraum).
-Die beiden Varianten haben eigene Shoplinks mit vorausgewählter Variante.
+Die beiden Lizenzvarianten haben eigene Weiterleitungsadressen.
 Preise und Verfügbarkeit stammen aus `catalog.products[].variants` in `config.js`.
 Nach Änderungen `node tools/build-product-feed.cjs` ausführen; `node tools/build-product-feed.cjs --check` prüft den Stand.
 Die Datei wird mit der Website veröffentlicht. Google ruft die veröffentlichte Datei im im Merchant Center eingestellten Zeitplan ab.

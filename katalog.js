@@ -9,6 +9,10 @@
   const category = page.searchParams.get('kategorie') || '';
   if (slug.test(product)) shop.pathname = '/produkt/' + product + '/';
   else shop.searchParams.set('kategorie', slug.test(category) ? category : 'alle');
+  const license = page.searchParams.get('attribute_lizenz');
+  if (product === 'ehive-one' && ['Ohne evcc-Lizenz', 'Mit evcc-Lizenz'].includes(license)) {
+    shop.searchParams.set('attribute_lizenz', license);
+  }
   fallback.querySelector('a').href = shop.href;
   shop.searchParams.set('eh_katalog', '1');
 

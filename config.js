@@ -42,7 +42,7 @@ window.EHIVE_SHOP_CONFIG = {
     // Where PayPal should send buyers back to your site.
     // For the PayPal-hosted cart, "Continue shopping" uses shopping_url.
     urls: {
-      shopping_url: "https://www.ehiv3.de/shop.html",
+      shopping_url: "https://www.ehiv3.de/katalog.html",
       return_url: "https://www.ehiv3.de/success.html",
       cancel_return_url: "https://www.ehiv3.de/cancel.html"
     },
