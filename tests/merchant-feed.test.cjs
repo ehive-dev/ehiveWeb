@@ -58,30 +58,28 @@ test('Product offers and visible catalog links match both license options and pr
     assert.equal(link.split('</a>')[0].toLowerCase(), `${license.toLowerCase()} evcc-lizenz für ${v.price} €`);
   }
 });
-test('Google feed and every offer agree on DE shipping and the 5 to 14 day delivery range', () => {
+test('Product offers and feed agree on DE shipping; no stale delivery-time overrides', () => {
   const feed = buildFeed();
   const shippingBlocks = [...feed.matchAll(/<g:shipping>([\s\S]*?)<\/g:shipping>/g)].map(m => m[1]);
   assert.equal(shippingBlocks.length, 2);
-  const offers = productGroup().hasVariant.map(p => p.offers);
-  for (const offer of offers) {
+  for (const offer of productGroup().hasVariant.map(p => p.offers)) {
     const shipping = offer.shippingDetails;
     assert.equal(shipping.shippingDestination.addressCountry, 'DE');
     assert.equal(Number(shipping.shippingRate.value), 6.9);
-    const {handlingTime: h, transitTime: t} = shipping.deliveryTime;
-    assert.equal(h.minValue + t.minValue, 5);
-    assert.equal(h.maxValue + t.maxValue, 14);
-    assert.equal(h.unitCode, 'DAY');
-    assert.equal(t.unitCode, 'DAY');
+    assert.equal(shipping.shippingSettingsLink, 'https://ehive-shop.de/versand-und-lieferung/');
+    assert.equal(shipping.deliveryTime, undefined);
     for (const block of shippingBlocks) {
-      for (const [key,value] of Object.entries({min_handling_time:h.minValue,max_handling_time:h.maxValue,min_transit_time:t.minValue,max_transit_time:t.maxValue})) {
-        assert(block.includes(`<g:${key}>${value}</g:${key}>`));
-      }
+      assert.match(block, /<g:country>DE<\/g:country>/);
+      assert.match(block, /<g:price>6\.90 EUR<\/g:price>/);
+      assert.doesNotMatch(block, /<(?:g:)?(?:min|max)_(?:handling|transit)_time>/);
     }
     assert.equal(offer.hasMerchantReturnPolicy.merchantReturnDays, 30);
     assert.equal(offer.hasMerchantReturnPolicy.applicableCountry, 'DE');
   }
-  assert.match(read('ehive-one.html'), /in der Regel 5, maximal 14 Werktage/);
+  assert.match(read('ehive-one.html'), /bis zu 11 Werktage ab Bestellung/);
+  assert.doesNotMatch(read('ehive-one.html'), /maximal 14 Werktage/);
 });
+
 test('30-day withdrawal window also covers split deliveries while refund and return shipment remain 14 days', () => {
   const html = read('widerruf.html');
   assert.equal(data('widerruf.html').hasMerchantReturnPolicy.merchantReturnDays, 30);

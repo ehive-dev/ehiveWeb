@@ -33,7 +33,7 @@
       "mainEntityOfPage": "https://www.ehiv3.de/hems-vergleich.html",
       "image": "https://www.ehiv3.de/img/kundeninstallation-ehive-one.webp",
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "inLanguage": "de-DE",
       "author": {
         "@type": "Organization",
@@ -84,7 +84,7 @@
   </div></section>
   <article class="container article-body">
     <div class="answer-box"><strong>Was macht ein gutes HEMS aus?</strong> Ein Energiemanager muss deine konkrete Wallbox, den Wechselrichter, Speicher und gegebenenfalls die Wärmepumpe nicht nur erkennen, sondern die gewünschten Funktionen auch steuern können. Vergleiche deshalb Modellkompatibilität, Betrieb ohne Internet, §14a-Anbindung, Installation, Softwarepflege und Gesamtkosten – nicht nur den Anschaffungspreis.</div>
-    <p class="hems-jumps"><a href="#vergleich">Systemvergleich</a><a href="#kosten">Kosten</a><a href="#checkliste">Kaufcheckliste</a></p>
+    <p class="hems-jumps"><a href="#vergleich">Systemvergleich</a><a href="#evcc-geraete">evcc-Hardware</a><a href="#kosten">Kosten</a><a href="#checkliste">Kaufcheckliste</a></p>
     <h2 id="vergleich">Drei HEMS-Ansätze im Vergleich</h2>
     <p>eHive One ist eine fertig vorbereitete, offene Hutschienen-Plattform mit evcc. Alternativ kann evcc auf eigener Hardware laufen oder ein Hersteller-HEMS in Betracht kommen. Die Angaben zu den beiden anderen Ansätzen sind Auswahlkriterien, keine Aussagen über jedes einzelne Produkt.</p>
     <div class="comparison-wrap" role="region" aria-label="HEMS-Systeme im Vergleich" tabindex="0"><table class="comparison-table"><thead><tr><th scope="col">Kriterium</th><th scope="col">eHive One</th><th scope="col">evcc im Selbstbau</th><th scope="col">Hersteller-HEMS</th></tr></thead><tbody>
@@ -98,6 +98,20 @@
     </tbody></table></div>
     <p><a href="ehive-one.html">Technische Daten des eHive One im Detail</a> · <a href="evcc-hardware.html">evcc-Hardware im Vergleich</a> · <a href="https://hems-finder.org/">HEMS Finder: weitere am Markt verfügbare Systeme</a></p>
     <figure class="hems-photo"><img src="img/kundeninstallation-ehive-one.webp" width="1448" height="1086" alt="Kompakter eHive One im Schaltschrank einer Kundenanlage" loading="lazy" decoding="async"><figcaption>Beispiel einer fest montierten Energiemanagement-Hardware. Platzbedarf, Versorgung und Schnittstellen gehören in jeden Vergleich.</figcaption></figure>
+    <h2 id="evcc-geraete">eHive One, Awatt HEMS PRO und Soluxion HEMS Plus im Vergleich</h2>
+    <p>Alle drei Geräte werden in der offiziellen evcc-Hardwaredokumentation beschrieben. Wer ein HEMS mit evcc für den Zählerschrank sucht, sollte insbesondere die Stromversorgung, die Steuerbox-Anbindung und die zusätzlich benötigten Anschlüsse vergleichen. Die folgende Übersicht ist kein Labortest und bewertet keine pauschale Überlegenheit.</p>
+    <div class="comparison-wrap" role="region" aria-label="Drei evcc-Hardwareplattformen im Vergleich" tabindex="0"><table class="comparison-table">
+      <thead><tr><th scope="col">Merkmal</th><th scope="col">eHive One</th><th scope="col">Awatt HEMS PRO</th><th scope="col">Soluxion HEMS Plus</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Software</th><td>evcc, SmartHub und weitere Apps</td><td>evcc</td><td>evcc und Soluxion-Dienste</td></tr>
+        <tr><th scope="row">Montage</th><td>Hutschiene</td><td>Hutschiene</td><td>Hutschiene</td></tr>
+        <tr><th scope="row">Versorgung</th><td>12–30 V DC oder PoE, auch redundant</td><td>230 V AC</td><td>5 V DC</td></tr>
+        <tr><th scope="row">Netzbetreiber-Anbindung laut evcc</th><td>eHive One: HTTP-Integration für externe Begrenzung</td><td>FNN-Schaltkontakte oder EEBus</td><td>FNN-Schaltkontakte (MQTT) oder EEBus</td></tr>
+        <tr><th scope="row">Dokumentation</th><td><a href="https://docs.evcc.io/de/installation/hardware/ehive-one/">eHive One</a></td><td><a href="https://docs.evcc.io/de/installation/hardware/awatt-hems-pro/">Awatt HEMS PRO</a></td><td><a href="https://docs.evcc.io/de/installation/hardware/soluxion-hems-plus/">Soluxion HEMS Plus</a></td></tr>
+      </tbody>
+    </table></div>
+    <p>Für eHive One sind darüber hinaus eine integrierte USV und eine erweiterbare lokale App-Plattform dokumentiert. Bei den anderen Geräten gelten die jeweils aktuellen Herstellerangaben. Ob eine konkrete Anlage netzorientiert gesteuert werden kann, ist durch den Fachbetrieb zu prüfen; die Art der Schnittstelle allein ist kein Nachweis.</p>
+    <p>Quellen: <a href="https://docs.evcc.io/de/external-limit/">evcc – externe Begrenzung und Integrationen</a> · <a href="https://hems-finder.org/hems/125/ehive-one">eHive One im HEMS Finder</a> · <a href="ehive-one.html#technische-daten">eHive One technische Daten</a>.</p>
     <h2>HEMS für PV, Wallbox und Wärmepumpe: entscheidend sind die Funktionen</h2>
     <p>Bei einer bestehenden PV-Anlage mit mehreren Herstellern lohnt sich die Prüfung der exakten Modellnummern. Ein auslesbarer Wechselrichter unterstützt nicht automatisch die aktive Batterie- oder Einspeisesteuerung. Eine Wärmepumpe, die mit SG Ready geschaltet werden kann, ist nicht zwangsläufig für alle Anforderungen der netzorientierten Leistungsreduzierung geeignet.</p>
     <p>Welche Funktionen für die jeweilige Anlage zur Verfügung stehen, findest du in der <a href="kompatibilitaet.html">Gerätekompatibilitätsliste</a>. Für ein offenes System ist zudem wichtig, ob neue Geräte später ergänzt werden können, ohne die restliche Anlage auszutauschen.</p>
@@ -112,7 +126,7 @@
     <h2>Wann lohnt sich ein HEMS mit evcc?</h2>
     <p>Wenn mehrere kompatible Geräte gemeinsam genutzt werden sollen und ein lokal betriebenes, erweiterbares System gefragt ist, ist evcc eine geeignete Option. eHive One richtet sich an Anwender und Fachbetriebe, die dafür eine vorbereitete Hardwareplattform statt eines eigenen Linux-Aufbaus wünschen. Wer bereits einen geeigneten Server betreibt und die technische Betreuung selbst übernimmt, kann evcc auch darauf installieren.</p>
     <div class="hems-actions"><a class="btn primary" href="ehive-one.html">eHive One ansehen</a><a class="btn" href="evcc-hems.html">HEMS mit evcc verstehen</a><a class="btn" href="kompatibilitaet.html">Geräte prüfen</a></div>
-    <p class="fineprint">Stand: 27. Dezember 2026. Dieser Vergleich ist ein Kaufratgeber des Herstellers eHive, kein unabhängiger Produkttest. Produktmerkmale: <a href="https://docs.evcc.io/de/installation/hardware/ehive-one/">offizielle evcc-Hardwaredokumentation</a>, <a href="https://ehive-dev.github.io/doc/">eHive-Handbuch</a>.</p>
+    <p class="fineprint">Stand: 29. Dezember 2026. Dieser Vergleich ist ein Kaufratgeber des Herstellers eHive, kein unabhängiger Produkttest. Produktmerkmale: <a href="https://docs.evcc.io/de/installation/hardware/ehive-one/">offizielle evcc-Hardwaredokumentation</a>, <a href="https://ehive-dev.github.io/doc/">eHive-Handbuch</a>.</p>
   </article>
 </main>
 <div data-include="footer"></div>

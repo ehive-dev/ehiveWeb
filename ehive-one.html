@@ -42,7 +42,8 @@
       "description": "Hutschienen-PC für lokales Energiemanagement mit SmartHub, Ethernet, PoE und RS485. Beide Ausführungen verwenden dieselbe Hardware.",
       "brand": {
         "@type": "Brand",
-        "name": "eHive"
+        "name": "eHive",
+        "@id": "https://www.ehiv3.de/#brand"
       },
       "productGroupID": "EHIVE-ONE",
       "image": [
@@ -63,7 +64,8 @@
           "mpn": "EHIVE-ONE-BASE",
           "brand": {
             "@type": "Brand",
-            "name": "eHive"
+            "name": "eHive",
+            "@id": "https://www.ehiv3.de/#brand"
           },
           "additionalProperty": {
             "@type": "PropertyValue",
@@ -98,21 +100,7 @@
                 "value": "6.90",
                 "currency": "EUR"
               },
-              "deliveryTime": {
-                "@type": "ShippingDeliveryTime",
-                "handlingTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 4,
-                  "maxValue": 12,
-                  "unitCode": "DAY"
-                },
-                "transitTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 1,
-                  "maxValue": 2,
-                  "unitCode": "DAY"
-                }
-              }
+              "shippingSettingsLink": "https://ehive-shop.de/versand-und-lieferung/"
             },
             "hasMerchantReturnPolicy": {
               "@type": "MerchantReturnPolicy",
@@ -129,7 +117,14 @@
               "@type": "Organization",
               "name": "eHive"
             }
-          }
+          },
+          "manufacturer": {
+            "@id": "https://www.ehiv3.de/#organization"
+          },
+          "isVariantOf": {
+            "@id": "https://www.ehiv3.de/ehive-one.html#product"
+          },
+          "url": "https://ehive-shop.de/produkt/ehive-one/?attribute_lizenz=Ohne%20evcc-Lizenz"
         },
         {
           "@type": "Product",
@@ -140,7 +135,8 @@
           "mpn": "EHIVE-ONE-EVCC",
           "brand": {
             "@type": "Brand",
-            "name": "eHive"
+            "name": "eHive",
+            "@id": "https://www.ehiv3.de/#brand"
           },
           "additionalProperty": {
             "@type": "PropertyValue",
@@ -175,21 +171,7 @@
                 "value": "6.90",
                 "currency": "EUR"
               },
-              "deliveryTime": {
-                "@type": "ShippingDeliveryTime",
-                "handlingTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 4,
-                  "maxValue": 12,
-                  "unitCode": "DAY"
-                },
-                "transitTime": {
-                  "@type": "QuantitativeValue",
-                  "minValue": 1,
-                  "maxValue": 2,
-                  "unitCode": "DAY"
-                }
-              }
+              "shippingSettingsLink": "https://ehive-shop.de/versand-und-lieferung/"
             },
             "hasMerchantReturnPolicy": {
               "@type": "MerchantReturnPolicy",
@@ -206,7 +188,33 @@
               "@type": "Organization",
               "name": "eHive"
             }
-          }
+          },
+          "manufacturer": {
+            "@id": "https://www.ehiv3.de/#organization"
+          },
+          "isVariantOf": {
+            "@id": "https://www.ehiv3.de/ehive-one.html#product"
+          },
+          "url": "https://ehive-shop.de/produkt/ehive-one/?attribute_lizenz=Mit%20evcc-Lizenz"
+        }
+      ],
+      "manufacturer": {
+        "@type": "Organization",
+        "@id": "https://www.ehiv3.de/#organization",
+        "name": "eHive",
+        "url": "https://www.ehiv3.de/"
+      },
+      "url": "https://www.ehiv3.de/ehive-one.html",
+      "subjectOf": [
+        {
+          "@type": "WebPage",
+          "url": "https://docs.evcc.io/de/installation/hardware/ehive-one/",
+          "name": "eHive One – offizielle evcc-Hardwaredokumentation"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://hems-finder.org/hems/125/ehive-one",
+          "name": "eHive One – HEMS Finder"
         }
       ]
     },
@@ -505,6 +513,7 @@
     <div class="container narrow">
       <h2>Was ist eHive One?</h2>
       <p>eHive One ist ein Home Energy Management System (HEMS) für lokales Energiemanagement mit evcc auf der Hutschiene. Es führt Energieflüsse, Ladepunkte und Automatisierungen zentral zusammen und ist für den dauerhaften Einbau im Schaltschrank ausgelegt. Die angeschlossenen Geräte bleiben herstellerübergreifend kombinierbar, Steuerung und Betriebsdaten liegen im lokalen Netzwerk. Wie ein <a href="evcc-hems.html">HEMS mit evcc</a> funktioniert, erklären wir im Grundlagenratgeber. Der Ratgeber <a href="evcc-hardware.html">evcc Hardware: selbst bauen oder fertig kaufen?</a> hilft bei der Auswahl. <a href="hems-vergleich.html">HEMS im Vergleich</a>.</p>
+      <p>Zur technischen Einordnung findest du eHive One auch in der <a href="https://docs.evcc.io/de/installation/hardware/ehive-one/">offiziellen evcc-Hardwaredokumentation</a> und im <a href="https://hems-finder.org/hems/125/ehive-one">HEMS Finder</a>. Für ein bestehendes System kannst du <a href="kompatibilitaet.html">die Gerätekompatibilität prüfen</a>; für Installateure gibt es <a href="fachbetriebe.html">Informationen zur Anlagenbetreuung und Fernwartung</a>.</p>
       <p><strong>§14a EnWG:</strong> eHive One hat eine dokumentierte evcc-Integration für kontaktbasierte externe Begrenzung. Welche Wallboxen und weiteren Verbraucher sich tatsächlich dimmen lassen, hängt von der Anlage ab. <a href="hems-14a-enwg.html">HEMS und §14a EnWG: Steuerbox, evcc und Funktionsprüfung</a>.</p>
     </div>
   </section>
@@ -541,13 +550,13 @@
           <thead><tr><th>Merkmal</th><th>eHive One</th><th>Hersteller-HEMS</th></tr></thead>
           <tbody>
             <tr><th>Montage</th><td>Hutschiene</td><td>modellabhängig</td></tr>
-            <tr><th>Geräteauswahl</th><td>herstellerübergreifend</td><td>oft Hersteller-Ökosystem</td></tr>
+            <tr><th>Geräteauswahl</th><td>herstellerübergreifend</td><td>Kompatibilität je nach Modell und Software</td></tr>
             <tr><th>Einrichtung</th><td>SmartHub &amp; QR-Setup</td><td>Installateur/App</td></tr>
-            <tr><th>Datenhaltung</th><td>lokal</td><td>häufig Cloud-Anteil</td></tr>
+            <tr><th>Datenhaltung</th><td>lokal</td><td>lokale und externe Funktionen je nach Anbieter</td></tr>
             <tr><th>RS485 / Digitaleingang</th><td>integriert</td><td>modellabhängig</td></tr>
-            <tr><th>USV</th><td>integriert</td><td>häufig nicht vorhanden</td></tr>
-            <tr><th>Stromversorgung</th><td>redundant über PoE und 12–30&nbsp;V DC</td><td>häufig nicht vorhanden</td></tr>
-            <tr><th>Systemspeicher</th><td>Hochwertiger SLC-Speicher</td><td>gewöhnliche SD-Karte</td></tr>
+            <tr><th>USV</th><td>integriert</td><td>je nach Modell oder externem Zubehör</td></tr>
+            <tr><th>Stromversorgung</th><td>redundant über PoE und 12–30&nbsp;V DC</td><td>Spannung und Redundanz je nach Modell</td></tr>
+            <tr><th>Systemspeicher</th><td>SLC-Speicher</td><td>Speichertyp und Datensicherung beim jeweiligen Modell prüfen</td></tr>
           </tbody>
         </table>
       </div>
@@ -591,7 +600,7 @@
       <details><summary>Kann ich eHive One von unterwegs erreichen?</summary><p>Ein optionaler, abgesicherter Fernzugriff kann eingerichtet werden. Die lokale Bedienoberfläche sollte dabei nicht ungeschützt direkt aus dem Internet erreichbar gemacht werden. <a href="https://ehive-dev.github.io/doc/software/tunnel-manager/" target="_blank" rel="noopener noreferrer">Tunnel Manager in der Dokumentation</a>.</p></details>
       <details><summary>Kann eHive One neben evcc weitere Anwendungen ausführen?</summary><p>Der SmartHub ist für zusätzliche Anwendungen und Erweiterungen ausgelegt. Dazu können – abhängig von Softwarestand und Konfiguration – beispielsweise ioManager, wattRadar oder chargeLedger gehören. <a href="app-store.html">Apps für eHive One ansehen</a>. <a href="https://ehive-dev.github.io/doc/software/other-apps/" target="_blank" rel="noopener noreferrer">Weitere Apps und Dienste in der Dokumentation</a>.</p></details>
       <details><summary>Was ist der Unterschied zwischen den Varianten mit und ohne evcc-Lizenz?</summary><p>Beide Varianten verwenden dieselbe eHive-One-Hardware. Bei der Variante mit evcc ist die im Shop ausgewiesene evcc-Lizenz enthalten. Mehr zur <a href="evcc-ohne-sponsortoken.html">Variante ohne mitgekauften Sponsortoken</a>. Preise und Lieferumfang findest du im <a href="/katalog.html">Shop</a>. <a href="https://ehive-dev.github.io/doc/evcc-lizenz/" target="_blank" rel="noopener noreferrer">Hinweise zur evcc-Lizenz in der Dokumentation</a>.</p></details>
-      <details><summary>Was kostet der Versand und wie lange dauert die Lieferung?</summary><p id="versand-und-lieferzeit">Ein einzelnes eHive One versenden wir innerhalb Deutschlands mit DPD für 6,90 €. Die Zustellung dauert ab Bestellung in der Regel 5, maximal 14 Werktage.</p></details>
+      <details><summary>Was kostet der Versand und wie lange dauert die Lieferung?</summary><p id="versand-und-lieferzeit">Für ein einzelnes eHive One beträgt der Versand innerhalb Deutschlands 6,90 €. Die Lieferzeit beträgt bis zu 11 Werktage ab Bestellung. Die aktuellen <a href="https://ehive-shop.de/versand-und-lieferung/">Versand- und Lieferbedingungen</a> findest du im Shop.</p></details>
       <details><summary>Wie erhalte ich Updates?</summary><p>System- und App-Aktualisierungen werden über die dafür vorgesehenen Funktionen des SmartHub verwaltet. Vor wichtigen Änderungen empfiehlt sich ein Blick in die Dokumentation und die jeweiligen Versionshinweise. <a href="https://ehive-dev.github.io/doc/maintenance/updates/" target="_blank" rel="noopener noreferrer">Update-Anleitung öffnen</a>.</p></details>
       <details><summary>Wie funktionieren USB-Backup und Recovery?</summary><p>Ab SmartHub 1.1.6 kann im Bereich <strong>System-Backup</strong> ein portables Backup auf einem vorbereiteten USB-Stick erstellt und per Prüfsumme kontrolliert werden. Ein passender Stick kann außerdem für wöchentliche Sicherungen verwendet werden, ohne eingesteckten Stick wird der Lauf einfach übersprungen. Eine automatische Voll-Wiederherstellung ist derzeit noch nicht freigegeben. Ein Restore nach Gerätetausch wird mit dem geprüften Backup durch Service oder Installateur durchgeführt. Backups können Zugangsdaten und Tokens enthalten und müssen deshalb sicher aufbewahrt werden. <a href="https://ehive-dev.github.io/doc/maintenance/backup-restore/" target="_blank" rel="noopener noreferrer">Anleitung zu Backup und Wiederherstellung</a>.</p></details>
       <details><summary>Kann ich einen USB-Massenspeicher am eHive One verwenden?</summary><p>Ja. Ein vorbereiteter USB-Stick oder USB-Massenspeicher kann – abhängig vom SmartHub-Stand – für Systembackups, Konfigurationsaustausch, Statusdateien und Diagnose-Logs verwendet werden. Empfohlen wird ein vertrauenswürdiger Datenträger mit FAT32 oder exFAT. Da die Vorbereitung und Datenträgerbezeichnung vom verwendeten Arbeitsablauf abhängen, sollte die jeweils aktuelle Anleitung befolgt werden. Das Vorbereiten eines Datenträgers kann vorhandene Daten löschen, wichtige Dateien deshalb vorher sichern. <a href="https://ehive-dev.github.io/doc/software/usb-konfiguration/" target="_blank" rel="noopener noreferrer">USB-Konfiguration ansehen</a>.</p></details>

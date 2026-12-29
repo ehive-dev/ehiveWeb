@@ -32,7 +32,7 @@ Preise und Verfügbarkeit stammen aus `catalog.products[].variants` in `config.j
 Nach Änderungen `node tools/build-product-feed.cjs` ausführen; `node tools/build-product-feed.cjs --check` prüft den Stand.
 Die Datei wird mit der Website veröffentlicht. Google ruft die veröffentlichte Datei im im Merchant Center eingestellten Zeitplan ab.
 Der Abruf bei Google aktualisiert die Datei nicht selbst: Preis- und Bestandsänderungen müssen im Katalog gepflegt, neu generiert und veröffentlicht werden.
-Versand und Rückgabebedingungen werden im Merchant Center konfiguriert und müssen zum Shop passen.
+Versand und Rückgabebedingungen werden im Merchant Center konfiguriert und müssen zum Shop passen. Laut öffentlicher WooCommerce-Versandseite (geprüft am 29.12.2026) kostet der Einzelversand innerhalb Deutschlands 6,90 EUR und die Lieferung dauert bis zu 11 Werktage. Der statische Feed enthält deshalb keine unbestätigten Bearbeitungs- und Transportzeit-Overrides; die entsprechenden Werte im Merchant Center müssen separat anhand des tatsächlichen Fulfillment-Ablaufs bestätigt werden. Quelle: https://ehive-shop.de/versand-und-lieferung/.
 
 ### Hersteller-Artikelnummern (MPN)
 

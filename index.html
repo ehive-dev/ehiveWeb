@@ -18,23 +18,52 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
 
   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "name": "eHive",
+      "url": "https://www.ehiv3.de/",
+      "logo": "https://www.ehiv3.de/img/eHiveWhite.png",
+      "email": "kontakt@ehiv3.de",
+      "@id": "https://www.ehiv3.de/#organization",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://www.ehiv3.de/#brand",
+        "name": "eHive"
+      },
+      "contactPoint": [
         {
-          "@type": "Organization",
-          "name": "eHive",
-          "url": "https://www.ehiv3.de/",
-          "logo": "https://www.ehiv3.de/img/eHiveWhite.png",
-          "email": "mailto:kontakt@ehiv3.de"
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "support@ehiv3.de",
+          "availableLanguage": [
+            "de"
+          ]
         },
         {
-          "@type": "WebSite",
-          "name": "eHive",
-          "url": "https://www.ehiv3.de/"
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "b2b@ehiv3.de",
+          "availableLanguage": [
+            "de"
+          ]
         }
       ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "eHive",
+      "url": "https://www.ehiv3.de/",
+      "@id": "https://www.ehiv3.de/#website",
+      "publisher": {
+        "@id": "https://www.ehiv3.de/#organization"
+      },
+      "inLanguage": "de-DE"
     }
+  ]
+}
   </script>
   <link rel="alternate" type="application/rss+xml" title="eHive News" href="https://www.ehiv3.de/news-feed.xml">
 <link rel="preload" as="image" href="img/home-energy-hero-v9-bmw-1671.webp" imagesrcset="img/home-energy-hero-v9-bmw-1671.webp 1671w, img/home-energy-hero-v9-bmw-3342.webp 3342w" imagesizes="(max-width: 532px) 533px, (max-width: 999px) 100vw, (min-width: 1540px) 1120px, calc(100vw - 420px)"><link rel="stylesheet" href="homepage.css?v=261228-kompatibilitaet"><link rel="stylesheet" href="system-reports.css?v=20261203-shop"><link rel="stylesheet" href="homepage-reference.css?v=20261203-hausformat"><script src="homepage.js?v=20261203-ehive-einstieg" defer></script><link rel="stylesheet" href="/rahmen.css?v=20261219-count">

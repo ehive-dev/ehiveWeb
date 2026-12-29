@@ -66,15 +66,14 @@ function buildFeed(catalog = readCatalog()) {
     };
     if (!variant.mpn) throw new Error(`Missing manufacturer article number: ${variant.id}`);
     // Manufacturer-assigned MPNs; no GTIN is assigned to these products.
+    // Delivery is up to 11 business days according to the current WooCommerce shipping page.
+    // Handling and carrier transit are configured separately in Merchant Center;
+    // don't publish obsolete or unverified per-product overrides.
     const shipping = [
       '      <g:shipping>',
       '        <g:country>DE</g:country>',
       '        <g:service>DPD Standard</g:service>',
       '        <g:price>6.90 EUR</g:price>',
-      '        <g:min_handling_time>4</g:min_handling_time>',
-      '        <g:max_handling_time>12</g:max_handling_time>',
-      '        <g:min_transit_time>1</g:min_transit_time>',
-      '        <g:max_transit_time>2</g:max_transit_time>',
       '      </g:shipping>'
     ].join('\n');
     const attributes = Object.entries(fields).map(([k,v]) =>
