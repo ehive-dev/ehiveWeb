@@ -1,0 +1,35 @@
+.finder{padding-block:52px 80px}
+.finder h1{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:14px}
+.finder h2{font-size:1.55rem;margin:32px 0 16px}
+.finder p+p,.finder h3+p{margin-top:10px}
+#lookup{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-top:28px}
+#lookup label{font-size:.92rem;font-weight:650}
+#lookup label:first-child{flex:1}
+#lookup input,#lookup select{display:block;width:100%;height:52px;margin-top:6px;border:1px solid #87959b;border-radius:7px;background:white;color:var(--ink);font-weight:400;font-family:inherit;font-size:16px;padding:0 12px}
+#lookup+.fine-print{margin-top:10px}
+.results{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}
+#entries:empty{display:none}
+#entries:empty+#mapBox{grid-column:1/-1}
+#entries article{padding:20px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere;margin-bottom:12px}
+#entries article:focus{outline:2px solid var(--orange)}
+#entries a,#entries button,#choices button{display:inline-block;font:inherit;color:var(--orange-dark);text-decoration:underline;border:none;background:none;padding:9px 14px 5px 0}
+#mapBox{position:sticky;top:104px;isolation:isolate;border-radius:14px;overflow:hidden;background:radial-gradient(circle,#d2dedf 1px,transparent 1.5px) 0 0/18px 18px,var(--pale);display:grid;place-items:center;min-height:380px}
+#mapInfo{text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;width:min(380px,90%);padding:24px}
+#mapInfo p{margin:12px 0 18px}
+#tiles{position:absolute;inset:0;touch-action:none;cursor:grab}
+#tiles img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}
+#controls,.credit,#mapError{position:absolute;background:white}
+#controls{top:12px;left:12px;border-radius:6px}
+#controls button{font-size:18px;background:none;border:none;min-width:42px;height:44px;color:var(--navy)}
+.credit{right:0;bottom:0;padding:2px 6px;font-size:12px}
+#mapError{bottom:25px;font-size:14px}
+.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:3px solid white;color:white;background:var(--navy);box-shadow:0 2px 6px #0005;font-weight:bold;width:38px;height:38px}
+.pin.origin{background:var(--orange);width:18px;height:18px;pointer-events:none}
+@media(max-width:780px){
+.finder{padding-block:30px}
+#lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#lookup .button{padding:10px;font-size:14px}
+.results{grid-template-columns:minmax(0,1fr)}
+#mapBox{position:relative;top:auto;min-height:330px}
+#mapBox:has(#tiles:not([hidden])){grid-row:1}
+}
