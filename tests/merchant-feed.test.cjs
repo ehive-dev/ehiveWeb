@@ -135,3 +135,10 @@ test('All six images are accessible from the product gallery and listed separate
   }
   for (const file of new Set(files)) assert.ok(fs.statSync(path.join(root,file)).size > 1000,file);
 });
+
+test('AGB and product page state the same delivery limit for Germany', () => {
+  for (const page of ['agb.html', 'ehive-one.html']) {
+    assert.match(read(page), /bis zu 11 Werktage ab Bestellung/);
+    assert.doesNotMatch(read(page), /bis zu 14 Werktage ab Bestellung/);
+  }
+});
