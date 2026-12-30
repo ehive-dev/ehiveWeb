@@ -21,6 +21,7 @@ test('The public dealer notice is accessible without session or device data', ()
 test('Dealer declaration, transfer, termination, retention and older firmware are distinct', () => {
   for (const phrase of ['fünf Minuten','geschlossener Fernwartung','Abnahme','Verbindung löschen',
     '24 Stunden','20 Einträge','1.2.0','Zeitserver','Cloudflare','evcc.cloud','IONOS',
+    'offene Zuordnungsanfrage','keine Kennung','nicht an das Händlerportal gesendet',
     'Ich habe die Datenschutzhinweise gelesen und den Kunden vorab über die Datenübertragung für diese Anlage informiert.',
     'separate Freigabe','Art. 6','widersprechen']) {
     assert.ok(html.toLowerCase().includes(phrase.toLowerCase()),phrase);
