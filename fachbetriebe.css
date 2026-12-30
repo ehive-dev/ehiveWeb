@@ -33,3 +33,6 @@ main { padding-top: var(--header-h, 76px); }
   .partner-split, .partner-benefits { grid-template-columns: 1fr; }
   .partner-benefits { gap: 20px; }
 }
+
+.partner-data{color:#f3f6f7;margin-top:24px;line-height:1.6}
+.partner-data a{display:block;color:#ffbf91;text-decoration:underline;text-underline-offset:3px;margin-top:8px;overflow-wrap:anywhere}
