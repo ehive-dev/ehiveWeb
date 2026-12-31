@@ -60,12 +60,10 @@ test('Product links use the embedded catalog and advertised prices match the var
   const variants = readCatalog().products.find(p => p.id === 'ehive-one').variants;
   for (const v of variants) {
     const price = v.price.toLocaleString('de-DE') + ' €';
-    for (const file of ['ehive-one.html','evcc-hardware.html']) assert.ok(read(file).includes(price),file);
+    assert.ok(read('ehive-one.html').includes(price),price);
   }
   const link = 'href="/katalog.html?artikel=ehive-one"';
   assert.ok(read('ehive-one.html').includes(link + '>Varianten ab 369 € vergleichen</a>'));
-  const first = read('evcc-hardware.html').indexOf(link);
-  assert.ok(first >= 0 && first < read('evcc-hardware.html').indexOf('id="vergleich"'));
   for (const name of fs.readdirSync(path.resolve(__dirname, '..')).filter(n => n.endsWith('.html'))) {
     assert.doesNotMatch(read(name), /<a [^>]*href="(?:https:\/\/ehive-shop\.de\/produkt\/|\/?shop\.html)/i, name);
   }
@@ -228,10 +226,10 @@ test('HEMS guide is indexable and linked from the strongest existing landing pag
   const guide=read('evcc-hems.html');
   assert.match(guide, /<h1>evcc als HEMS:/);
   assert.match(guide, /Home Energy Management System/);
-  for (const file of ['index.html','partials/header.html','ehive-one.html','evcc-hardware.html','kompatibilitaet.html','evcc.html','wissen.html','news.html','pv-ueberschussladen-evcc.html','evcc-ohne-cloud.html']) {
+  for (const file of ['index.html','partials/header.html','ehive-one.html','kompatibilitaet.html','evcc.html','wissen.html','news.html','pv-ueberschussladen-evcc.html','evcc-ohne-cloud.html']) {
     assert.ok(read(file).includes('href="evcc-hems.html"'),file);
   }
-  for(const file of ['ehive-one.html','evcc-hardware.html','kompatibilitaet.html','fachbetriebe.html','video-inbetriebnahme.html','video-evcc-geraete.html']) {
+  for(const file of ['ehive-one.html','kompatibilitaet.html','fachbetriebe.html','video-inbetriebnahme.html','video-evcc-geraete.html']) {
     assert.ok(guide.includes('href="'+file+'"'),file);
   }
   assert.ok(guide.includes('href="/katalog.html?artikel=ehive-one"'));
@@ -239,7 +237,7 @@ test('HEMS guide is indexable and linked from the strongest existing landing pag
 
 
 test('HEMS topic cluster is crawlable, intent-specific and has static inbound links', () => {
-  const guides = ['hems-14a-enwg.html','hems-vergleich.html'];
+  const guides = ['hems-14a-enwg.html'];
   for (const name of guides) {
     const page = read(name);
     assert.ok(sitemap.includes('<loc>'+origin+name+'</loc>'),name);
@@ -260,8 +258,6 @@ test('HEMS topic cluster is crawlable, intent-specific and has static inbound li
   assert.match(guide, /https:\/\/www\.bundesnetzagentur\.de\//);
   assert.match(guide, /EEBUS-Zertifizierung.*nicht zugesichert/i);
   assert.ok(read('regulatorik-energiemanagement.html').includes('href="hems-14a-enwg.html"'));
-  assert.match(read(guides[1]), /<h1>HEMS Vergleich:/);
-  assert.match(read(guides[1]), /kein unabhängiger Produkttest/);
 });
 
 test('Reported legacy product 404 is a targeted redirect, not a duplicate sitemap URL', () => {

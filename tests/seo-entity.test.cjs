@@ -25,14 +25,13 @@ test('Website and product variants share stable entity identifiers, prices and d
   }
   assert.equal(new Set(group.hasVariant.map(v=>v.mpn)).size,2);
 });
-test('Named hardware comparison links to official sources and distinguishes documented facts from a test', () => {
-  const guide=read('hems-vergleich.html');
-  for(const id of ['ehive-one','awatt-hems-pro','soluxion-hems-plus']) {
-    assert.ok(guide.includes('https://docs.evcc.io/de/installation/hardware/'+id+'/'));
+test('Retired guides are absent from Pages, navigation and sitemap', () => {
+  const sources = [...fs.readdirSync(root).filter(n => n.endsWith('.html')),
+    'partials/header.html', 'partials/footer.html', 'sitemap.xml'];
+  for (const file of ['hems-vergleich.html', 'evcc-hardware.html']) {
+    assert.ok(!fs.existsSync(path.join(root, file)), file);
+    for (const source of sources) assert.ok(!read(source).includes(file), source+' -> '+file);
   }
-  assert.match(guide,/kein Labortest/);
-  assert.match(guide,/id="evcc-geraete"/);
-  assert.match(guide,/href="#evcc-geraete"/);
 });
 test('Updated cloud and optimization guides explain data dependency and use self-canonical URLs', () => {
   const cloud=read('evcc-ohne-cloud.html');
