@@ -1,5 +1,23 @@
 window.EHIVE_NEWS = [
   {
+    "date": "2026-12-31",
+    "dateLabel": "31. Dezember 2026",
+    "title": "Fernwartung mit eHive One in 60 Sekunden erklärt",
+    "excerpt": "Wie kommt der Fachbetrieb aus der Ferne auf den eHive One? Das Video zeigt den Weg von der Inbetriebnahme bis zur Freigabe in evcc.",
+    href: "https://www.ehiv3.de/news-fernwartung-video.html",
+    linkedinApproved: true,
+    linkedinApprovedAt: "2026-12-31T14:33:27.349Z",
+    linkedinApprovalHash: "bdd2a495eb33dac4c3fb26ccf5504f56c2cb6cd94cf29c4133d343abf953a5cb",
+    "linkedinText": "Fernwartung mit eHive One in 60 Sekunden erklärt\n\nIhr fragt den Zugriff im B2B-Dashboard an. Eure Kunden entscheiden in evcc, ob und wie lange ihr auf die Anlage zugreifen dürft. Im Video zeigen wir den Ablauf mit einer Freigabe für eine Stunde.\n\nhttps://www.ehiv3.de/news-fernwartung-video.html\n\n#eHiveOne #Fernwartung #evcc",
+    "linkedinImage": "https://www.ehiv3.de/img/videos/fernwartung.jpg",
+    "image": "img/videos/fernwartung.jpg",
+    "imageAlt": "eHive One und der Weg über das B2B-Dashboard zur Fernwartung",
+    "tags": [
+      "Fernwartung",
+      "Video"
+    ]
+  },
+  {
     "date": "2026-12-28",
     "dateLabel": "28. Dezember 2026",
     "title": "FNN-Steuerbox und eHive One: Wer ist wofür zuständig?",
