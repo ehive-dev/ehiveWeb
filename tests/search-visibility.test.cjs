@@ -251,7 +251,7 @@ test('HEMS topic cluster is crawlable, intent-specific and has static inbound li
     for (const href of [...page.matchAll(/href="([^"#:?]+\.html)(?:#[^"]*)?"/g)].map(m=>m[1])) assert.ok(fs.existsSync(path.resolve(__dirname,'..',href)),name+' -> '+href);
   }
   const guide=read(guides[0]);
-  assert.match(guide, /<h1>HEMS für §14a EnWG/);
+  assert.ok(guide.includes('<h1>§14a EnWG mit eHive One</h1>'));
   assert.match(guide, /ehive-one-fnn/);
   assert.match(guide, /ioManager ab Version 1\.1\.3/);
   assert.match(guide, /https:\/\/docs\.evcc\.io\/de\/external-limit\/ehive-one\//);
