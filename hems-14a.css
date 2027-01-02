@@ -39,3 +39,18 @@
 .fees p {margin:9px 0}
 .fees .fee-note {font-size:.92rem;color:#425962;margin-bottom:0}
 .limit-guide #modul-2 {border:0;margin:0 0 25px}
+
+.limit-page > .skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10000;
+  padding: .6rem 1rem;
+  background: white;
+  color: #07695f;
+  border-radius: 6px;
+}
+.limit-page > .skip-link:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
