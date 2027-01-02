@@ -3,74 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>HEMS mit evcc: Funktionen, Hardware &amp; Kosten | eHive</title>
-  <meta name="description" content="HEMS mit evcc für PV, Wallbox, Speicher und Wärmepumpe: lokaler Betrieb, passende Hardware, §14a EnWG, Kompatibilität und Kosten.">
+  <title>HEMS – was ist das? Energiemanagement mit evcc | eHive</title>
+  <meta name="description" content="Ein HEMS stimmt Solarstrom, Wallbox und Speicher aufeinander ab. So funktioniert die Steuerung mit evcc und eHive One im Alltag.">
   <link rel="canonical" href="https://www.ehiv3.de/evcc-hems.html">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="eHive">
-  <meta property="og:title" content="HEMS mit evcc: Funktionen, Hardware und Kosten | eHive">
-  <meta property="og:description" content="Ein HEMS mit evcc: kompatible Geräte, Hardware, Kosten, Betrieb ohne Pflicht-Cloud und §14a EnWG.">
+  <meta property="og:title" content="HEMS – was ist das? | eHive One">
+  <meta property="og:description" content="Ein HEMS stimmt Solarstrom, Wallbox und Speicher aufeinander ab. So funktioniert die Steuerung mit evcc und eHive One im Alltag.">
   <meta property="og:url" content="https://www.ehiv3.de/evcc-hems.html">
   <meta property="og:image" content="https://www.ehiv3.de/products/ehive-one.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HEMS mit evcc: Funktionen, Hardware und Kosten | eHive">
-  <meta name="twitter:description" content="Lokales Energiemanagement mit evcc, kompatible Geräte, Hardware und Netzbetreiber-Anbindung.">
+  <meta name="twitter:title" content="HEMS – was ist das? | eHive One">
+  <meta name="twitter:description" content="Ein HEMS stimmt Solarstrom, Wallbox und Speicher aufeinander ab. So funktioniert die Steuerung mit evcc und eHive One im Alltag.">
   <meta name="twitter:image" content="https://www.ehiv3.de/products/ehive-one.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/innen.css">
   <link rel="stylesheet" href="/rahmen.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"evcc als HEMS: lokales Energiemanagement für dein Zuhause","description":"Wie sich PV, Speicher, Wallbox und Wärmepumpe lokal über evcc verbinden lassen.","mainEntityOfPage":"https://www.ehiv3.de/evcc-hems.html","image":"https://www.ehiv3.de/products/ehive-one.png","datePublished":"2026-12-23","dateModified":"2027-01-01","inLanguage":"de","author":{"@type":"Organization","name":"eHive","url":"https://www.ehiv3.de/"},"publisher":{"@type":"Organization","name":"eHive","url":"https://www.ehiv3.de/"}}
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "HEMS – was ist das?",
+  "description": "Ein HEMS stimmt Solarstrom, Wallbox und Speicher aufeinander ab. So funktioniert die Steuerung mit evcc und eHive One im Alltag.",
+  "mainEntityOfPage": "https://www.ehiv3.de/evcc-hems.html",
+  "image": "https://www.ehiv3.de/products/ehive-one.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2027-01-02",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Organization",
+    "name": "eHive",
+    "url": "https://www.ehiv3.de/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "eHive",
+    "url": "https://www.ehiv3.de/"
+  }
+}
   </script>
+  <link rel="stylesheet" href="hems-guide.css">
+  <link rel="stylesheet" href="hems-14a.css?v=270102-3">
 </head>
-<body class="content-page">
+<body class="content-page hems-guide limit-page">
+<a class="skip-link" href="#inhalt">Zum Inhalt</a>
 <div data-include="header"></div>
-<main>
+<main id="inhalt">
   <section class="article-hero"><div class="container narrow">
-    <p class="eyebrow">eHive Wissen · Energiemanagement</p>
-    <h1>evcc als HEMS: lokales Energiemanagement für dein Zuhause</h1>
-    <p class="lead">Ein Home Energy Management System verbindet Photovoltaik, Batteriespeicher, Wallbox und Wärmepumpe. evcc ist der offene Softwarekern für die bedarfsgerechte Steuerung kompatibler Geräte. Mit eHive One gibt es dafür eine vorbereitete Hardwareplattform für die Hutschiene.</p>
+    <nav class="hems-breadcrumb" aria-label="Brotkrumennavigation"><a href="index.html">Startseite</a> <span aria-hidden="true">/</span> <a href="wissen.html">Wissen</a> <span aria-hidden="true">/</span> <span aria-current="page">HEMS</span></nav>
+    <h1>HEMS – was ist das?</h1>
+    <p class="lead">HEMS steht für <strong>Home Energy Management System</strong>. Es behält im Blick, wie viel Strom dein Haus gerade braucht und wie viel deine Solaranlage liefert. Bleibt Strom übrig, kann es damit zum Beispiel dein Auto laden.</p>
+    <ol class="signal" aria-label="So steuert ein HEMS den Stromverbrauch">
+      <li><svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="29" cy="17" r="9"/><path d="M29 2v3M14 17h3m24 0h3M18 6l3 3m16 0 3-3M19 30l-9 32h80l-9-32zM15 46h70M40 30l-4 32m24-32 4 32M50 62v9m-15 0h30"/></svg>
+        <div><strong>Solaranlage und Zähler</strong>Wie viel Strom ist gerade übrig?</div></li>
+      <li><span class="link-label">Messwerte</span><img src="img/ehive-one-v133-front.webp" alt="" width="90" height="84">
+        <div><strong>eHive One mit evcc</strong>Plant, wann und wie schnell dein Auto lädt.</div></li>
+      <li><span class="link-label">Steuerung</span><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="4" y="10" width="32" height="43" rx="6"/><path d="M22 18l-9 14h12l-8 13M20 53v10a8 8 0 0 0 16 0V52M50 64v6m37-6v6"/><rect x="44" y="25" width="52" height="39" rx="3"/><circle cx="64" cy="44" r="13"/><path d="M64 44q-12-10 0-10v10q12-6 8 5l-8-5q0 12-8 5l8-5M82 34h8m-8 6h8m-8 6h8"/></svg>
+        <div><strong>Wallbox und Wärmepumpe</strong>Nutzen Strom, wenn er verfügbar ist.</div></li>
+    </ol>
+    <h2 style="font-size:clamp(1.35rem,3vw,1.8rem);margin:1em 0 0;line-height:1.2">DEIN VORTEIL</h2>
+    <p class="lead">Du legst fest, wann dein Auto bereit sein soll. Das HEMS nutzt <strong>deinen Solarstrom</strong> und kann bei Bedarf <strong>günstige Tarifzeiten</strong> einplanen. Du musst dafür weder den Wetterbericht noch die Strompreise im Blick behalten.</p>
   </div></section>
-  <article class="container article-body">
-    <div class="answer-box"><strong>Kurzantwort:</strong> evcc lässt sich als lokales HEMS einsetzen. Es misst Energieflüsse, koordiniert das Laden und kann weitere Verbraucher sowie Speicher abhängig von Modell, Schnittstelle und Konfiguration einbinden. eHive One kombiniert evcc mit einer lokalen Plattform, SmartHub und geeigneten Schnittstellen für die feste Schaltschrankinstallation.</div>
-    <p><a href="ehive-one.html">eHive One entdecken</a> · <a href="kompatibilitaet.html">Kompatible Geräte prüfen</a></p>
-    <h2>Was macht ein HEMS?</h2>
-    <p>Ein HEMS nutzt Messwerte am Netzanschlusspunkt und Informationen aus den verbundenen Geräten, um Energieverbrauch und Erzeugung abzustimmen. Ziel ist, vorhandenen Solarstrom sinnvoll zu nutzen und bei geeigneter Konfiguration günstige Stromzeiten einzubeziehen. Das System ersetzt weder Schutztechnik noch die geräteeigene Sicherheitsregelung.</p>
-    <h2>Welche Geräte kann evcc verbinden?</h2>
-    <div class="comparison-wrap"><table class="comparison-table">
-      <thead><tr><th>Komponente</th><th>Mögliche Funktion</th><th>Voraussetzung</th></tr></thead>
-      <tbody>
-        <tr><th>PV und Netzanschlusspunkt</th><td>Erzeugung, Netzbezug und Einspeisung erfassen</td><td>Unterstützter Wechselrichter oder Energiezähler</td></tr>
-        <tr><th>Wallbox und E-Auto</th><td>PV-Überschussladen und Ladeplanung</td><td>Unterstützte Wallbox; Fahrzeugdaten abhängig vom Modell</td></tr>
-        <tr><th>Heimspeicher</th><td>Ladezustand erfassen und unterstützte Steuerungsmöglichkeiten nutzen</td><td>Passende Schnittstelle und freigegebene Funktionen</td></tr>
-        <tr><th>Wärmepumpe</th><td>Geeignete Verbraucher in die Energieplanung einbeziehen</td><td>Kompatible Schnittstelle, z. B. unterstützte Modbus- oder Schaltanbindung</td></tr>
-        <tr><th>Dynamischer Tarif</th><td>Verbrauch in günstige Zeitfenster planen</td><td>Tarifdaten, unterstützte Verbraucher und Internet für externe Daten</td></tr>
-      </tbody>
-    </table></div>
-    <p>Prüfe deine genaue Modellbezeichnung in der <a href="kompatibilitaet.html">evcc-Kompatibilitätsliste für Wallboxen, Wechselrichter, Speicher und Wärmepumpen</a>. „Kompatibel“ bedeutet nicht, dass jedes Gerät alle Funktionen unterstützt.</p>
-    <h2>evcc HEMS: selbst bauen oder fertig kaufen?</h2>
-    <p>Die Open-Source-Software evcc kann auf einem vorhandenen Rechner oder einem Raspberry Pi betrieben werden. Für den festen Einbau im Schaltschrank bietet eHive One eine vorbereitete Plattform mit Ethernet, RS485, Digitaleingang, 12–30 V DC oder PoE und SmartHub. Das ist besonders für Elektrofachbetriebe interessant, die eine definierte Hardwarebasis und lokale Diagnose benötigen. Die Anlage muss dennoch individuell eingerichtet werden.</p>
-    <p><a href="fachbetriebe.html">HEMS für Elektrofachbetriebe</a></p>
-    <h2>Was kostet ein HEMS mit evcc?</h2>
-    <p>Die Gesamtkosten hängen von vorhandener Hardware, Netzteil, Energiezähler, Adaptern, Installation und gegebenenfalls benötigter evcc-Lizenz ab. eHive One wird in Varianten mit und ohne evcc-Lizenz angeboten; die aktuellen Preise und den Lieferumfang findest du <a href="/katalog.html?artikel=ehive-one">direkt im Shop</a>. Ein gegebenenfalls benötigter Sponsortoken richtet sich nach den verwendeten evcc-Funktionen und Geräten.</p>
-    <h2>Funktioniert das HEMS ohne Cloud?</h2>
-    <p>Die eigentliche evcc-Steuerung und die eHive-Plattform laufen lokal. Viele Geräte können über lokale Schnittstellen angesprochen werden. Einzelne Fahrzeuge, Herstellerdienste, dynamische Tarife und Prognosen benötigen gegebenenfalls eine Internetverbindung. Mehr dazu im Ratgeber <a href="evcc-ohne-cloud.html">Energiemanagement ohne Pflicht-Cloud</a>.</p>
-    <h2>Wie arbeitet ein HEMS mit einem Optimizer?</h2>
-    <p>Ein Optimizer verbindet Prognosen für Solarertrag, Verbrauch und verfügbare Strompreise mit den Zielen für Speicher, Wallbox oder Wärmepumpe. Wichtig ist die Unterscheidung zwischen lokaler Regelung, Berechnung der Optimierung und externen Datenquellen. Ein lokal berechneter Plan ist nicht gleichbedeutend mit dauerhaft aktuellen Wetter- oder Strompreisdaten ohne Internet. Welche Funktionen lokal ausgeführt werden, hängt von der installierten Softwareversion und Konfiguration ab.</p>
-    <p><a href="news-optimizer-speicher-waermepumpe-winter.html">Praxisbeispiel mit Speicher und Wärmepumpe</a> · <a href="video-optimizer-winter.html">Optimizer im Winter erklärt</a> · <a href="evcc-ohne-cloud.html">Offline-Betrieb und Grenzen</a>.</p>
-    <h2>Wie sieht das in einer realen Anlage aus?</h2>
-    <p>In den eHive-Videoanleitungen zeigen wir anhand konkreter Geräte die Einrichtung und Prüfung der Messwerte: <a href="video-inbetriebnahme.html">eHive One in Betrieb nehmen</a> und <a href="video-evcc-geraete.html">Netzzähler, Wechselrichter, Speicher und Wallbox in evcc einrichten</a>. Weitere Beispiele findest du unter <a href="pv-ueberschussladen-evcc.html">PV-Überschussladen</a> und <a href="wallbox-waermepumpe-energiemanagement.html">Wallbox und Wärmepumpe gemeinsam steuern</a>.</p>
-    <h2>Kann evcc als HEMS §14a EnWG umsetzen?</h2>
-    <p>evcc unterstützt externe Leistungsbegrenzung. Für eHive One ist eine eigene <a href="https://docs.evcc.io/de/external-limit/ehive-one/">Integration für die kontaktbasierte Anbindung einer Steuerbox</a> dokumentiert. ioManager stellt das Signal lokal zur Verfügung; evcc verwendet die Anlagenkonfiguration zur Begrenzung geeigneter Verbraucher. Voraussetzung sind die passende Hardware, Softwareversion, Gerätekette und Prüfung durch den Fachbetrieb.</p>
-    <p><a href="hems-14a-enwg.html">HEMS für §14a EnWG mit evcc und eHive One einrichten</a> · <a href="regulatorik-energiemanagement.html">Rollen und regulatorische Grundlagen</a>.</p>
-    <h2>Welches HEMS passt zu deiner Anlage?</h2>
-    <p>Nicht jedes HEMS bietet bei jedem Gerätehersteller dieselben Steuerfunktionen. Bei der Auswahl zählen neben dem Preis die Art der Installation, lokaler Betrieb, Kompatibilität, Wartung und unterstützte Netzbetreiber-Anbindung.</p>
-    <h2>Mehr erfahren und Geräte prüfen</h2>
-    <p>Dieser Ratgeber stammt von eHive, Anbieter der eHive-One-Plattform. Weitere Informationen zur Open-Source-Software bietet die <a href="https://docs.evcc.io/de/">offizielle evcc-Dokumentation</a>. Einen herstellerübergreifenden Marktüberblick bietet der <a href="https://hems-finder.org/">HEMS Finder</a>.</p>
-    <p><a href="ehive-one.html">Technische Daten und Varianten des eHive One</a> · <a href="kompatibilitaet.html">Geräte prüfen</a> · <a href="/katalog.html?artikel=ehive-one">eHive One kaufen</a></p>
+  <article class="container limit-guide">
+    <section class="fees">
+      <p class="fee-label">Ein Beispiel aus deinem Alltag</p>
+      <h2>Die Sonne scheint. Wie viel Strom bekommt dein Auto?</h2>
+      <p>Deine Solaranlage liefert <strong>6 kW</strong>. Im Haus brauchst du gerade <strong>2 kW</strong>. Für das Auto bleiben <strong>4 kW</strong> übrig.</p>
+      <p>Jetzt schaltest du den Backofen ein. Er braucht 2 kW. Beim reinen Überschussladen senkt evcc die Ladeleistung auf <strong>2 kW</strong>. Liegt das unter der Mindestleistung deiner Wallbox oder deines Autos, pausiert der Ladevorgang.</p>
+      <a href="pv-ueberschussladen-evcc.html">Mehr zum PV-Überschussladen</a>
+    </section>
+    <section class="benefits">
+      <img src="img/kundeninstallation-ehive-one.webp" width="1448" height="1086" loading="lazy" alt="eHive One auf der Hutschiene im Verteiler einer Kundenanlage">
+      <div><h2>Was machen eHive One und evcc?</h2>
+        <p><strong>eHive One</strong> ist der Rechner im Verteiler. Er verbindet deine Geräte im Heimnetz oder über Schnittstellen wie RS485.</p>
+        <p><strong>evcc</strong> ist die Software darauf. Sie wertet die Messwerte aus und passt die Ladeleistung deiner Wallbox an.</p>
+        <a href="video-inbetriebnahme.html">Inbetriebnahme im Video ansehen</a>
+      </div>
+    </section>
+    <h2>Was brauchst du für dein HEMS?</h2>
+    <details><summary>Welche Geräte kann ich einbinden?</summary>
+      <p>Für das Überschussladen brauchst du Messwerte am Netzanschluss und eine steuerbare Wallbox. Bei Speichern und Wärmepumpen hängt es vom Modell ab, ob evcc nur Werte auslesen oder auch den Betrieb steuern kann.</p>
+      <a href="kompatibilitaet.html">Meine Geräte prüfen</a> · <a href="video-evcc-geraete.html">Geräte in evcc einrichten</a>
+    </details>
+    <details><summary>Lohnt sich ein HEMS auch ohne Solaranlage?</summary>
+      <p>Wenn sich dein Strompreis im Tagesverlauf ändert, kannst du das Laden in günstigere Stunden verschieben. Wie viel du sparst, hängt vom Tarif und davon ab, wie lange dein Auto angeschlossen bleibt.</p>
+      <a href="hems-14a-enwg.html#bayernwerk">30 kWh laden im Sommer und Winter – Beispiel mit Modul 1 und 3</a>
+    </details>
+    <details><summary>Was läuft lokal und wofür brauche ich Internet?</summary>
+      <p>evcc steuert lokal angebundene Geräte im Heimnetz. Ein lokal berechneter Plan ist nicht gleichbedeutend mit aktuellen Wetter- und Preisdaten. Dafür und für manche Fahrzeugdienste brauchst du Internet.</p>
+      <a href="evcc-ohne-cloud.html">Mehr zum Betrieb ohne Cloud</a>
+    </details>
+    <details><summary>Was kostet ein HEMS mit evcc?</summary>
+      <p>Du kannst evcc auf einem eigenen Rechner installieren oder eHive One mit oder ohne evcc-Lizenz wählen. Plane je nach Anlage auch Zähler, Netzteil, Adapter und die Installation durch den Fachbetrieb ein. Manche Geräte erfordern einen evcc-Sponsortoken.</p>
+      <a href="/katalog.html?artikel=ehive-one">Varianten und Preise ansehen</a>
+    </details>
+    <details><summary>Wie funktioniert die Steuerung nach § 14a EnWG?</summary>
+      <p>Die FNN-Steuerbox übermittelt die Vorgabe des Netzbetreibers. eHive One kann sie über einen Schaltkontakt oder EEBUS empfangen und mit evcc den Netzbezug der eingebundenen Geräte begrenzen.</p>
+      <a href="hems-14a-enwg.html">§14a EnWG mit eHive One</a> · <a href="https://docs.evcc.io/de/external-limit/ehive-one/">Kontaktanbindung in evcc</a>
+    </details>
+    <div class="hems-actions"><a class="btn primary" href="ehive-one.html">eHive One ansehen</a><a class="btn" href="fachbetriebe.html">Für Fachbetriebe</a></div>
+    <p class="fineprint">Stand 2. Januar 2027 · Ratgeber von eHive · <a href="https://docs.evcc.io/de/">evcc-Dokumentation</a> · <a href="https://hems-finder.org/">HEMS Finder</a></p>
   </article>
 </main>
 <div data-include="footer"></div>
 <script src="config.js"></script><script src="script.js?v=20261202-layout"></script>
-</body></html>
+</body>
+</html>

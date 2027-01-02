@@ -224,7 +224,10 @@ test('Catalog offers a single manual retry, preserves the destination and clears
 test('HEMS guide is indexable and linked from the strongest existing landing pages', () => {
   assert.ok(sitemap.includes('<loc>'+origin+'evcc-hems.html</loc>'));
   const guide=read('evcc-hems.html');
-  assert.match(guide, /<h1>evcc als HEMS:/);
+  assert.ok(guide.includes('<h1>HEMS – was ist das?</h1>'));
+  for (const file of ['index.html','partials/header.html','partials/footer.html']) {
+    assert.match(read(file), /href="evcc-hems.html">(?:<strong>)?HEMS – was ist das\?/);
+  }
   assert.match(guide, /Home Energy Management System/);
   for (const file of ['index.html','partials/header.html','ehive-one.html','kompatibilitaet.html','evcc.html','wissen.html','news.html','pv-ueberschussladen-evcc.html','evcc-ohne-cloud.html']) {
     assert.ok(read(file).includes('href="evcc-hems.html"'),file);
