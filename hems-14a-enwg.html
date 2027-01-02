@@ -117,16 +117,25 @@
         <p><strong>Mehr Spielraum mit Solarstrom.</strong> Die Vorgabe gilt für den Netzbezug. Mit passenden Messwerten kann evcc zusätzlichen PV-Strom zum Laden nutzen.</p>
       </div>
     </section>
+    <section id="steuerbox" style="margin-bottom:28px">
+      <h2>Was ist eine FNN-Steuerbox?</h2>
+      <p>Die FNN-Steuerbox empfängt über das Smart-Meter-Gateway die Vorgaben des Netzbetreibers. Sie gibt das Signal direkt an ein Gerät oder an ein Energiemanagementsystem wie eHive One weiter.</p>
+      <details id="geraete"><summary>Welche Geräte können gesteuert werden?</summary>
+        <p>Unter § 14a EnWG fallen unter bestimmten Voraussetzungen private Wallboxen, Wärmepumpen, Klimaanlagen und Batteriespeicher beim Laden aus dem Netz. Für die meisten Neuanlagen seit dem 1. Januar 2024 liegt die Schwelle bei mehr als 4,2 kW Netzanschlussleistung. Für mehrere Wärmepumpen oder Klimaanlagen gelten besondere Regeln.</p>
+        <p>Für eHive One zählt, welche Funktionen evcc beim konkreten Modell steuern kann. Bei einer Wallbox muss sich etwa der Ladestrom regeln lassen. Bei einer Wärmepumpe ist SG Ready allein kein Nachweis für eine stufenweise Leistungsbegrenzung.</p>
+        <a href="kompatibilitaet.html">Gerätekompatibilität prüfen</a>
+      </details>
+      <details><summary>Warum setzen Netzbetreiber Steuerboxen ein?</summary>
+        <p>Wenn abends viele Autos gleichzeitig laden und Wärmepumpen laufen, kann ein Ortsnetz an seine Grenze kommen. Droht eine Überlastung, kann der Netzbetreiber den Netzbezug der betroffenen Geräte vorübergehend begrenzen. Licht, Kühlschrank und andere Haushaltsgeräte laufen wie gewohnt weiter.</p>
+        <p>Die Tarifzeiten von Modul 3 stehen dagegen im Voraus fest. Sie geben dir einen finanziellen Anreiz, das Laden zu verschieben. Ein Hochtarif löst keine Dimmung aus.</p>
+      </details>
+    </section>
     <h2 id="einrichtung">Was passiert beim Dimmen?</h2>
     <ol class="sequence">
       <li><strong>Signal erkennen.</strong> Die Steuerbox schaltet W4. ioManager meldet den Kontaktzustand lokal per HTTP an evcc.</li>
-      <li><strong>Leistung anpassen.</strong> evcc berücksichtigt die hinterlegte Grenze für die eingebundenen Verbraucher. Die Wallbox lädt zum Beispiel langsamer. Der normale Haushaltsstrom bleibt unberührt.</li>
+      <li><strong>Leistung anpassen.</strong> evcc berücksichtigt die hinterlegte Grenze für die eingebundenen Verbraucher. Die Wallbox lädt zum Beispiel langsamer.</li>
       <li><strong>Freigabe übernehmen.</strong> Sobald die Steuerbox die Begrenzung aufhebt, gelten wieder die normalen Lade- und Leistungsregeln.</li>
     </ol>
-    <details id="geraete"><summary>Welche Geräte lassen sich regeln?</summary>
-      <p>Bei einer Wallbox muss evcc die Ladeleistung ändern können. Eine Wärmepumpe benötigt eine unterstützte Regelung. SG Ready allein reicht als Nachweis nicht aus. Beim Speicher geht es um das Laden aus dem Netz.</p>
-      <a href="kompatibilitaet.html">Gerätekompatibilität prüfen</a>
-    </details>
     <details id="pruefung"><summary>Was prüft der Fachbetrieb bei der Inbetriebnahme?</summary>
       <p>Für die evcc-Vorlage <code>ehive-one-fnn</code> ist ioManager ab Version 1.1.3 erforderlich. Der Fachbetrieb ordnet W4 dem passenden Eingang (DI1 oder DI2) zu und hinterlegt die für die Anlage geltende Leistungsgrenze.</p>
       <p>Beim Funktionstest prüft er den Kontaktwechsel im ioManager, die aktive Grenze in evcc und den gemessenen Netzbezug. Anschließend testet er die Freigabe.</p>
