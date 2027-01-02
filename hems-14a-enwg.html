@@ -72,7 +72,7 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="hems-14a.css?v=270102-2">
+<link rel="stylesheet" href="hems-14a.css?v=270102-3">
 </head>
 <body class="content-page hems-guide limit-page">
 <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -82,22 +82,22 @@
     <nav class="hems-breadcrumb" aria-label="Brotkrumennavigation"><a href="index.html">Startseite</a> <span aria-hidden="true">/</span> <a href="wissen.html">Wissen</a> <span aria-hidden="true">/</span> <span aria-current="page">§14a EnWG</span></nav>
     <h1>§14a EnWG mit eHive One</h1>
     <p class="lead">Bei einem Netzengpass darf dein Netzbetreiber nach § 14a EnWG den Netzbezug steuerbarer Geräte <strong>vorübergehend begrenzen</strong>. Damit du davon im Alltag möglichst wenig merkst, passt <strong>eHive One</strong> zum Beispiel die Ladeleistung deiner Wallbox automatisch an.</p>
+    <ol class="signal" aria-label="Signalweg von der FNN-Steuerbox zu den Geräten">
+      <li><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="6" width="52" height="68" rx="4"/><path d="M14 19h52M14 61h52M24 11v3m8-3v3m8-3v3m8-3v3m8-3v3M24 66v3m8-3v3m8-3v3m8-3v3m8-3v3"/><circle cx="27" cy="40" r="3"/><circle cx="53" cy="40" r="3"/><path d="M30 39l19-11M18 40h6m32 0h6"/></svg>
+        <div><strong>FNN-Steuerbox</strong>Signal des Netzbetreibers</div></li>
+      <li><span class="link-label">EEBUS oder Kontakte</span><img src="img/ehive-one-v133-front.webp" alt="" width="90" height="84">
+        <div><strong>eHive One</strong>Regelt die Leistung mit evcc</div></li>
+      <li><span class="link-label">Steuerung</span><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="4" y="10" width="32" height="43" rx="6"/><path d="M22 18l-9 14h12l-8 13M20 53v10a8 8 0 0 0 16 0V52M50 64v6m37-6v6"/><rect x="44" y="25" width="52" height="39" rx="3"/><circle cx="64" cy="44" r="13"/><path d="M64 44q-12-10 0-10v10q12-6 8 5l-8-5q0 12-8 5l8-5M82 34h8m-8 6h8m-8 6h8"/></svg>
+        <div><strong>Steuerbare Verbraucher (SteuVE)</strong>Wallbox, Wärmepumpe oder Speicher</div></li>
+    </ol>
     <h2 style="font-size:clamp(1.35rem,3vw,1.8rem);margin:1em 0 0;line-height:1.2">DEIN VORTEIL</h2>
     <p class="lead">Mit <strong>Modul 1</strong> erhältst du einen <strong>jährlichen Rabatt auf das Netzentgelt</strong> – auch wenn der Netzbetreiber nie eingreift. Mit <strong>Modul 3</strong> kannst du zusätzlich sparen. Hinterlegst du die Tarifzeiten, plant eHive One das Laden bevorzugt für die günstigsten Stunden vor deiner Abfahrt.</p>
   </div></section>
   <article class="container limit-guide">
     <h2 id="signalweg">Wie funktioniert das technisch?</h2>
-    <p>Der Fachbetrieb verbindet die FNN-Steuerbox mit eHive One über einen <strong>Schaltkontakt</strong> oder bei kompatibler Ausstattung über <strong>EEBUS</strong>. Nach der Inbetriebnahme passt eHive One die Leistung der eingebundenen Geräte automatisch an. Du musst nichts umstellen.</p>
-    <ol class="signal" aria-label="Signalweg von der FNN-Steuerbox zu den Geräten">
-      <li><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="6" width="52" height="68" rx="4"/><path d="M14 19h52M14 61h52M24 11v3m8-3v3m8-3v3m8-3v3m8-3v3M24 66v3m8-3v3m8-3v3m8-3v3m8-3v3"/><circle cx="27" cy="40" r="3"/><circle cx="53" cy="40" r="3"/><path d="M30 39l19-11M18 40h6m32 0h6"/></svg>
-        <div><strong>FNN-Steuerbox</strong>Übermittelt die Vorgabe</div></li>
-      <li><img src="img/ehive-one-v133-front.webp" alt="" width="90" height="84">
-        <div><strong>eHive One mit evcc</strong>Erkennt das Signal und regelt die Leistung</div></li>
-      <li><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="4" y="10" width="32" height="43" rx="6"/><path d="M22 18l-9 14h12l-8 13M20 53v10a8 8 0 0 0 16 0V52M50 64v6m37-6v6"/><rect x="44" y="25" width="52" height="39" rx="3"/><circle cx="64" cy="44" r="13"/><path d="M64 44q-12-10 0-10v10q12-6 8 5l-8-5q0 12-8 5l8-5M82 34h8m-8 6h8m-8 6h8"/></svg>
-        <div><strong>Steuerbare Geräte</strong>Wallbox, Wärmepumpe oder Speicher</div></li>
-    </ol>
+    <p>Der Fachbetrieb verbindet die FNN-Steuerbox mit eHive One über einen <strong>Schaltkontakt</strong> oder über <strong>EEBUS</strong>. Nach der Inbetriebnahme passt eHive One die Leistung der eingebundenen Geräte automatisch an. Du musst nichts umstellen.</p>
     <div class="paths">
-      <div><h3>Schaltkontakt W4</h3>Ein potentialfreier Kontakt meldet dem Digitaleingang, ob die Begrenzung aktiv ist. Der Leistungswert ist in evcc hinterlegt.</div>
+      <div><h3>Schaltkontakt W4</h3>Ein potentialfreier Kontakt meldet dem Digitaleingang, ob die Begrenzung aktiv ist. Der Leistungswert wird in den Einstellungen hinterlegt.</div>
       <div><h3>EEBUS</h3>Die Steuerbox kann den Grenzwert digital übermitteln. Ob sie dafür direkt mit eHive One kommunizieren kann, muss der Fachbetrieb vorab prüfen.</div>
     </div>
     <h2 id="mindestleistung">Wie viel Leistung bleibt dir beim Dimmen?</h2>
@@ -107,7 +107,6 @@
       <p>Das Beispiel gilt für eine private Wallbox und eine steuerbare Wärmepumpe mit höchstens 11 kW elektrischer Netzanschlussleistung einschließlich Zusatzheizung. Für größere Wärmepumpen gilt eine andere Berechnung.</p>
     </details>
     <details><summary>Wie lange darf der Netzbetreiber dimmen?</summary>
-      <p>Bei einem konkreten Netzengpass gibt es keine feste Stundengrenze. Sobald die Gefahr vorüber ist, muss der Netzbetreiber die Begrenzung aufheben.</p>
       <p>Nur für die vorbeugende Steuerung in der Übergangszeit gilt ein Maximum von <strong>zwei Stunden pro Tag</strong>. Diese Übergangsregel gilt im betroffenen Netzbereich höchstens 24 Monate ab dem ersten vorbeugenden Eingriff.</p>
     </details>
     <details><summary>Wie oft wird bei dir gedimmt?</summary>
@@ -118,8 +117,20 @@
       <h2 id="netzentgelte">Pauschale sichern und günstiger laden</h2>
       <p><strong>Modul 1</strong> senkt dein Netzentgelt um einen jährlichen Pauschalbetrag. Ein zusätzlicher Zähler ist dafür nicht nötig.</p>
       <p><strong>Modul 3</strong> ergänzt die Pauschale um Niedrig-, Standard- und Hochtarif. Wie viel du zusätzlich sparst, hängt davon ab, wann du Strom aus dem Netz beziehst.</p>
-      <p><strong>Ladeplanung mit eHive One.</strong> Du steckst das Auto abends an und wählst 80 % bis 7 Uhr als Ladeziel. Sind die Tarifzeiten deines Netzbetreibers in evcc hinterlegt, bevorzugt der Ladeplaner die günstigsten Stunden bis zur Abfahrt. Das funktioniert auch mit einem festen Strompreis.</p>
-      <p class="fee-note">Modul 3 setzt Modul 1 und ein intelligentes Messsystem voraus. Bei einem gemeinsamen Zähler gelten die Tarifzeiten auch für den Haushaltsstrom. Dadurch können Mehrkosten entstehen.</p>
+      <p><strong>Ladeplanung mit eHive One.</strong> Du steckst das Auto abends an und wählst 80 % bis 7 Uhr als Ladeziel. Hast du deine Tarifzeiten hinterlegt, dann bevorzugt der Ladeplaner die günstigsten Stunden bis zur Abfahrt. Das funktioniert auch mit einem festen Strompreis.</p>
+      <p class="fee-note">Modul 3 setzt Modul 1 und ein intelligentes Messsystem voraus. Bei einem gemeinsamen Zähler gelten die Tarifzeiten auch für den Haushaltsstrom.</p>
+    </section>
+    <section class="tariff-film" id="bayernwerk" aria-labelledby="octopus-go">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="videos/octopus-go-bayernwerk.jpg" src="videos/octopus-go-bayernwerk.mp4" aria-labelledby="octopus-go">
+        <track kind="captions" src="videos/octopus-go-bayernwerk.de.vtt" srclang="de" label="Deutsch">
+        <a href="videos/octopus-go-bayernwerk.mp4">Video als MP4 öffnen</a>
+      </video>
+      <div>
+        <h2 id="octopus-go">Octopus Go bei Bayernwerk Netz</h2>
+        <p>Im Juli 2026 kosten 30 kWh in unserem Beispiel mit <strong>Modul 3</strong> abends 12,04 €, mittags 8,98 € und nachts <strong>6,00 €</strong>.</p>
+        <p>Im Dezember sinkt der Abendpreis auf 10,50 €. Die <strong>jährliche Pauschale aus Modul 1</strong> kommt in beiden Fällen dazu.</p>
+        <a href="video-octopus-go-bayernwerk.html">Rechenbeispiel und Videotext ansehen</a>
+      </div>
     </section>
     <details id="steuerbox-rabatt"><summary>Bekomme ich den Rabatt aus Modul 1 auch ohne eingebaute Steuerbox?</summary>
       <p><strong>Ja, auch während du auf den Einbau wartest.</strong> Voraussetzung ist, dass deine Anlage für § 14a angemeldet ist, die Steuerung vereinbart wurde und du den Einbau der nötigen Mess- und Steuertechnik beauftragt hast. Die technische Vorbereitung allein reicht nicht aus. Ob der Netzbetreiber tatsächlich dimmt, spielt für den Rabatt keine Rolle.</p>
@@ -150,19 +161,13 @@
         <p>Die Tarifzeiten von Modul 3 stehen dagegen im Voraus fest. Sie geben dir einen finanziellen Anreiz, das Laden zu verschieben. Ein Hochtarif löst keine Dimmung aus.</p>
       </details>
     </section>
-    <h2 id="einrichtung">Was passiert beim Dimmen?</h2>
-    <ol class="sequence">
-      <li><strong>Signal erkennen.</strong> Bei der Kontaktlösung schaltet die Steuerbox W4. ioManager meldet den Kontaktzustand lokal per HTTP an evcc.</li>
-      <li><strong>Leistung anpassen.</strong> evcc berücksichtigt die hinterlegte Grenze für die eingebundenen Verbraucher. Die Wallbox lädt zum Beispiel langsamer.</li>
-      <li><strong>Freigabe übernehmen.</strong> Sobald die Steuerbox die Begrenzung aufhebt, gelten wieder die normalen Lade- und Leistungsregeln.</li>
-    </ol>
     <details id="pruefung"><summary>Was prüft der Fachbetrieb bei der Inbetriebnahme?</summary>
       <p>Für die evcc-Vorlage <code>ehive-one-fnn</code> ist ioManager ab Version 1.1.3 erforderlich. Der Fachbetrieb ordnet W4 dem passenden Eingang (DI1 oder DI2) zu und hinterlegt die für die Anlage geltende Leistungsgrenze.</p>
       <p>Beim Funktionstest prüft er den Kontaktwechsel im ioManager, die aktive Grenze in evcc und den gemessenen Netzbezug. Anschließend testet er die Freigabe.</p>
       <a href="news-fnn-steuerbox-ehive-one.html">Wer stellt die FNN-Steuerbox bereit?</a>
     </details>
     <details><summary>Wann kommt EEBUS infrage?</summary>
-      <p>Steuerbox und Energiemanagement müssen die passenden Rollen für die digitale Begrenzung des Strombezugs unterstützen. Die gezeigte Kontaktlösung braucht dafür kein EEBUS. Eine EEBUS-Zertifizierung von eHive One wird nicht zugesichert.</p>
+      <p>Steuerbox und Energiemanagement müssen die passenden Rollen für die digitale Begrenzung des Strombezugs unterstützen. Die gezeigte Kontaktlösung braucht dafür kein EEBUS.</p>
       <a href="regulatorik-energiemanagement.html">§ 14a EnWG und § 9 EEG unterscheiden</a>
     </details>
     <div class="hems-actions"><a class="btn primary" href="ehive-one.html">eHive One ansehen</a><a class="btn" href="fachbetriebe.html">Für Fachbetriebe</a></div>

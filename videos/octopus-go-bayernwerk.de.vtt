@@ -1,296 +1,115 @@
 WEBVTT
 
-1
-00:00:00.650 --> 00:00:05.689
-Heute sprechen wir über Octopus Go im
-Netzgebiet von Bayernwerk Netz.
+00:00:00.000 --> 00:00:02.100
+Es ist sieben Uhr abends.
 
-2
-00:00:06.211 --> 00:00:10.600
-Wir zeigen euch, wie Modul eins und
-Modul drei zusammenwirken
+00:00:02.150 --> 00:00:03.440
+Wir kommen nach Hause,
 
-3
-00:00:10.936 --> 00:00:14.477
-und wie der Optimizer günstige
-Ladezeiten findet.
+00:00:03.490 --> 00:00:08.563
+stecken das Auto an und brauchen
+bis morgen früh noch 30 kWh.
 
-4
-00:00:15.527 --> 00:00:20.044
-Bei Octopus Go gilt der günstigere
-Arbeitspreis von Mitternacht
+00:00:08.613 --> 00:00:11.367
+Gleich losladen oder lieber warten?
 
-5
-00:00:20.334 --> 00:00:24.571
-bis fünf Uhr für den gesamten Verbrauch
-am selben Zähler.
+00:00:11.417 --> 00:00:14.506
+Schauen wir mal, wie
+der eHive One das plant.
 
-6
-00:00:25.280 --> 00:00:27.845
-Die Preise stehen in eurem Vertrag.
+00:00:14.556 --> 00:00:17.556
+Wir nehmen Octopus Go
+im Netzgebiet von Bayernwerk Netz
 
-7
-00:00:28.895 --> 00:00:32.830
-Modul eins bringt eine jährliche
-Entlastung beim Netzentgelt,
+00:00:17.606 --> 00:00:22.036
+und rechnen mit Beispielpreisen
+aus dem Juli 2026.
 
-8
-00:00:33.156 --> 00:00:36.627
-etwa für eine angemeldete steuerbare
-Wallbox.
+00:00:22.086 --> 00:00:25.947
+Laden wir gleich, kostet
+uns das gut zwölf Euro.
 
-9
-00:00:37.254 --> 00:00:41.852
-Bei Bayernwerk sind das im Jahr
-zweitausendsechsundzwanzig rund
+00:00:25.997 --> 00:00:29.007
+Warten wir bis Mitternacht,
+zahlen wir nur sechs.
 
-10
-00:00:41.933 --> 00:00:44.197
-hundertzweiundzwanzig Euro brutto.
+00:00:29.057 --> 00:00:31.487
+Gleiches Auto, gleiche Strecke.
 
-11
-00:00:44.708 --> 00:00:48.075
-Die Uhrzeit der Ladung spielt dafür
-keine Rolle.
+00:00:31.537 --> 00:00:33.987
+Woher kommen die sechs Euro Unterschied?
 
-12
-00:00:49.125 --> 00:00:53.385
-Mit einem intelligenten Messsystem
-könnt ihr Modul drei ergänzen.
+00:00:34.037 --> 00:00:36.036
+Da spielen zwei Dinge zusammen.
 
-13
-00:00:54.012 --> 00:00:58.726
-Dann gilt am Zählpunkt je nach Uhrzeit
-ein anderes Netzentgelt.
+00:00:36.086 --> 00:00:40.644
+Bei Octopus Go ist der Strom von Mitternacht
+bis fünf Uhr morgens günstiger.
 
-14
-00:00:59.062 --> 00:01:00.781
-Klärt mit eurem Lieferanten,
+00:00:40.694 --> 00:00:44.324
+Und mit Modul 3 ändert
+sich auch das Netzentgelt.
 
-15
-00:01:00.955 --> 00:01:03.904
-ab wann die Kombination bei euch
-abgerechnet wird.
+00:00:44.374 --> 00:00:47.672
+Das ist bei Bayernwerk im Juli
+abends besonders hoch.
 
-16
-00:01:04.954 --> 00:01:10.202
-Was bringt Modul drei zusätzlich? Mit
-Modul eins allein kostet
+00:00:47.722 --> 00:00:49.152
+Jetzt wird’s spannend.
 
-17
-00:01:10.237 --> 00:01:15.031
-der Netzanteil bei Bayernwerk rund um
-die Uhr fünf Komma sechs
+00:00:49.202 --> 00:00:52.787
+Stellen wir uns vor, das Auto
+steht schon mittags zu Hause.
 
-18
-00:01:15.124 --> 00:01:19.815
-zwei Cent pro Kilowattstunde. Für
-dreißig Kilowattstunden sind
+00:00:52.837 --> 00:00:56.695
+Zwischen zehn und fünfzehn Uhr
+ist das Netz am günstigsten.
 
-19
-00:01:19.838 --> 00:01:25.329
-das rund ein Euro und neunundsechzig
-Cent. Mit Modul drei bleibt
+00:00:56.745 --> 00:01:00.374
+Trotzdem kostet uns die Ladung
+knapp neun Euro.
 
-20
-00:01:25.353 --> 00:01:29.254
-der Betrag im Winter gleich. Im Sommer
-spart ihr mittags,
+00:01:00.424 --> 00:01:01.384
+Warum?
 
-21
-00:01:29.590 --> 00:01:33.085
-abends wird es teurer. Die
-Jahresgutschrift
+00:01:01.434 --> 00:01:04.302
+Weil wir mittags noch
+den höheren Strompreis zahlen.
 
-22
-00:01:33.375 --> 00:01:36.905
-aus Modul eins bekommt ihr in beiden
-Fällen.
+00:01:04.352 --> 00:01:05.756
+Und im Dezember?
 
-23
-00:01:37.905 --> 00:01:42.305
-Nehmen wir dieselbe Ladung und schauen
-zuerst nur auf den Netzanteil.
+00:01:05.806 --> 00:01:08.567
+Da bleibt das Netzentgelt
+den ganzen Tag gleich.
 
-24
-00:01:42.758 --> 00:01:47.030
-Im Dezember kosten dreißig
-Kilowattstunden rund einen Euro
+00:01:08.617 --> 00:01:11.007
+Abends zahlen wir dann 10,50 Euro,
 
-25
-00:01:47.344 --> 00:01:51.152
-neunundsechzig an Netzentgelt. Um zwei
-Uhr nachts,
+00:01:11.057 --> 00:01:12.886
+nachts weiterhin sechs.
 
-26
-00:01:51.523 --> 00:01:55.807
-mittags um zwölf und abends um sieben
-ist der Betrag gleich.
+00:01:12.936 --> 00:01:15.126
+Die jährliche Pauschale aus Modul 1
 
-27
-00:01:56.857 --> 00:02:00.735
-Im Juli kostet der Netzanteil für
-dieselbe Ladung mittags nur
+00:01:15.176 --> 00:01:17.759
+bleibt uns in beiden
+Jahreszeiten erhalten.
 
-28
-00:02:00.781 --> 00:02:05.251
-siebzehn Cent. Abends sind es drei Euro
-dreiundzwanzig.
+00:01:17.809 --> 00:01:20.219
+Müssen wir dafür jeden Abend nachrechnen?
 
-29
-00:02:05.703 --> 00:02:10.371
-Der Winter ist also abends günstiger,
-mittags ist der Sommer günstiger.
+00:01:20.269 --> 00:01:21.159
+Nein.
 
-30
-00:02:10.893 --> 00:02:13.157
-Nachts gilt in beiden der Standardsatz.
+00:01:21.209 --> 00:01:24.089
+Wir hinterlegen
+die Tarifzeiten im eHive One
 
-31
-00:02:14.207 --> 00:02:17.922
-Warum lohnt sich die Nacht im Winter
-trotzdem? Der Unterschied
+00:01:24.139 --> 00:01:27.577
+und sagen ihm, wann wir
+wie viel Ladung brauchen.
 
-32
-00:02:18.259 --> 00:02:22.752
-kommt von Octopus Go. Mit unseren
-Beispielpreisen kostet die
-
-33
-00:02:22.798 --> 00:02:27.825
-ganze Ladung nachts sechs Euro und
-tagsüber zehn Euro fünfzig.
-
-34
-00:02:28.348 --> 00:02:31.877
-In beiden Beträgen stecken dieselben
-Netzentgelte.
-
-35
-00:02:32.927 --> 00:02:36.015
-Ein Sommertag im Netzgebiet von
-Bayernwerk.
-
-36
-00:02:36.468 --> 00:02:40.670
-Von zehn bis fünfzehn Uhr ist das Netz
-besonders günstig.
-
-37
-00:02:40.996 --> 00:02:44.908
-Von siebzehn bis zweiundzwanzig Uhr
-gilt der hohe Satz.
-
-38
-00:02:45.338 --> 00:02:47.567
-Nachts gilt der Standardsatz.
-
-39
-00:02:48.617 --> 00:02:52.170
-Für unseren Vergleich nehmen wir
-zwanzig Cent nachts und
-
-40
-00:02:52.204 --> 00:02:57.208
-fünfunddreißig Cent tagsüber an. Beide
-Preise enthalten schon
-
-41
-00:02:57.417 --> 00:03:01.527
-das normale Netzentgelt. Deshalb
-rechnen wir nur
-
-42
-00:03:01.574 --> 00:03:04.523
-die Differenz zur jeweiligen Tarifstufe
-ein.
-
-43
-00:03:05.573 --> 00:03:10.914
-Das Ergebnis: nachts zwanzig Cent,
-mittags knapp dreißig und
-
-44
-00:03:10.995 --> 00:03:14.176
-abends gut vierzig Cent pro
-Kilowattstunde.
-
-45
-00:03:14.757 --> 00:03:18.147
-Für dreißig Kilowattstunden an der
-Wallbox sind das
-
-46
-00:03:18.217 --> 00:03:22.512
-nachts sechs Euro. Abends wären es gut
-zwölf Euro.
-
-47
-00:03:23.562 --> 00:03:28.276
-Genau diese Gesamtpreise braucht der
-Optimizer als Preisverlauf.
-
-48
-00:03:28.996 --> 00:03:33.279
-Zusammen mit Solarprognose und
-erwartetem Verbrauch entsteht
-
-49
-00:03:33.314 --> 00:03:37.111
-daraus der Plan. Ist mittags eigener
-Solarstrom übrig,
-
-50
-00:03:37.401 --> 00:03:39.920
-kann das die Entscheidung fürs Auto
-wieder ändern.
-
-51
-00:03:40.970 --> 00:03:43.896
-Auch die Wärmepumpe hat zeitlichen
-Spielraum.
-
-52
-00:03:44.349 --> 00:03:48.284
-Wenn das Haus die Wärme hält, kann sie
-vor der teuren Abendphase
-
-53
-00:03:48.621 --> 00:03:52.905
-den Estrich erwärmen. Für die Planung
-zählen dabei auch
-
-54
-00:03:52.963 --> 00:03:56.423
-die Außentemperatur und der gewünschte
-Wohnkomfort.
-
-55
-00:03:57.473 --> 00:04:02.801
-Die Zeitfenster stehen im Voraus fest.
-Von Januar bis März und
-
-56
-00:04:02.848 --> 00:04:06.888
-von Oktober bis Dezember gilt bei
-Bayernwerk rund um die Uhr
-
-57
-00:04:07.109 --> 00:04:11.857
-der Standardsatz. Von April bis
-September wird das Netz mittags
-
-58
-00:04:11.927 --> 00:04:16.501
-günstiger und abends teurer. Octopus Go
-bleibt in
-
-59
-00:04:16.571 --> 00:04:20.530
-beiden Fällen nachts von null bis fünf
-Uhr günstig.
-
-60
-00:04:21.580 --> 00:04:25.806
-eHive One. Energiemanagement für euer
-Zuhause.
+00:01:27.627 --> 00:01:31.921
+Dann können wir das Auto einfach
+anstecken und den Abend genießen.

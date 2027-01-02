@@ -4,12 +4,6 @@
 .limit-page .article-hero .lead {max-width:82ch;margin:12px 0 0;font-size:1.08rem}
 .limit-guide {padding-block:24px 60px;line-height:1.6}
 .limit-guide h2 {font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.22;margin:0 0 16px}
-.limit-guide .signal {display:grid;grid-template-columns:repeat(3,1fr);background:#eff8f6;padding:22px 0;margin:0;list-style:none;border-radius:16px}
-.signal li {position:relative;text-align:center;padding:0 24px;color:#425962;font-size:.95rem;line-height:1.4;text-wrap:balance}
-.signal strong {display:block;color:#103d3c;font-size:1.12rem;margin-bottom:3px}
-.signal img,.signal svg {height:84px;width:100px;object-fit:contain;display:block;margin:0 auto 10px}
-.signal svg {stroke:#08766d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.signal li+li:before {content:"";position:absolute;left:0;top:42px;width:clamp(40px,7vw,80px);height:14px;background:#088178;clip-path:polygon(0 42%,80% 42%,80% 0,100% 50%,80% 100%,80% 58%,0 58%);transform:translate(-50%,-50%)}
 .paths,.benefits {display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:24px 0 38px}
 .paths h3 {margin:0 0 4px;color:#07695f;font-size:1.15rem}
 .benefits {align-items:center;border-top:1px solid var(--border);padding-top:32px;grid-template-columns:2fr 3fr}
@@ -25,12 +19,7 @@
 @media(max-width:700px){
  .limit-page main .article-hero,.limit-guide {padding-block:16px}
  .limit-page .article-hero .container,.limit-page .limit-guide {width:90%;padding-inline:0}
- .limit-guide .signal,.paths,.benefits {grid-template-columns:1fr;gap:16px}
- .limit-guide .signal {gap:30px;padding:16px 12px}
- .signal li {display:flex;align-items:center;gap:12px;text-align:left;padding:0;font-size:.89rem}
- .signal strong {font-size:1rem}
- .signal svg,.signal img {flex:0 0 58px;width:58px;height:56px;margin:0}
- .signal li+li:before {top:-15px;left:29px;transform:translate(-50%,-50%) rotate(90deg);width:22px;height:10px}
+ .paths,.benefits {grid-template-columns:1fr;gap:16px}
  .benefits img {order:1}
  .paths,.benefits {margin:20px 0 28px}
 }
@@ -54,3 +43,64 @@
   clip-path: inset(50%);
   pointer-events: none;
 }
+
+/* Signalweg im Einstieg */
+.limit-page .signal {
+  --gap: 112px;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--gap);
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+.signal > li {
+  position: relative;
+  padding: 18px 10px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid #d5e3e1;
+  border-radius: 14px;
+  color: #425962;
+  text-align: center;
+  font-size: .94rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.signal > li:nth-child(2) {background:#e8f7f3;border-color:#62b7a9}
+.signal strong {display:block;color:#103d3c;font-size:1.08rem;margin-bottom:4px}
+.signal img,.signal svg {height:80px;width:98px;object-fit:contain;display:block;margin:0 auto 10px}
+.signal svg {stroke:#08766d;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.signal .link-label {
+  position: absolute;
+  width: var(--gap);
+  right: calc(100% + 1px);
+  bottom: 50%;
+  font-size: .85rem;
+  color: #07695f;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.signal .link-label::after {
+  content: "";
+  display: block;
+  background: currentColor;
+  margin: 6px auto -7px;
+  width: calc(100% - 24px);
+  height: 14px;
+  clip-path: polygon(0 42%,85% 42%,85% 0,100% 50%,85% 100%,85% 58%,0 58%);
+}
+@media (max-width: 740px) {
+  .limit-page .signal {grid-template-columns:1fr;--gap:38px;margin:18px 0}
+  .signal > li {display:flex;align-items:center;gap:14px;text-align:left;padding:12px;font-size:.9rem}
+  .signal img,.signal svg {flex:0 0 56px;width:56px;height:58px;margin:0}
+  .signal strong {font-size:1rem}
+  .signal .link-label {inset:auto 0 calc(100% + 1px) 0;height:var(--gap);width:auto;display:flex;align-items:center;padding-left:82px}
+  .signal .link-label::after {position:absolute;left:28px;width:24px;height:12px;transform:rotate(90deg);margin:0}
+}
+
+.limit-guide .tariff-film {display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:24px;margin:26px 0}
+.tariff-film video {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#102527}
+.tariff-film p {margin:0 0 12px}
+.tariff-film a {color:#07695f;text-decoration:underline}
+@media(max-width:740px){.limit-guide .tariff-film{grid-template-columns:1fr;gap:16px}.tariff-film video{order:1}}

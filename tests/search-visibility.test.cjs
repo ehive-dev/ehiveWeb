@@ -256,7 +256,7 @@ test('HEMS topic cluster is crawlable, intent-specific and has static inbound li
   assert.match(guide, /ioManager ab Version 1\.1\.3/);
   assert.match(guide, /https:\/\/docs\.evcc\.io\/de\/external-limit\/ehive-one\//);
   assert.match(guide, /https:\/\/www\.bundesnetzagentur\.de\//);
-  assert.match(guide, /EEBUS-Zertifizierung.*nicht zugesichert/i);
+  assert.match(guide, /Steuerbox und Energiemanagement müssen die passenden Rollen/);
   assert.ok(read('regulatorik-energiemanagement.html').includes('href="hems-14a-enwg.html"'));
 });
 

@@ -207,7 +207,7 @@
   <url><loc>https://www.ehiv3.de/news-hems-finder.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/news-neue-homepage.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.ehiv3.de/news-optimizer-speicher-waermepumpe-winter.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.ehiv3.de/videos.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.ehiv3.de/videos.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://www.ehiv3.de/video-inbetriebnahme.html</loc>
     <lastmod>2026-12-16</lastmod>
@@ -243,13 +243,13 @@
   </url>
   <url>
     <loc>https://www.ehiv3.de/video-octopus-go-bayernwerk.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.ehiv3.de/videos/octopus-go-bayernwerk.jpg</video:thumbnail_loc>
       <video:title>Octopus Go bei Bayernwerk Netz</video:title>
-      <video:description>Was kostet eine Ladung von 30 kWh? Das Rechenbeispiel für 2026 vergleicht Modul 1 mit der Kombination aus Modul 1 und 3 im Sommer und Winter.</video:description>
+      <video:description>Was kosten 30 kWh mittags, abends und nachts? Wir vergleichen Octopus Go mit Modul 1 und 3 bei Bayernwerk Netz im Juli und Dezember 2026.</video:description>
       <video:content_loc>https://www.ehiv3.de/videos/octopus-go-bayernwerk.mp4</video:content_loc>
-      <video:duration>269</video:duration>
+      <video:duration>92</video:duration>
     </video:video>
   </url>
   <url>
